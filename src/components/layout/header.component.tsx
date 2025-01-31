@@ -1,10 +1,10 @@
 import Image from 'next/image';
 import Logo from '@/components/svg/Union.svg';
-import Person from '@/components/svg/person.svg';
-import RingVolume from '@/components/svg/rign-volume.svg';
-import LiveHelp from '@/components/svg/live-help.svg';
-import Notifications from '@/components/svg/notifications.svg';
-
+import { Authentication } from '../popover/auth.component';
+import { Notification } from '../popover/notifications.component';
+import { KnowYourRights } from '../popover/know-your-rights.component';
+import { RapidResponseHub } from '../popover/rapid-response-hub';
+import { ReportIceActivity } from '../popover/report-ice-activity';
 import {
   Select,
   SelectContent,
@@ -12,11 +12,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Button } from '../ui/button';
 
 export const Header = () => {
   return (
-    <div className='flex justify-center items-center w-full h-[64px] bg-[#F8FAFC] border-b-2 max-[430px]:h-[143px]'>
+    <div className='flex justify-between px-4 items-center w-full h-[64px] bg-[#F8FAFC] border-b-2 max-sm:h-[143px]'>
       <Image src={Logo} alt='Logo' width={150} height={150} />
       <Select>
         <SelectTrigger className='w-[384px] h-[40px] bg-white'>
@@ -29,27 +28,18 @@ export const Header = () => {
         </SelectContent>
       </Select>
 
-      <Button className='bg-transparent text-black shadow-none hover:text-black hover:bg-transparent'>
-        <Image src={RingVolume} alt='Logo' width={20} height={20} />
-        Rapid Response Hub
-      </Button>
+      <RapidResponseHub />
 
-      <Button className='bg-transparent text-black shadow-none hover:text-black hover:bg-transparent'>
-        <Image src={LiveHelp} alt='Logo' width={20} height={20} />
-        Know Your Rights
-      </Button>
+      <KnowYourRights />
 
-      <Button className='bg-[#FF1616] text-white hover:bg-[#FF1616]'>REPORT ICE ACTIVITY</Button>
+      <ReportIceActivity />
 
       <div className='w-[1px] border-l-[1px] h-[40px] mx-4'></div>
 
-      <Button className='bg-[#F1F5F9] shadow-none mr-5 p-2.5 hover:bg-[#F1F5F9]'>
-        <Image src={Notifications} alt='Person' width={20} height={20} />
-      </Button>
-
-      <Button className='bg-[#F1F5F9] shadow-none p-2.5 hover:bg-[#F1F5F9]'>
-        <Image src={Person} alt='Person' width={20} height={20} />
-      </Button>
+      <div className='flex gap3'>
+        <Notification className='mr-4' />
+        <Authentication />
+      </div>
     </div>
   );
 };
