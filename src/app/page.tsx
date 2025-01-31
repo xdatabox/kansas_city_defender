@@ -1,5 +1,3 @@
-import Image from 'next/image';
-import { Button } from '@/components/ui/button';
 import Map from '@/components/Map';
 import { Header } from '@/components/layout/header.component';
 

@@ -14,9 +14,9 @@ import {
 } from '@/components/ui/select';
 import { Button } from '../ui/button';
 
-export const Header = (props: any) => {
+export const Header = () => {
   return (
-    <div className='flex justify-center items-center w-full h-[64px] bg-[#F8FAFC] border-b-2'>
+    <div className='flex justify-center items-center w-full h-[64px] bg-[#F8FAFC] border-b-2 max-[430px]:h-[143px]'>
       <Image src={Logo} alt='Logo' width={150} height={150} />
       <Select>
         <SelectTrigger className='w-[384px] h-[40px] bg-white'>
@@ -39,7 +39,7 @@ export const Header = (props: any) => {
         Know Your Rights
       </Button>
 
-      <Button className='bg-[#FF1616] text-white'>REPORT ICE ACTIVITY</Button>
+      <Button className='bg-[#FF1616] text-white hover:bg-[#FF1616]'>REPORT ICE ACTIVITY</Button>
 
       <div className='w-[1px] border-l-[1px] h-[40px] mx-4'></div>
 
