@@ -5,20 +5,15 @@ import { Notification } from '../popover/notifications.component';
 import { KnowYourRights } from '../popover/know-your-rights.component';
 import { RapidResponseHub } from '../popover/rapid-response-hub';
 import { ReportIceActivity } from '../popover/report-ice-activity';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+import { CitySearch } from '../city-search';
 
 export const Header = () => {
   return (
-    <div className='flex z-10 justify-between px-4 items-center w-full h-[64px] bg-[#F8FAFC] border-b-2 max-sm:h-[143px]'>
-      <div className='flex gap-10'>
+    <div className='flex z-20 justify-between px-4 items-center w-full h-[64px] bg-[#F8FAFC] border-b-2 max-sm:h-[143px]'>
+      <div className='flex gap-10 items-center'>
         <Image priority={true} src={Logo} alt='Logo' />
-        <Select>
+        <CitySearch />
+        {/* <Select>
           <SelectTrigger className='w-[384px] h-[40px] bg-white'>
             <SelectValue placeholder='Search city, street or ZIP' />
           </SelectTrigger>
@@ -27,7 +22,7 @@ export const Header = () => {
             <SelectItem value='dark'>Dark</SelectItem>
             <SelectItem value='system'>System</SelectItem>
           </SelectContent>
-        </Select>
+        </Select> */}
       </div>
 
       <div className='flex gap-10 justify-between items-center'>

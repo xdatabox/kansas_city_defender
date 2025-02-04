@@ -1,0 +1,126 @@
+'use client';
+import { Dispatch, SetStateAction, useRef } from 'react';
+import { useClickAway } from 'react-use';
+import { useEffect, useState } from 'react';
+import Image from 'next/image';
+import PositionIcon from '@/components/svg/position.svg';
+import LocationIcon from '@/components/svg/location.svg';
+import { ScrollArea } from '@radix-ui/react-scroll-area';
+import { useMainStore } from '@/store/main.store';
+
+interface ICityItemProps {
+  name: string;
+  display: string;
+  setParentVisible: Dispatch<SetStateAction<boolean>>;
+  setSearchValue: Dispatch<SetStateAction<string>>;
+  lng: number;
+  lat: number;
+}
+
+const CityItem = (props: ICityItemProps) => {
+  const { name, display, lng, lat, setParentVisible, setSearchValue } = props;
+  const { map } = useMainStore();
+
+  const flyTo = (lng: number, lat: number) => {
+    console.log('flying to:', lng, lat, map);
+    map?.flyTo({ center: [lng, lat], zoom: 12 });
+  };
+  return (
+    <div
+      className='flex items-start hover:bg-gray-50 p-2 hover:transition-colors duration-300 cursor-pointer'
+      onClick={() => {
+        setParentVisible(false);
+        setSearchValue(name);
+        flyTo(lng, lat);
+      }}
+    >
+      <div className='flex justify-center py-3'>
+        <Image src={PositionIcon} alt='position' />
+      </div>
+      <div className='flex flex-col w-full px-2'>
+        <div>{name}</div>
+        <div className='text-[12px] text-gray-500'>{display}</div>
+      </div>
+    </div>
+  );
+};
+
+export const CitySearch = () => {
+  const [searchValue, setSearchValue] = useState('');
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const timerSearch = useRef<any>(null);
+  const [isVisible, setVisible] = useState<boolean>(false);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const [searchResults, setSearchResults] = useState<any[]>([]);
+  const [exceptionDisplay, setExceptionDisplay] = useState<string>('LOADING...');
+  const popupRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useClickAway(popupRef, () => {
+    setVisible(false);
+  });
+
+  useEffect(() => {
+    const findIndex = searchResults.findIndex((item) => item.name === searchValue);
+    if (findIndex >= 0) {
+      setVisible(false);
+      if (inputRef.current) inputRef.current.value = searchValue;
+
+      return;
+    }
+
+    if (searchValue) setVisible(true);
+    else setVisible(false);
+
+    if (timerSearch.current) clearTimeout(timerSearch.current);
+    timerSearch.current = setTimeout(async () => {
+      if (!searchValue) return;
+
+      setExceptionDisplay('LOADING...');
+      const result = await fetch(
+        `https://nominatim.openstreetmap.org/search?city=kansas&street=${searchValue}&format=jsonv2&limit=40`
+      );
+      const data = await result.json();
+      setSearchResults(data);
+      setExceptionDisplay('NO RESULTS');
+    }, 1000);
+  }, [searchValue]);
+
+  return (
+    <div className='relative' ref={popupRef}>
+      <div className='absolute z-30 right-1 top-1.5 bg-white px-2'>
+        <Image src={LocationIcon} alt='aim' />
+      </div>
+      <input
+        ref={inputRef}
+        className='w-[384px] px-2 h-[35px] rounded-md border'
+        onChange={(event) => setSearchValue(event?.target.value)}
+        type='text'
+        placeholder='Search by city, street or ZIP'
+      />
+      {isVisible && (
+        <div className='fixed flex flex-col gap-1 w-[384px] z-40 rounded-md mt-2 bg-white border overflow-hidden'>
+          <ScrollArea className='max-h-[300px] w-full rounded-md'>
+            {searchResults.length ? (
+              searchResults.map((item, index) => (
+                <CityItem
+                  name={item.name}
+                  display={item.display_name}
+                  key={index}
+                  setParentVisible={setVisible}
+                  setSearchValue={setSearchValue}
+                  lng={parseFloat(item.lon)}
+                  lat={parseFloat(item.lat)}
+                />
+              ))
+            ) : (
+              <div className='text-gray-400 flex justify-center  w-full p-3 text-[14px]'>
+                {exceptionDisplay}
+              </div>
+            )}
+          </ScrollArea>
+        </div>
+      )}
+    </div>
+  );
+};

@@ -42,7 +42,7 @@ export const ReportIceActivity = () => {
                 and help protect.
               </div>
               <div className='flex flex-col gap-6 w-full mt-3'>
-                <div className='flex flex-col gap-2 w-full'>
+                <div className='flex flex-col gap-2 w-auto mx-1'>
                   <label>Location</label>
                   <Input />
                   <div className='flex w-full flex-row-reverse'>
@@ -52,7 +52,7 @@ export const ReportIceActivity = () => {
                     </Button>
                   </div>
                 </div>
-                <div className='flex flex-col gap-2 w-full'>
+                <div className='flex flex-col gap-2 w-auto mx-1'>
                   <label>Activity Type</label>
                   <Select>
                     <SelectTrigger className='w-full bg-white'>
@@ -65,7 +65,7 @@ export const ReportIceActivity = () => {
                     </SelectContent>
                   </Select>
                 </div>
-                <div className='flex flex-col gap-2 w-full'>
+                <div className='flex flex-col gap-2 w-auto mx-1'>
                   <label>Upload Photos, Videos</label>
                   <div className='flex justify-center items-center flex-col rounded-md border-dashed min-h-[100px] border-2 bg-[#f1f5f9] p-5 gap-2'>
                     <Image src={UploadIcon} alt='upload' width={32} height={32} />
@@ -75,11 +75,11 @@ export const ReportIceActivity = () => {
                     </label>
                   </div>
                 </div>
-                <div className='flex flex-col gap-2 w-full'>
+                <div className='flex flex-col gap-2 w-auto mx-1'>
                   <label>Notes</label>
                   <Textarea placeholder='Additional note' className='min-h-[90px]' />
                 </div>
-                <Button className='flex w-full text-[14px] font-bold'>REPORT ACTIVITY</Button>
+                <Button className='flex w-auto mx-1 text-[14px] font-bold'>REPORT ACTIVITY</Button>
               </div>
             </ScrollArea>
           </div>
