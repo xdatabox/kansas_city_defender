@@ -9,7 +9,7 @@ import { CitySearch } from '../city-search';
 
 export const Header = () => {
   return (
-    <div className='flex z-20 justify-between px-4 items-center w-full h-[64px] bg-[#F8FAFC] border-b-2 max-sm:h-[143px]'>
+    <div className='flex z-20 justify-between px-4 items-center w-full h-[64px] bg-[#F8FAFC] border-b-2 max-sm:h-[143px] dark:border-gray-200'>
       <div className='flex gap-10 items-center'>
         <Image priority={true} src={Logo} alt='Logo' />
         <CitySearch />
@@ -33,7 +33,7 @@ export const Header = () => {
         <div className='flex gap-5'>
           <ReportIceActivity />
 
-          <div className='w-[1px] border-l-[1px] h-[40px] '></div>
+          <div className='w-[1px] border-l-[1px] h-[40px] dark:border-gray-200'></div>
 
           <div className='flex gap3'>
             <Notification className='mr-4' />

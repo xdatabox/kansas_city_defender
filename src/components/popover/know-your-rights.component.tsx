@@ -1,3 +1,4 @@
+'use client';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import Image from 'next/image';
 import LiveHelp from '@/components/svg/live-help.svg';
@@ -10,25 +11,33 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 import { Button } from '../ui/button';
+import { useState } from 'react';
 
 export const KnowYourRights = () => {
+  const [isVisible, setVisible] = useState<boolean>(false);
   return (
     <div>
-      <Popover>
-        <PopoverTrigger className='flex items-center gap-1 text-sm bg-transparent text-black shadow-none hover:text-black hover:bg-transparent'>
+      <Popover open={isVisible} onOpenChange={setVisible}>
+        <PopoverTrigger
+          onClick={() => setVisible(true)}
+          className='flex items-center gap-1 text-sm bg-transparent text-black shadow-none hover:text-black hover:bg-transparent'
+        >
           <Image src={LiveHelp} alt='Logo' width={20} height={20} />
           Know Your Rights
         </PopoverTrigger>
         <PopoverContent className='w-[400px] p-0 overflow-hidden'>
-          <div className='p-5'>
+          <div className='absolute right-3 top-3 cursor-pointer rounded-full p-1 hover:bg-gray-300 transition-colors duration-300'>
             <Image
-              className='absolute right-4 cursor-pointer'
+              className=''
               src={Close}
               alt='close'
               width={16}
               height={16}
+              onClick={() => setVisible(false)}
             />
-            <div className='font-bold text-[24px]'>KNOW YOUR RIGHTS</div>
+          </div>
+          <div className='p-5'>
+            <div className='font-bold text-[24px] text-black'>KNOW YOUR RIGHTS</div>
             <div className='text-[#64748b] py-2'>
               Know your rights to stay protected during ICE encounters.
             </div>
@@ -138,7 +147,7 @@ export const KnowYourRights = () => {
               </AccordionItem>
             </Accordion>
             <div className='flex justify-between items-center mt-4'>
-              <div>Digital Security Tips</div>
+              <div className='text-black'>Digital Security Tips</div>
               <Button>
                 <Image src={DownloadIcon} alt='download' width={24} height={24} />
                 DOWNLOAD NOW

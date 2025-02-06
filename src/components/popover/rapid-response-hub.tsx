@@ -1,3 +1,4 @@
+'use client';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import Image from 'next/image';
 import RingVolumeIcon from '@/components/svg/rign-volume.svg';
@@ -6,25 +7,33 @@ import HandshakeIcon from '@/components/svg/handshake.svg';
 import ApartmentIcon from '@/components/svg/apartment.svg';
 import Close from '@/components/svg/close.svg';
 import { Button } from '../ui/button';
+import { useState } from 'react';
 
 export const RapidResponseHub = () => {
+  const [isVisible, setVisible] = useState<boolean>(false);
   return (
     <div>
-      <Popover>
-        <PopoverTrigger className='flex items-center gap-1 text-sm bg-transparent text-black shadow-none hover:text-black hover:bg-transparent'>
+      <Popover open={isVisible} onOpenChange={setVisible}>
+        <PopoverTrigger
+          onClick={() => setVisible(true)}
+          className='flex items-center gap-1 text-sm bg-transparent text-black shadow-none hover:text-black hover:bg-transparent'
+        >
           <Image src={RingVolumeIcon} alt='Logo' width={20} height={20} />
           Rapid Response Hub
         </PopoverTrigger>
         <PopoverContent className='w-[400px] p-0 overflow-hidden'>
-          <div className='p-5'>
+          <div className='absolute right-3 top-3 cursor-pointer rounded-full p-1 hover:bg-gray-300 transition-colors duration-300'>
             <Image
-              className='absolute right-4 cursor-pointer'
+              className=''
               src={Close}
               alt='close'
               width={16}
               height={16}
+              onClick={() => setVisible(false)}
             />
-            <div className='font-bold text-[24px]'>RAPID RESPONSE HUB</div>
+          </div>
+          <div className='p-5'>
+            <div className='font-bold text-[24px] text-black'>RAPID RESPONSE HUB</div>
             <div className='text-[#64748b] py-2'>
               Get instant help from legal aid, shelters, and support networks.
             </div>

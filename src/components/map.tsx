@@ -10,8 +10,16 @@ const CustomMap = () => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const mapContainerRef: any = useRef();
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const { map, setMap } = useMainStore();
+  const { darkMode, map, setMap } = useMainStore();
   const mapRef = useRef<Map>();
+  const markerRef = useRef<mapboxgl.Marker | null>(null);
+
+  useEffect(() => {
+    if (!mapRef.current) return;
+    console.log('dark mode:', darkMode);
+    if (darkMode) mapRef.current.setStyle('mapbox://styles/mapbox/dark-v11');
+    else mapRef.current.setStyle('mapbox://styles/mapbox/streets-v11');
+  }, [darkMode]);
 
   useEffect(() => {
     // TO MAKE THE MAP APPEAR YOU MUST
@@ -22,7 +30,7 @@ const CustomMap = () => {
 
     const option: MapOptions = {
       container: mapContainerRef.current,
-      style: 'mapbox://styles/mapbox/streets-v12',
+      style: 'mapbox://styles/mapbox/dark-v11',
       center: [-98.5821872, 38.27312], // starting position [lng, lat]
       zoom: 9, // starting zoom
     };
@@ -30,6 +38,22 @@ const CustomMap = () => {
     if (!mapRef.current && !map) {
       mapRef.current = new mapboxgl.Map(option);
       setMap(mapRef.current);
+
+      mapRef.current.on('click', (e) => {
+        if (!mapRef.current) return;
+
+        const { lng, lat } = e.lngLat;
+
+        // Remove old marker
+        if (markerRef.current) {
+          // mapRef.current._removeMarker(marker);
+          markerRef.current.remove();
+        }
+        console.log('marking position:', lng, lat);
+        // Add new marker
+        const newMarker = new mapboxgl.Marker().setLngLat([lng, lat]).addTo(mapRef.current);
+        markerRef.current = newMarker;
+      });
 
       mapRef.current.on('load', () => {
         if (!mapRef.current) return;

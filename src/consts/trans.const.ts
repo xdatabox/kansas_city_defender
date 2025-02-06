@@ -1,0 +1,26 @@
+export const ACTITIVITY_TYPE = {
+  ICE_RAID_REPORTED: {
+    TYPE: 'ICE Raid',
+    DESC: 'ICE RAID REPORTED',
+  },
+  CHECKPOINT_REPORTED: {
+    TYPE: 'Checkpoint',
+    DESC: 'CHECKPOINT REPORTED',
+  },
+  ICE_SIGHTINGS_REPORTED: {
+    TYPE: 'Sightings',
+    DESC: 'ICE SIGHTINGS REPORTED',
+  },
+  DEPORTATION_OPERATION: {
+    TYPE: 'Deportaion Raid',
+    DESC: 'DEPORTATION OPERATION',
+  },
+  SHELTER_AVAILABLE: {
+    TYPE: 'Sancturay',
+    DESC: 'SHELTER AVAILABLE',
+  },
+  MUTUAL_AID_SERVICES: {
+    TYPE: 'Support Services',
+    DESC: 'MUTUAL AID SERVICES',
+  },
+};

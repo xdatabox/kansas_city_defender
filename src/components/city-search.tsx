@@ -93,7 +93,7 @@ export const CitySearch = () => {
       </div>
       <input
         ref={inputRef}
-        className='w-[384px] px-2 h-[35px] rounded-md border'
+        className='w-[384px] px-2 h-[35px] rounded-md border dark:bg-white border-gray-300 dark:text-black'
         onChange={(event) => setSearchValue(event?.target.value)}
         type='text'
         placeholder='Search by city, street or ZIP'
@@ -101,23 +101,25 @@ export const CitySearch = () => {
       {isVisible && (
         <div className='fixed flex flex-col gap-1 w-[384px] z-40 rounded-md mt-2 bg-white border overflow-hidden'>
           <ScrollArea className='max-h-[300px] w-full rounded-md'>
-            {searchResults.length ? (
-              searchResults.map((item, index) => (
-                <CityItem
-                  name={item.name}
-                  display={item.display_name}
-                  key={index}
-                  setParentVisible={setVisible}
-                  setSearchValue={setSearchValue}
-                  lng={parseFloat(item.lon)}
-                  lat={parseFloat(item.lat)}
-                />
-              ))
-            ) : (
-              <div className='text-gray-400 flex justify-center  w-full p-3 text-[14px]'>
-                {exceptionDisplay}
-              </div>
-            )}
+            <div>
+              {searchResults.length ? (
+                searchResults.map((item, index) => (
+                  <CityItem
+                    name={item.name}
+                    display={item.display_name}
+                    key={index}
+                    setParentVisible={setVisible}
+                    setSearchValue={setSearchValue}
+                    lng={parseFloat(item.lon)}
+                    lat={parseFloat(item.lat)}
+                  />
+                ))
+              ) : (
+                <div className='text-gray-400 flex justify-center  w-full p-3 text-[14px]'>
+                  {exceptionDisplay}
+                </div>
+              )}
+            </div>
           </ScrollArea>
         </div>
       )}

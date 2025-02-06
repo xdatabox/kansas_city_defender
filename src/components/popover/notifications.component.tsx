@@ -1,9 +1,10 @@
+'use client';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import Image from 'next/image';
 import Notifications from '@/components/svg/notifications.svg';
 import Close from '@/components/svg/close.svg';
 import ReadAllIcon from '@/components/svg/read-all.svg';
-
+import { useState } from 'react';
 import { cn } from '@/lib/utils';
 
 interface INotificationProps {
@@ -25,11 +26,13 @@ const NotificationItem = () => {
 };
 export const Notification = (props: INotificationProps) => {
   const { className } = props;
+  const [isVisible, setVisible] = useState<boolean>(false);
 
   return (
     <div>
-      <Popover>
+      <Popover open={isVisible} onOpenChange={setVisible}>
         <PopoverTrigger
+          onClick={() => setVisible(true)}
           className={cn(
             className,
             'bg-[#F1F5F9] shadow-none p-2.5 hover:bg-[#F1F5F9] rounded-md h-[40px]'
@@ -38,10 +41,19 @@ export const Notification = (props: INotificationProps) => {
           <Image src={Notifications} alt='Person' width={20} height={20} />
         </PopoverTrigger>
         <PopoverContent className='w-[400px] p-0 overflow-hidden'>
+          <div className='absolute right-3 top-3 cursor-pointer rounded-full p-1 hover:bg-gray-300 transition-colors duration-300'>
+            <Image
+              className=''
+              src={Close}
+              alt='close'
+              width={16}
+              height={16}
+              onClick={() => setVisible(false)}
+            />
+          </div>
           <div className='p-5'>
             <div className='flex w-full justify-between'>
               <div className='font-bold'>NOTIFICATIONS</div>
-              <Image src={Close} alt='close' width={16} height={16} />
             </div>
             <div className='flex flex-row-reverse w-full'>
               Mark All As Read

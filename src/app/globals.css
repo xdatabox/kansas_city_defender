@@ -83,3 +83,7 @@ body {
 .mapboxgl-ctrl-logo {
   display: none !important;
 }
+
+.dark img.svg-icon {
+  filter: invert(1) hue-rotate(180deg);
+}

@@ -1,3 +1,5 @@
+'use client';
+
 import { StaticImport } from 'next/dist/shared/lib/get-img-props';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Label } from '@/components/ui/label';
@@ -9,7 +11,8 @@ import ZoomInIcon from '@/components/svg/control-zoom-in.svg';
 import ZoomOutIcon from '@/components/svg/control-zoom-out.svg';
 import Image from 'next/image';
 import { Separator } from '../ui/separator';
-
+import { useTheme } from 'next-themes';
+import { useMainStore } from '@/store/main.store';
 interface IControllerProps {
   icon?: StaticImport;
   iconGroup?: StaticImport[];
@@ -20,22 +23,31 @@ export const Controller = (props: IControllerProps) => {
 
   if (icon)
     return (
-      <div className='bg-[#f1f5f9] p-1 rounded-md cursor-pointer shadow-md'>
-        <Image src={icon} alt='icon' />
+      <div className='bg-[#f1f5f9] p-1 rounded-md cursor-pointer shadow-md dark:bg-gray-700'>
+        <Image src={icon} alt='icon' className='svg-icon dark:invert dark:hue-rotate-180' />
       </div>
     );
 
   if (iconGroup)
     return (
-      <div className='bg-[#f1f5f9] p-1 rounded-md shadow-md'>
+      <div className='bg-[#f1f5f9] p-1 rounded-md shadow-md dark:bg-gray-700'>
         {iconGroup.map((icon, index: number) =>
           index !== iconGroup.length - 1 ? (
             <div className='' key={`group_${index}`}>
-              <Image src={icon} alt='icon' className='cursor-pointer' />
+              <Image
+                src={icon}
+                alt='icon'
+                className='cursor-pointer svg-icon dark:invert dark:hue-rotate-180'
+              />
               <Separator className='my-1' />
             </div>
           ) : (
-            <Image src={icon} alt='icon' key={`group_${index}`} className='cursor-pointer' />
+            <Image
+              src={icon}
+              alt='icon'
+              key={`group_${index}`}
+              className='cursor-pointer svg-icon dark:invert dark:hue-rotate-180'
+            />
           )
         )}
       </div>
@@ -44,7 +56,7 @@ export const Controller = (props: IControllerProps) => {
 
 export function SwitchDemo() {
   return (
-    <div className='flex items-center space-x-2'>
+    <div className='flex items-center space-x-2 dark:bg-gray-700'>
       <Label htmlFor='airplane-mode'>Anonymous Mode</Label>
       <Switch id='airplane-mode' />
     </div>
@@ -53,24 +65,35 @@ export function SwitchDemo() {
 
 export const Category = () => {
   return (
-    <div className='flex gap-5 p-1 bg-[#f1f5f9] m-4 rounded-lg px-3 shadow-md pointer-events-auto'>
+    <div className='flex gap-5 p-1 bg-[#f1f5f9] m-4 rounded-lg px-3 shadow-md pointer-events-auto dark:bg-gray-700'>
       <div className='flex items-center gap-2'>
         <div className='w-[14px] h-[14px] rounded-full bg-[#ef4444]'></div>
-        <label className='opacity-70 text-[12px] text-black'>High-Risk Zone</label>
+        <label className='opacity-70 text-[12px] text-black dark:text-white'>High-Risk Zone</label>
       </div>
       <div className='flex items-center gap-2'>
         <div className='w-[14px] h-[14px] rounded-full bg-[#f97316]'></div>
-        <label className='opacity-70 text-[12px] text-black'>Reported Activity</label>
+        <label className='opacity-70 text-[12px] text-black dark:text-white'>
+          Reported Activity
+        </label>
       </div>
       <div className='flex items-center gap-2'>
         <div className='w-[14px] h-[14px] rounded-full bg-[#22c55e]'></div>
-        <label className='opacity-70 text-[12px] text-black'>Clear Zone</label>
+        <label className='opacity-70 text-[12px] text-black dark:text-white'>Clear Zone</label>
       </div>
     </div>
   );
 };
 
 export const ControlLayer = () => {
+  const { theme, setTheme } = useTheme();
+  const { setDarkMode } = useMainStore();
+  const setThemeMode = () => {
+    if (theme === 'dark') setDarkMode(false);
+    else setDarkMode(true);
+
+    setTheme(theme === 'dark' ? 'light' : 'dark');
+  };
+
   return (
     <div className='flex flex-col justify-between w-full h-full z-10 bg-gray-400 bg-opacity-0 pointer-events-none'>
       <div className='flex justify-between w-full'>
@@ -84,14 +107,16 @@ export const ControlLayer = () => {
             </TabsList>
           </Tabs>
         </div>
-        <div className='flex p-1 bg-[#f1f5f9] m-4 rounded-lg px-3 shadow-md pointer-events-auto'>
+        <div className='flex p-1 bg-[#f1f5f9] m-4 rounded-lg px-3 shadow-md pointer-events-auto dark:bg-gray-700'>
           <SwitchDemo />
         </div>
       </div>
       <div className='flex justify-between w-full items-end'>
         <Category />
         <div className='flex flex-col p-5 gap-2 pointer-events-auto'>
-          <Controller icon={DarkIcon} />
+          <div onClick={setThemeMode}>
+            <Controller icon={DarkIcon} />
+          </div>
           <Controller icon={MapIcon} />
           <Controller icon={AimIcon} />
           <Controller iconGroup={[ZoomInIcon, ZoomOutIcon]} />
