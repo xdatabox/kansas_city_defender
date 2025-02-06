@@ -11,6 +11,14 @@ import { useToast } from '@/hooks/use-toast';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { useMainStore } from '@/store/main.store';
 import { Separator } from '@radix-ui/react-select';
+import {
+  Drawer,
+  DrawerContent,
+  DrawerDescription,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from '@/components/ui/drawer';
 
 interface IModalProps {
   setLoginMode: Dispatch<SetStateAction<boolean>>;
@@ -208,6 +216,7 @@ export const Authentication = () => {
   const { userInfo } = useMainStore();
   const [avatar, setAvatar] = useState<string>('');
   const [loggedIn, setLoggedIn] = useState<boolean>(false);
+  const { isMobile } = useMainStore();
 
   const getAvatarFallback = (name: string) => {
     const names = name.replace('.', ' ').replace('_', ' ').split(' ');
@@ -239,24 +248,71 @@ export const Authentication = () => {
   return (
     <div>
       {loggedIn ? (
-        <Popover open={isVisible} onOpenChange={setVisible}>
-          <PopoverTrigger onClick={() => setVisible(true)}>
-            <Avatar className=''>
-              <AvatarFallback className='bg-black text-white font-bold'>{avatar}</AvatarFallback>
-            </Avatar>
-          </PopoverTrigger>
-          <PopoverContent className='w-[400px] bg-white border-gray-300 flex gap-3 flex-col'>
-            <h1 className='text-[24px] font-bold text-black'>
-              {userInfo?.user_metadata.display_name}
-            </h1>
-            <h1 className='font-bold text-black'>Email: {userInfo?.email}</h1>
-            <h1 className='font-bold text-black'>
-              Phone Number: {userInfo?.phone ? userInfo.phone : 'N/A'}
-            </h1>
-            <Separator className='border border-gray-300' />
-            <Button onClick={handleLogout}>LOGOUT</Button>
-          </PopoverContent>
-        </Popover>
+        isMobile ? (
+          <Drawer open={isVisible} onOpenChange={setVisible}>
+            <DrawerTrigger onClick={() => setVisible(true)}>
+              <Avatar className=''>
+                <AvatarFallback className='bg-black text-white font-bold'>{avatar}</AvatarFallback>
+              </Avatar>
+            </DrawerTrigger>
+            <DrawerContent className='m-2 px-5 pb-5'>
+              <DrawerHeader>
+                <DrawerTitle></DrawerTitle>
+                <DrawerDescription></DrawerDescription>
+              </DrawerHeader>
+              <div className='flex flex-col gap-3 w-full'>
+                <h1 className='text-[24px] font-bold text-black'>
+                  {userInfo?.user_metadata.display_name}
+                </h1>
+                <h1 className='font-bold text-black'>Email: {userInfo?.email}</h1>
+                <h1 className='font-bold text-black'>
+                  Phone Number: {userInfo?.phone ? userInfo.phone : 'N/A'}
+                </h1>
+                <Separator className='border border-gray-300 my-3' />
+                <Button onClick={handleLogout}>LOGOUT</Button>
+              </div>
+            </DrawerContent>
+          </Drawer>
+        ) : (
+          <Popover open={isVisible} onOpenChange={setVisible}>
+            <PopoverTrigger onClick={() => setVisible(true)}>
+              <Avatar className=''>
+                <AvatarFallback className='bg-black text-white font-bold'>{avatar}</AvatarFallback>
+              </Avatar>
+            </PopoverTrigger>
+            <PopoverContent className='w-[400px] bg-white border-gray-300 flex gap-3 flex-col'>
+              <h1 className='text-[24px] font-bold text-black'>
+                {userInfo?.user_metadata.display_name}
+              </h1>
+              <h1 className='font-bold text-black'>Email: {userInfo?.email}</h1>
+              <h1 className='font-bold text-black'>
+                Phone Number: {userInfo?.phone ? userInfo.phone : 'N/A'}
+              </h1>
+              <Separator className='border border-gray-300' />
+              <Button onClick={handleLogout}>LOGOUT</Button>
+            </PopoverContent>
+          </Popover>
+        )
+      ) : isMobile ? (
+        <Drawer open={isVisible} onOpenChange={setVisible}>
+          <DrawerTrigger
+            onClick={() => setVisible(true)}
+            className='bg-[#F1F5F9] shadow-none p-2.5 hover:bg-[#F1F5F9] rounded-md h-[40px]'
+          >
+            <Image src={Person} alt='Person' width={20} height={20} />
+          </DrawerTrigger>
+          <DrawerContent className='m-2 px-5 pb-5'>
+            <DrawerHeader>
+              <DrawerTitle></DrawerTitle>
+              <DrawerDescription></DrawerDescription>
+            </DrawerHeader>
+            {loginMode ? (
+              <Login setLoginMode={setLoginMode} setVisible={setVisible} />
+            ) : (
+              <Register setLoginMode={setLoginMode} setVisible={setVisible} />
+            )}
+          </DrawerContent>
+        </Drawer>
       ) : (
         <Popover open={isVisible} onOpenChange={setVisible}>
           <PopoverTrigger

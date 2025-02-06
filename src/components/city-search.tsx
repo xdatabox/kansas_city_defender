@@ -7,6 +7,7 @@ import PositionIcon from '@/components/svg/position.svg';
 import LocationIcon from '@/components/svg/location.svg';
 import { ScrollArea } from '@radix-ui/react-scroll-area';
 import { useMainStore } from '@/store/main.store';
+import { cn } from '@/lib/utils';
 
 interface ICityItemProps {
   name: string;
@@ -15,6 +16,7 @@ interface ICityItemProps {
   setSearchValue: Dispatch<SetStateAction<string>>;
   lng: number;
   lat: number;
+  className?: string;
 }
 
 const CityItem = (props: ICityItemProps) => {
@@ -45,7 +47,10 @@ const CityItem = (props: ICityItemProps) => {
   );
 };
 
-export const CitySearch = () => {
+interface ICitySearchProps {
+  className?: string;
+}
+export const CitySearch = (props: ICitySearchProps) => {
   const [searchValue, setSearchValue] = useState('');
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const timerSearch = useRef<any>(null);
@@ -55,6 +60,7 @@ export const CitySearch = () => {
   const [exceptionDisplay, setExceptionDisplay] = useState<string>('LOADING...');
   const popupRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const { className } = props;
 
   useClickAway(popupRef, () => {
     setVisible(false);
@@ -87,19 +93,19 @@ export const CitySearch = () => {
   }, [searchValue]);
 
   return (
-    <div className='relative' ref={popupRef}>
-      <div className='absolute z-30 right-1 top-1.5 bg-white px-2'>
+    <div className={cn('relative w-[384px]', className)} ref={popupRef}>
+      <div className='absolute z-30 right-1 top-2.5 bg-white px-2'>
         <Image src={LocationIcon} alt='aim' />
       </div>
       <input
         ref={inputRef}
-        className='w-[384px] px-2 h-[35px] rounded-md border dark:bg-white border-gray-300 dark:text-black'
+        className='w-full px-2 h-[40px] rounded-md border dark:bg-white border-gray-300 dark:text-black'
         onChange={(event) => setSearchValue(event?.target.value)}
         type='text'
         placeholder='Search by city, street or ZIP'
       />
       {isVisible && (
-        <div className='fixed flex flex-col gap-1 w-[384px] z-40 rounded-md mt-2 bg-white border overflow-hidden'>
+        <div className='absolute flex flex-col gap-1 w-full z-40 rounded-md mt-2 bg-white border overflow-hidden'>
           <ScrollArea className='max-h-[300px] w-full rounded-md'>
             <div>
               {searchResults.length ? (

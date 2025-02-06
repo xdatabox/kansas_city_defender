@@ -5,6 +5,7 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import DarkIcon from '@/components/svg/control-dark.svg';
+import LightIcon from '@/components/svg/light.svg';
 import AimIcon from '@/components/svg/control-aim.svg';
 import MapIcon from '@/components/svg/control-map.svg';
 import ZoomInIcon from '@/components/svg/control-zoom-in.svg';
@@ -13,13 +14,16 @@ import Image from 'next/image';
 import { Separator } from '../ui/separator';
 import { useTheme } from 'next-themes';
 import { useMainStore } from '@/store/main.store';
+import { MAP_ZOOM } from '@/consts/mapbox.const';
+
 interface IControllerProps {
   icon?: StaticImport;
   iconGroup?: StaticImport[];
+  changeZoom?: (increment: boolean) => void;
 }
 
 export const Controller = (props: IControllerProps) => {
-  const { icon, iconGroup } = props;
+  const { icon, iconGroup, changeZoom } = props;
 
   if (icon)
     return (
@@ -38,6 +42,7 @@ export const Controller = (props: IControllerProps) => {
                 src={icon}
                 alt='icon'
                 className='cursor-pointer svg-icon dark:invert dark:hue-rotate-180'
+                onClick={() => (changeZoom ? changeZoom(true) : null)}
               />
               <Separator className='my-1' />
             </div>
@@ -46,6 +51,7 @@ export const Controller = (props: IControllerProps) => {
               src={icon}
               alt='icon'
               key={`group_${index}`}
+              onClick={() => (changeZoom ? changeZoom(false) : null)}
               className='cursor-pointer svg-icon dark:invert dark:hue-rotate-180'
             />
           )
@@ -56,7 +62,7 @@ export const Controller = (props: IControllerProps) => {
 
 export function SwitchDemo() {
   return (
-    <div className='flex items-center space-x-2 dark:bg-gray-700'>
+    <div className='flex z-50 items-center space-x-2 dark:bg-gray-700'>
       <Label htmlFor='airplane-mode'>Anonymous Mode</Label>
       <Switch id='airplane-mode' />
     </div>
@@ -65,7 +71,7 @@ export function SwitchDemo() {
 
 export const Category = () => {
   return (
-    <div className='flex gap-5 p-1 bg-[#f1f5f9] m-4 rounded-lg px-3 shadow-md pointer-events-auto dark:bg-gray-700'>
+    <div className='flex gap-5 p-1 bg-[#f1f5f9] m-4 rounded-lg px-3 shadow-md pointer-events-auto dark:bg-gray-700 max-sm:flex-col max-sm:gap-2'>
       <div className='flex items-center gap-2'>
         <div className='w-[14px] h-[14px] rounded-full bg-[#ef4444]'></div>
         <label className='opacity-70 text-[12px] text-black dark:text-white'>High-Risk Zone</label>
@@ -86,7 +92,8 @@ export const Category = () => {
 
 export const ControlLayer = () => {
   const { theme, setTheme } = useTheme();
-  const { setDarkMode } = useMainStore();
+  const { darkMode, setDarkMode, zoom, setZoom } = useMainStore();
+
   const setThemeMode = () => {
     if (theme === 'dark') setDarkMode(false);
     else setDarkMode(true);
@@ -94,20 +101,36 @@ export const ControlLayer = () => {
     setTheme(theme === 'dark' ? 'light' : 'dark');
   };
 
+  const changeZoom = (increment: boolean) => {
+    if (zoom >= MAP_ZOOM.MAX && increment) return;
+    if (zoom <= MAP_ZOOM.MIN && !increment) return;
+    console.log('zoom:', zoom);
+    if (increment) setZoom(zoom + 1);
+    else setZoom(zoom - 1);
+  };
+
   return (
     <div className='flex flex-col justify-between w-full h-full z-10 bg-gray-400 bg-opacity-0 pointer-events-none'>
-      <div className='flex justify-between w-full'>
+      <div className='flex justify-between w-full items-start'>
         <div className='p-5 pointer-events-auto'>
-          <Tabs defaultValue='24-hours' className='shadow-md'>
-            <TabsList>
-              <TabsTrigger value='24-hours'>Last 24 Hours</TabsTrigger>
-              <TabsTrigger value='3-days'>Last 3 Days</TabsTrigger>
-              <TabsTrigger value='7-days'>Last 7 Days</TabsTrigger>
-              <TabsTrigger value='custom'>Custom</TabsTrigger>
+          <Tabs defaultValue='24-hours' className='shadow-md' orientation='vertical'>
+            <TabsList aria-orientation='vertical'>
+              <TabsTrigger value='24-hours' className='flex w-full'>
+                Last 24 Hours
+              </TabsTrigger>
+              <TabsTrigger value='3-days' className='flex w-full'>
+                Last 3 Days
+              </TabsTrigger>
+              <TabsTrigger value='7-days' className='flex w-full'>
+                Last 7 Days
+              </TabsTrigger>
+              <TabsTrigger value='custom' className='flex w-full'>
+                Custom
+              </TabsTrigger>
             </TabsList>
           </Tabs>
         </div>
-        <div className='flex p-1 bg-[#f1f5f9] m-4 rounded-lg px-3 shadow-md pointer-events-auto dark:bg-gray-700'>
+        <div className='flex p-1 bg-[#f1f5f9] m-4 rounded-lg p-2 shadow-md pointer-events-auto dark:bg-gray-700 max-sm:mt-5'>
           <SwitchDemo />
         </div>
       </div>
@@ -115,11 +138,11 @@ export const ControlLayer = () => {
         <Category />
         <div className='flex flex-col p-5 gap-2 pointer-events-auto'>
           <div onClick={setThemeMode}>
-            <Controller icon={DarkIcon} />
+            <Controller icon={darkMode ? LightIcon : DarkIcon} />
           </div>
           <Controller icon={MapIcon} />
           <Controller icon={AimIcon} />
-          <Controller iconGroup={[ZoomInIcon, ZoomOutIcon]} />
+          <Controller iconGroup={[ZoomInIcon, ZoomOutIcon]} changeZoom={changeZoom} />
         </div>
       </div>
     </div>

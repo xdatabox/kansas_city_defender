@@ -2,7 +2,7 @@ import { Separator } from '../ui/separator';
 
 export const Footer = () => {
   return (
-    <div className='bg-[#e2e8f0] w-screen z-10 h-[20px] flex justify-between items-center border-t border-gray-300'>
+    <div className='bg-[#e2e8f0] w-screen z-10 h-[20px] flex justify-between items-center border-t border-gray-300 max-sm:hidden'>
       <div className='flex px-5 justify-between gap-10'>
         <div className='text-[10px] opacity-50 cursor-pointer hover:underline'>
           Privacy & Cookies

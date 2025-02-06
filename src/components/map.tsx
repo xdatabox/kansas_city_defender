@@ -5,34 +5,37 @@ import mapboxgl, { Map, MapOptions } from 'mapbox-gl';
 import { useMainStore } from '@/store/main.store';
 
 import 'mapbox-gl/dist/mapbox-gl.css';
+import { MAP_STYLE } from '@/consts/mapbox.const';
 
 const CustomMap = () => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const mapContainerRef: any = useRef();
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const { darkMode, map, setMap } = useMainStore();
+  const { darkMode, map, setMap, zoom } = useMainStore();
   const mapRef = useRef<Map>();
   const markerRef = useRef<mapboxgl.Marker | null>(null);
 
   useEffect(() => {
     if (!mapRef.current) return;
-    console.log('dark mode:', darkMode);
-    if (darkMode) mapRef.current.setStyle('mapbox://styles/mapbox/dark-v11');
-    else mapRef.current.setStyle('mapbox://styles/mapbox/streets-v11');
+
+    if (darkMode) mapRef.current.setStyle(MAP_STYLE.DARK);
+    else mapRef.current.setStyle(MAP_STYLE.LIGHT);
   }, [darkMode]);
 
   useEffect(() => {
-    // TO MAKE THE MAP APPEAR YOU MUST
-    // ADD YOUR ACCESS TOKEN FROM
-    // https://account.mapbox.com
-    mapboxgl.accessToken =
-      'pk.eyJ1Ijoia2NkZWZlbmRlciIsImEiOiJjbTZuaWFrcDYwdHZwMmtwdmJ2eWF0YmM4In0.hPr2aQvMZkpEjRMsssu8uA';
+    if (!mapRef.current) return;
+    mapRef.current.setZoom(zoom);
+  }, [zoom]);
+
+  useEffect(() => {
+    mapboxgl.accessToken = process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN;
 
     const option: MapOptions = {
       container: mapContainerRef.current,
-      style: 'mapbox://styles/mapbox/dark-v11',
+      style: darkMode ? MAP_STYLE.DARK : MAP_STYLE.LIGHT,
       center: [-98.5821872, 38.27312], // starting position [lng, lat]
       zoom: 9, // starting zoom
+      attributionControl: false,
     };
 
     if (!mapRef.current && !map) {
