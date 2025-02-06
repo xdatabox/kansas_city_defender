@@ -87,3 +87,13 @@ body {
 .dark img.svg-icon {
   filter: invert(1) hue-rotate(180deg);
 }
+
+.mapboxgl-popup-content {
+  background-color: rgba(0, 0, 0, 0) !important;
+  border: none !important;
+  box-shadow: none !important;
+
+  .mapboxgl-popup-close-button {
+    display: none !important;
+  }
+}

@@ -5,7 +5,7 @@ import { ControlLayer } from '@/components/layout/control-layer.component';
 
 export default function Home() {
   return (
-    <div className='flex flex-col justify-between items-center bg-red-100 h-screen overflow-hidden scrollbar-hidden'>
+    <div className='relative flex flex-col justify-between items-center bg-red-100 h-screen overflow-hidden scrollbar-hidden'>
       <Header />
       <ControlLayer />
       <Footer />

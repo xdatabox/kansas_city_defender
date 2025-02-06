@@ -131,7 +131,7 @@ const Register = (props: IModalProps) => {
       console.log('data:', data);
       toast({
         title: 'SUCCESS',
-        description: 'User signed up successfully',
+        description: 'User signed up successfully. Please confirm your email to sign in',
       });
       setLoginMode(true);
     }
@@ -256,7 +256,7 @@ export const Authentication = () => {
               </Avatar>
             </DrawerTrigger>
             <DrawerContent className='m-2 px-5 pb-5'>
-              <DrawerHeader>
+              <DrawerHeader className='hidden'>
                 <DrawerTitle></DrawerTitle>
                 <DrawerDescription></DrawerDescription>
               </DrawerHeader>

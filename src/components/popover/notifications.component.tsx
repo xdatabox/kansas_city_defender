@@ -4,22 +4,40 @@ import Image from 'next/image';
 import Notifications from '@/components/svg/notifications.svg';
 import Close from '@/components/svg/close.svg';
 import ReadAllIcon from '@/components/svg/read-all.svg';
-import { useState } from 'react';
+import { ReactElement, useState } from 'react';
 import { cn } from '@/lib/utils';
 
 interface INotificationProps {
+  title?: string;
+  description?: string;
+  icon?: ReactElement;
+  time?: number;
+  location?: string;
+  activityType?: string;
+  verificationStatus?: string;
+  note?: string;
   className?: string;
 }
 
-const NotificationItem = () => {
+const NotificationItem = (props: INotificationProps) => {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { title, description, icon, time, location, activityType, verificationStatus, note } =
+    props;
+
   return (
-    <div className='flex w-full border-2'>
-      <div className='flex w-[20%] py-2 justify-center items-start'>asdf</div>
-      <div className='flex flex-col w-full border-2'>
-        <div>5h ago</div>
-        <h2>High-Risk Zone Detected Nearby</h2>
-        <div>contentasdfasdfasdfasdf&nbsp; asdfasdfsadfsfdaf</div>
-        <div>Thursday 25, Feb</div>
+    <div className='flex w-full rounded-md border border-gray-200 p-3 bg-white gap-1 items-start'>
+      <div className='flex w-[80px] mt-2'>{icon}</div>
+      <div className='w-auto rounded-md flex flex-col gap-1'>
+        <div className='flex flex-col justify-between'>
+          <label className='text-gray-500 text-[14px]'>5 mins ago</label>
+          <h2 className='font-bold text-[20px] text-black'>{title}</h2>
+        </div>
+        <div className='flex flex-col w-full justify-between'>
+          <label className='text-black'>{note}</label>
+        </div>
+        <div className='flex flex-col w-full justify-between'>
+          <label className='text-gray-400 text-[12px]'>Friday 25th, 1:36PM</label>
+        </div>
       </div>
     </div>
   );
@@ -53,14 +71,33 @@ export const Notification = (props: INotificationProps) => {
           </div>
           <div className='p-5'>
             <div className='flex w-full justify-between'>
-              <div className='font-bold'>NOTIFICATIONS</div>
+              <div className='font-bold text-black'>NOTIFICATIONS</div>
             </div>
-            <div className='flex flex-row-reverse w-full'>
+            <div className='flex flex-row-reverse w-full mb-3 text-black'>
               Mark All As Read
               <Image src={ReadAllIcon} className='mr-3' alt='read-all' width={24} height={24} />
             </div>
-            <div className='flex w-full'>
-              <NotificationItem />
+            <div className='flex w-full gap-2 flex-col'>
+              <NotificationItem
+                title='ICE RAID REPORTED'
+                description='desc'
+                icon={<img src='./images/notifications/ice-raid.png' alt='raid' />}
+                verificationStatus='Community Verified'
+                location='SE 40 Road'
+                time={Date.now()}
+                activityType='ICE Raid'
+                note='ICE checkpoint near the gas station, multiple vehicles stopped'
+              />
+              <NotificationItem
+                title='ICE RAID REPORTED'
+                description='desc'
+                icon={<img src='./images/notifications/ice-raid.png' alt='raid' />}
+                verificationStatus='Community Verified'
+                location='SE 40 Road'
+                time={Date.now()}
+                activityType='ICE Raid'
+                note='ICE checkpoint near the gas station, multiple vehicles stopped'
+              />
             </div>
           </div>
           <div className='bg-black text-white py-2 flex justify-center text-[14px] font-bold'>

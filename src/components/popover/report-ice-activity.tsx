@@ -35,7 +35,7 @@ const IceContent = () => {
       <div className='p-5'>
         <div className='font-bold text-[24px] text-black'>REPORT ICE ACTIVITY</div>
       </div>
-      <ScrollArea className='max-sm:max-h-[80vh] h-[500px] w-full rounded-md px-5 mb-3 overflow-auto'>
+      <ScrollArea className='sm:h-[500px] w-full rounded-md px-5 mb-3 max-sm:max-h-[80vh] overflow-auto '>
         <div className='text-[#64748b] py-2'>
           Report ICE activity instantly with location, type, and optional media—stay anonymous and
           help protect.

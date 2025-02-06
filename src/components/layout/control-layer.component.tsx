@@ -15,6 +15,7 @@ import { Separator } from '../ui/separator';
 import { useTheme } from 'next-themes';
 import { useMainStore } from '@/store/main.store';
 import { MAP_ZOOM } from '@/consts/mapbox.const';
+import { useEffect } from 'react';
 
 interface IControllerProps {
   icon?: StaticImport;
@@ -109,6 +110,10 @@ export const ControlLayer = () => {
     else setZoom(zoom - 1);
   };
 
+  useEffect(() => {
+    console.log('getting mode', theme);
+    setDarkMode(theme === 'dark');
+  }, []);
   return (
     <div className='flex flex-col justify-between w-full h-full z-10 bg-gray-400 bg-opacity-0 pointer-events-none'>
       <div className='flex justify-between w-full items-start'>

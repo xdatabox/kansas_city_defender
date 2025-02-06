@@ -177,7 +177,7 @@ export const KnowYourRights = () => {
           Know Your Rights
         </PopoverTrigger>
         <PopoverContent className='w-[400px] p-0 overflow-hidden'>
-          <div className='absolute right-3 top-3 cursor-pointer rounded-full p-1 hover:bg-gray-300 transition-colors duration-300'>
+          <div className='absolute z-50 right-3 top-3 cursor-pointer rounded-full p-1 hover:bg-gray-300 transition-colors duration-300'>
             <Image
               className=''
               src={Close}
