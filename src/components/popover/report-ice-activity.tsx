@@ -15,10 +15,10 @@ import {
 import { Button } from '../ui/button';
 import { Textarea } from '../ui/textarea';
 import { ScrollArea } from '../ui/scroll-area';
-import { useState } from 'react';
-import { ACTITIVITY_TYPE } from '@/consts/trans.const';
+import { useRef, useState } from 'react';
+import { ACTITIVITY_TYPE, IActivityTypeItem } from '@/consts/trans.const';
 import _ from 'lodash';
-import { CitySearch } from '../city-search';
+import { CitySearch, CitySearchHandle } from '../city-search';
 import {
   Drawer,
   DrawerContent,
@@ -28,8 +28,51 @@ import {
   DrawerTrigger,
 } from '@/components/ui/drawer';
 import { useMainStore } from '@/store/main.store';
+import { Input } from '../ui/input';
+import { getLocationInfo } from '@/utils/mapbox.util';
+import { LngLat } from 'mapbox-gl';
+import { supabase } from '@/lib/supabase.lib';
 
 const IceContent = () => {
+  const searchRef = useRef<CitySearchHandle>(null);
+  const { marker, setSelectedLocation, selectedLocation } = useMainStore();
+  const [activityType, setActivityTYpe] = useState<IActivityTypeItem>();
+  const [title, setTitle] = useState<string>('');
+  const [note, setNote] = useState<string>('');
+
+  const handleUseLiveLocationClick = async () => {
+    console.log('marker:', marker);
+    const { lat, lng } = marker?.getLngLat() as LngLat;
+    const location = await getLocationInfo({ lat, lng });
+    setSelectedLocation(location);
+    if (searchRef.current) searchRef.current.setLocation(location.name);
+  };
+
+  const handleSelectActivityType = (item: IActivityTypeItem) => {
+    setActivityTYpe(item);
+  };
+
+  const handleReportActivity = async () => {
+    if (!activityType) return;
+
+    const { data, error } = await supabase.from('activities').insert([
+      {
+        title,
+        message: note,
+        lat: selectedLocation.lat,
+        lng: selectedLocation.lng,
+        location: selectedLocation.name,
+        activity_type: activityType.VALUE,
+      },
+    ]);
+
+    if (error) {
+      console.error('Error inserting notification:', error.message);
+    } else {
+      console.log('Inserted notification:', data);
+    }
+  };
+
   return (
     <div>
       <div className='p-5'>
@@ -43,14 +86,26 @@ const IceContent = () => {
         <div className='flex flex-col gap-6 w-full mt-3'>
           <div className='flex flex-col gap-2 w-auto mx-1'>
             <label className='text-black'>Location</label>
-            <CitySearch className='w-full' />
+            <CitySearch ref={searchRef} className='w-full' />
 
             <div className='flex w-full flex-row-reverse'>
-              <Button variant={'secondary'} className='bg-[#f1f5f9]'>
+              <Button
+                variant={'secondary'}
+                className='bg-[#f1f5f9]'
+                onClick={handleUseLiveLocationClick}
+              >
                 Use Live Location
                 <Image src={LocationIcon} alt='location' width={20} height={20} />
               </Button>
             </div>
+          </div>
+          <div className='flex flex-col gap-2 w-auto mx-1'>
+            <label className='text-black'>Title</label>
+            <Input
+              placeholder='Enter your title'
+              className=''
+              onChange={(e) => setTitle(e.target.value)}
+            />
           </div>
           <div className='flex flex-col gap-2 w-auto mx-1'>
             <label className='text-black'>Activity Type</label>
@@ -60,7 +115,11 @@ const IceContent = () => {
               </SelectTrigger>
               <SelectContent>
                 {_.map(ACTITIVITY_TYPE, (item, key) => (
-                  <SelectItem value={item.TYPE} key={key}>
+                  <SelectItem
+                    value={item.TYPE}
+                    key={key}
+                    onClick={() => handleSelectActivityType(item)}
+                  >
                     {item.TYPE}
                   </SelectItem>
                 ))}
@@ -79,14 +138,21 @@ const IceContent = () => {
           </div>
           <div className='flex flex-col gap-2 w-auto mx-1'>
             <label className='text-black'>Notes</label>
-            <Textarea placeholder='Additional note' className='min-h-[90px]' />
+            <Textarea
+              placeholder='Additional note'
+              className='min-h-[90px]'
+              onChange={(e) => setNote(e.target.value)}
+            />
           </div>
-          <Button className='flex w-auto mx-1 text-[14px] font-bold'>REPORT ACTIVITY</Button>
+          <Button className='flex w-auto mx-1 text-[14px] font-bold' onClick={handleReportActivity}>
+            REPORT ACTIVITY
+          </Button>
         </div>
       </ScrollArea>
     </div>
   );
 };
+
 export const ReportIceActivity = () => {
   const [isVisible, setVisible] = useState<boolean>(false);
   const { isMobile } = useMainStore();

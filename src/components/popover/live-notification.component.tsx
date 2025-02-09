@@ -20,7 +20,7 @@ export const LiveNotification = (props: ILiveNotificationProps) => {
   const { isMobile } = useMainStore();
 
   return (
-    <div className='fixed left-[50%] top-[50%] z-50 flex flex-col w-[350px] rounded-md shadow-md p-3 bg-white gap-3'>
+    <div className='flex flex-col w-[350px] rounded-md shadow-md p-3 bg-white gap-3'>
       <div className='flex gap-3 mt-3'>
         {icon}
         <div className='flex flex-col justify-between'>

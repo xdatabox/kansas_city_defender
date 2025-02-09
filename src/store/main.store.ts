@@ -1,6 +1,7 @@
 import { create } from 'zustand';
-import { Map } from 'mapbox-gl';
+import { Map, Marker } from 'mapbox-gl';
 import { User } from '@supabase/supabase-js';
+import { ILocationInfo } from '@/utils/mapbox.util';
 interface IMainState {
   map: Map | undefined;
   setMap: (_map: Map) => void;
@@ -12,6 +13,10 @@ interface IMainState {
   setIsMobile: (flag: boolean) => void;
   zoom: number;
   setZoom: (zoom: number) => void;
+  marker: Marker | undefined;
+  setMarker: (marker: Marker) => void;
+  selectedLocation: ILocationInfo;
+  setSelectedLocation: (location: ILocationInfo) => void;
 }
 
 export const useMainStore = create<IMainState>((set) => ({
@@ -32,4 +37,15 @@ export const useMainStore = create<IMainState>((set) => ({
 
   zoom: 11,
   setZoom: (zoom) => set({ zoom }),
+
+  marker: undefined,
+  setMarker: (marker) => set({ marker }),
+
+  selectedLocation: {
+    name: '',
+    display: '',
+    lng: 0,
+    lat: 0,
+  },
+  setSelectedLocation: (location) => set({ selectedLocation: { ...location } }),
 }));

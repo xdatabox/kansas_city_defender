@@ -1,5 +1,5 @@
 'use client';
-import { Dispatch, SetStateAction, useRef } from 'react';
+import { Dispatch, SetStateAction, useRef, useImperativeHandle, forwardRef } from 'react';
 import { useClickAway } from 'react-use';
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
@@ -8,6 +8,7 @@ import LocationIcon from '@/components/svg/location.svg';
 import { ScrollArea } from '@radix-ui/react-scroll-area';
 import { useMainStore } from '@/store/main.store';
 import { cn } from '@/lib/utils';
+import { ILocationInfo } from '@/utils/mapbox.util';
 
 interface ICityItemProps {
   name: string;
@@ -22,8 +23,11 @@ interface ICityItemProps {
 const CityItem = (props: ICityItemProps) => {
   const { name, display, lng, lat, setParentVisible, setSearchValue } = props;
   const { map } = useMainStore();
+  const { setSelectedLocation } = useMainStore();
 
   const flyTo = (lng: number, lat: number) => {
+    const location: ILocationInfo = { lng, lat, name, display };
+    setSelectedLocation(location);
     console.log('flying to:', lng, lat, map);
     map?.flyTo({ center: [lng, lat], zoom: 12 });
   };
@@ -50,7 +54,12 @@ const CityItem = (props: ICityItemProps) => {
 interface ICitySearchProps {
   className?: string;
 }
-export const CitySearch = (props: ICitySearchProps) => {
+
+export interface CitySearchHandle {
+  setLocation: (name: string) => void;
+}
+
+export const CitySearch = forwardRef<CitySearchHandle, ICitySearchProps>((props, ref) => {
   const [searchValue, setSearchValue] = useState('');
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const timerSearch = useRef<any>(null);
@@ -65,6 +74,12 @@ export const CitySearch = (props: ICitySearchProps) => {
   useClickAway(popupRef, () => {
     setVisible(false);
   });
+
+  useImperativeHandle(ref, () => ({
+    setLocation: (name: string) => {
+      if (inputRef.current) inputRef.current.value = name;
+    },
+  }));
 
   useEffect(() => {
     const findIndex = searchResults.findIndex((item) => item.name === searchValue);
@@ -131,4 +146,5 @@ export const CitySearch = (props: ICitySearchProps) => {
       )}
     </div>
   );
-};
+});
+CitySearch.displayName = 'CitySearch';

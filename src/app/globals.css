@@ -88,6 +88,10 @@ body {
   filter: invert(1) hue-rotate(180deg);
 }
 
+.mapboxgl-popup-tip {
+  display: none !important;
+}
+
 .mapboxgl-popup-content {
   background-color: rgba(0, 0, 0, 0) !important;
   border: none !important;
