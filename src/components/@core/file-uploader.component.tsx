@@ -5,6 +5,7 @@ import Image from 'next/image';
 import UploadIcon from '@/components/svg/upload.svg';
 import { supabase } from '@/lib/supabase.lib';
 import { useMainStore } from '@/store/main.store';
+import Spinner from './spinner.component';
 
 export default function FileUploader() {
   const [uploading, setUploading] = useState(false);
@@ -85,7 +86,11 @@ export default function FileUploader() {
           )
         ) : (
           <div className='flex justify-center items-center flex-col rounded-md border-dashed min-h-[100px] border-2 bg-[#f1f5f9] p-5 gap-2'>
-            <Image src={UploadIcon} alt='upload' width={32} height={32} />
+            {uploading ? (
+              <Spinner size={30} color={'000000'} className='border-[#f1f5f9]' />
+            ) : (
+              <Image src={UploadIcon} alt='upload' width={32} height={32} />
+            )}
             <label className='text-gray-700 cursor-pointer'>
               <input
                 type='file'
@@ -102,13 +107,13 @@ export default function FileUploader() {
         )}
       </div>
 
-      {uploading && <p className='text-blue-500 text-sm'>Uploading...</p>}
+      {/* {uploading && <p className='text-blue-500 text-sm'>Uploading...</p>}
 
       {fileUrl && (
         <div className='mt-2'>
           <p className='text-green-500 text-sm'>Upload Successful!</p>
         </div>
-      )}
+      )} */}
     </div>
   );
 }

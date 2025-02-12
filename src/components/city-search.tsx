@@ -53,6 +53,7 @@ const CityItem = (props: ICityItemProps) => {
 
 interface ICitySearchProps {
   className?: string;
+  error?: boolean;
 }
 
 export interface CitySearchHandle {
@@ -69,7 +70,7 @@ export const CitySearch = forwardRef<CitySearchHandle, ICitySearchProps>((props,
   const [exceptionDisplay, setExceptionDisplay] = useState<string>('LOADING...');
   const popupRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const { className } = props;
+  const { className, error } = props;
 
   useClickAway(popupRef, () => {
     setVisible(false);
@@ -120,6 +121,9 @@ export const CitySearch = forwardRef<CitySearchHandle, ICitySearchProps>((props,
         type='text'
         placeholder='Search by city, street or ZIP'
       />
+      {error ? (
+        <label className='text-[#FF1616] text-[12px]'>*Please select the location</label>
+      ) : null}
       {isVisible && (
         <div className='absolute flex flex-col gap-1 w-full z-40 rounded-md mt-2 bg-white border overflow-hidden'>
           <ScrollArea className='max-h-[300px] w-full rounded-md'>

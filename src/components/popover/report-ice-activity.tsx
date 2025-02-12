@@ -16,7 +16,7 @@ import {
 import { Button } from '../ui/button';
 import { Textarea } from '../ui/textarea';
 import { ScrollArea } from '../ui/scroll-area';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ACTITIVITY_TYPE, IActivityTypeItem } from '@/consts/trans.const';
 import _ from 'lodash';
 import { CitySearch, CitySearchHandle } from '../city-search';
@@ -33,6 +33,12 @@ import { Input } from '../ui/input';
 import { getLocationInfo } from '@/utils/mapbox.util';
 import { LngLat } from 'mapbox-gl';
 import { supabase } from '@/lib/supabase.lib';
+import Spinner from '../@core/spinner.component';
+
+interface IErrorType {
+  title?: boolean;
+  note?: boolean;
+}
 
 const IceContent = () => {
   const searchRef = useRef<CitySearchHandle>(null);
@@ -40,13 +46,28 @@ const IceContent = () => {
   const [activityType, setActivityTYpe] = useState<IActivityTypeItem>();
   const [title, setTitle] = useState<string>('');
   const [note, setNote] = useState<string>('');
+  const [uploading, setUploading] = useState<boolean>(false);
+  const [usingLive, setUsingLive] = useState<boolean>(false);
+  const [locationError, setLocationError] = useState<boolean>(false);
+  const [errors, setErrors] = useState<IErrorType>({
+    title: false,
+    note: false,
+  });
 
   const handleUseLiveLocationClick = async () => {
+    setUsingLive(true);
     console.log('marker:', marker);
+    if (!marker) {
+      alert('Please pick the position on the map');
+      setUsingLive(false);
+      return;
+    }
+
     const { lat, lng } = marker?.getLngLat() as LngLat;
     const location = await getLocationInfo({ lat, lng });
     setSelectedLocation(location);
     if (searchRef.current) searchRef.current.setLocation(location.name);
+    setUsingLive(false);
   };
 
   const handleSelectActivityType = (item: IActivityTypeItem) => {
@@ -54,12 +75,28 @@ const IceContent = () => {
   };
 
   const handleReportActivity = async () => {
+    setUploading(true);
     if (!(userInfo && userInfo.id)) {
       alert('Please sign in first');
+      setUploading(false);
       return;
     }
     if (!activityType) {
       console.log('activity type not selected');
+      setUploading(false);
+      return;
+    }
+    if (!marker) {
+      setLocationError(true);
+      setUploading(false);
+      return;
+    }
+
+    if (!title || !note) {
+      if (!title) setErrors({ ...errors, title: true });
+      if (!note) setErrors({ ...errors, note: true });
+      console.log('title error', errors);
+      setUploading(false);
       return;
     }
 
@@ -81,7 +118,19 @@ const IceContent = () => {
     } else {
       console.log('Inserted notification:', data);
     }
+
+    setUploading(false);
   };
+
+  useEffect(() => {
+    if (title) setErrors({ ...errors, title: false });
+    if (note) setErrors({ ...errors, note: false });
+  }, [title, note]);
+
+  useEffect(() => {
+    if (!marker) return;
+    setLocationError(false);
+  }, [marker]);
 
   return (
     <div>
@@ -101,7 +150,7 @@ const IceContent = () => {
         <div className='flex flex-col gap-6 w-full mt-3'>
           <div className='flex flex-col gap-2 w-auto mx-1'>
             <label className='text-black'>Location</label>
-            <CitySearch ref={searchRef} className='w-full' />
+            <CitySearch ref={searchRef} className='w-full' error={locationError ? true : false} />
 
             <div className='flex w-full flex-row-reverse'>
               <Button
@@ -110,7 +159,11 @@ const IceContent = () => {
                 onClick={handleUseLiveLocationClick}
               >
                 Use Live Location
-                <Image src={LocationIcon} alt='location' width={20} height={20} />
+                {usingLive ? (
+                  <Spinner size={16} color={'f1f5f9'} className='border-[#000000] p-2' />
+                ) : (
+                  <Image src={LocationIcon} alt='location' width={20} height={20} />
+                )}
               </Button>
             </div>
           </div>
@@ -121,6 +174,9 @@ const IceContent = () => {
               className=''
               onChange={(e) => setTitle(e.target.value)}
             />
+            {errors.title ? (
+              <label className='text-[#FF1616] text-[12px]'>*This field is required</label>
+            ) : null}
           </div>
           <div className='flex flex-col gap-2 w-auto mx-1'>
             <label className='text-black'>Activity Type</label>
@@ -150,6 +206,9 @@ const IceContent = () => {
               className='min-h-[90px]'
               onChange={(e) => setNote(e.target.value)}
             />
+            {errors.note ? (
+              <label className='text-[#FF1616] text-[12px]'>*This field is required</label>
+            ) : null}
           </div>
           <Button
             disabled={userInfo && userInfo.id ? false : true}
@@ -157,6 +216,7 @@ const IceContent = () => {
             onClick={handleReportActivity}
           >
             REPORT ACTIVITY
+            {uploading ? <Spinner size={16} color='000000' /> : null}
           </Button>
         </div>
       </ScrollArea>
