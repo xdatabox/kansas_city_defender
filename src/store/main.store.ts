@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { Map, Marker } from 'mapbox-gl';
 import { User } from '@supabase/supabase-js';
 import { ILocationInfo } from '@/utils/mapbox.util';
+import { IActivity, IUserActivity } from './main.type';
 interface IMainState {
   map: Map | undefined;
   setMap: (_map: Map) => void;
@@ -17,6 +18,18 @@ interface IMainState {
   setMarker: (marker: Marker) => void;
   selectedLocation: ILocationInfo;
   setSelectedLocation: (location: ILocationInfo) => void;
+  fileUrl: string;
+  setFileUrl: (fileUrl: string) => void;
+  activities: IActivity[] | [];
+  setActivities: (activities: IActivity[]) => void;
+  addActivity: (acitivity: IActivity) => void;
+  removeActivity: (activityId: string) => void;
+  userActivities: IUserActivity[] | [];
+  setUserActivities: (userActivities: IUserActivity[]) => void;
+  addUserActivity: (userActivity: IUserActivity) => void;
+  removeUserActivity: (userActivityId: string) => void;
+  unreadNotificationsCount: number;
+  setUnreadNotificationsCount: (unreadNotificationsCount: number) => void;
 }
 
 export const useMainStore = create<IMainState>((set) => ({
@@ -48,4 +61,33 @@ export const useMainStore = create<IMainState>((set) => ({
     lat: 0,
   },
   setSelectedLocation: (location) => set({ selectedLocation: { ...location } }),
+
+  fileUrl: '',
+  setFileUrl: (fileUrl) => set({ fileUrl }),
+
+  activities: [],
+  setActivities: (activities: IActivity[]) => set({ activities }),
+  addActivity: (activity: IActivity) =>
+    set((state) => ({
+      activities: [...state.activities, activity],
+    })),
+  removeActivity: (activityId: string) =>
+    set((state) => ({
+      activities: state.activities.filter((activity) => activity.id !== activityId),
+    })),
+
+  userActivities: [],
+  setUserActivities: (userActivities: IUserActivity[]) => set({ userActivities }),
+  addUserActivity: (userActivity: IUserActivity) =>
+    set((state) => ({ userActivities: [...state.userActivities, userActivity] })),
+  removeUserActivity: (userActivityId: string) =>
+    set((state) => ({
+      userActivities: state.userActivities.filter(
+        (userActivity) => userActivity.id !== userActivityId
+      ),
+    })),
+
+  unreadNotificationsCount: 0,
+  setUnreadNotificationsCount: (unreadNotificationsCount: number) =>
+    set({ unreadNotificationsCount }),
 }));

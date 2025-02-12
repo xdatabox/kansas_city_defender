@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import mapboxgl, { Map, MapMouseEvent, MapOptions } from 'mapbox-gl';
 import { useMainStore } from '@/store/main.store';
 
@@ -12,6 +12,7 @@ import { supabase } from '@/lib/supabase.lib';
 import async from 'async';
 import { ACTIVITY_ICONS } from '@/consts/trans.const';
 import _ from 'lodash';
+import { IActivity } from '@/store/main.type';
 
 const CustomMap = () => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -21,7 +22,8 @@ const CustomMap = () => {
   const mapRef = useRef<Map>();
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const markerRef = useRef<mapboxgl.Marker | null>(null);
-  const { setMarker } = useMainStore();
+  const { setMarker, activities, addActivity } = useMainStore();
+  const [mapLoaded, setMapLoaded] = useState<boolean>(false);
 
   useEffect(() => {
     console.log('dark mode:', darkMode);
@@ -74,7 +76,7 @@ const CustomMap = () => {
     const option: MapOptions = {
       container: mapContainerRef.current,
       style: darkMode ? MAP_STYLE.DARK : MAP_STYLE.LIGHT,
-      center: [-98.5821872, 38.27312], // starting position [lng, lat]
+      center: [-94.57791593679839, 39.1006011], // starting position [lng, lat]
       zoom: 9, // starting zoom
       attributionControl: false,
     };
@@ -177,6 +179,7 @@ const CustomMap = () => {
               <LiveNotification
                 title={title}
                 description={description}
+                // eslint-disable-next-line @next/next/no-img-element
                 icon={<img src={ACTIVITY_ICONS[parseInt(key[4]) - 1]} alt='raid' />}
                 verificationStatus='Community Verified'
                 location={location}
@@ -198,6 +201,8 @@ const CustomMap = () => {
               .addTo(mapRef.current);
           });
         });
+
+        setMapLoaded(true);
       });
     }
 
@@ -207,38 +212,9 @@ const CustomMap = () => {
         'postgres_changes',
         { event: 'INSERT', schema: 'public', table: 'activities' },
         (payload) => {
-          const item = payload.new;
-          const newFeature = {
-            type: 'Feature',
-            geometry: {
-              type: 'Point',
-              coordinates: [item.lng, item.lat],
-            },
-            properties: {
-              title: item.title,
-              description: item.message,
-            },
-          };
-
-          // Get current data
-          if (!mapRef.current) return;
-          const source = mapRef.current.getSource(
-            `places-type${item.activity_type}`
-          ) as mapboxgl.GeoJSONSource;
-          const currentData = source as mapboxgl.GeoJSONSource;
-
-          // Fetch the existing GeoJSON data and add the new feature
-          const geojson = currentData
-            ? ((currentData as mapboxgl.GeoJSONSource)._data as GeoJSON.FeatureCollection)
-            : { type: 'FeatureCollection', features: [] };
-
-          // Ensure it's a FeatureCollection before modifying
-          if (geojson && geojson.type === 'FeatureCollection') {
-            geojson.features.push(newFeature as never);
-            source.setData(geojson as GeoJSON.GeoJSON); // Update the source
-          } else {
-            console.error('Source data is not a valid FeatureCollection');
-          }
+          const item = payload.new as IActivity;
+          console.log('=========🔴🔴 new report added:', item);
+          addActivity(item);
         }
       )
       .on(
@@ -256,7 +232,59 @@ const CustomMap = () => {
         }
       )
       .subscribe();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [map, setMap]);
+
+  useEffect(() => {
+    if (!mapLoaded) return;
+
+    const dataByType: { [key: string]: IActivity[] } = {
+      type1: [],
+      type2: [],
+      type3: [],
+      type4: [],
+      type5: [],
+      type6: [],
+    };
+
+    activities.map((item) => {
+      const { activity_type } = item;
+      const key = `type${activity_type}`;
+
+      if (dataByType[key]) dataByType[key].push(item);
+    });
+
+    _.map(dataByType, (item, key) => {
+      if (!mapRef.current) return;
+      const placeSource = mapRef.current.getSource(`places-${key}`) as mapboxgl.GeoJSONSource;
+      // Fetch the existing GeoJSON data and add the new feature
+      const geojson = placeSource
+        ? ((placeSource as mapboxgl.GeoJSONSource)._data as GeoJSON.FeatureCollection)
+        : { type: 'FeatureCollection', features: [] };
+
+      // Ensure it's a FeatureCollection before modifying
+      if (geojson && geojson.type === 'FeatureCollection') {
+        geojson.features = item.map((subItem) => {
+          return {
+            type: 'Feature',
+            geometry: {
+              type: 'Point',
+              coordinates: [subItem.lng, subItem.lat],
+            },
+            properties: {
+              title: subItem.title,
+              description: subItem.message,
+              location: subItem.location,
+            },
+          };
+        });
+
+        placeSource.setData(geojson as GeoJSON.GeoJSON); // Update the source
+      } else {
+        console.error('Source data is not a valid FeatureCollection');
+      }
+    });
+  }, [mapLoaded, activities]);
 
   return (
     <div

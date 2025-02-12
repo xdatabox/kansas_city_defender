@@ -102,6 +102,7 @@ export const CitySearch = forwardRef<CitySearchHandle, ICitySearchProps>((props,
         `https://nominatim.openstreetmap.org/search?city=kansas&street=${searchValue}&format=jsonv2&limit=40`
       );
       const data = await result.json();
+      // console.log('search data:', data);
       setSearchResults(data);
       setExceptionDisplay('NO RESULTS');
     }, 1000);

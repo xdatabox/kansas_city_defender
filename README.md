@@ -34,3 +34,28 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+-- Create a trigger function to insert unread status records for all users
+create or replace function insert_unread_user_activities()
+returns trigger as $$
+begin
+-- Insert unread records for all users
+insert into user_activities (user_id, activity_id, is_read)
+select id, NEW.id, false
+from auth.users;
+
+return new;
+end;
+
+$$
+language plpgsql;
+
+-- Create the trigger to fire after an insert into the activities table
+create trigger after_activity_insert
+after insert on activities
+for each row
+execute function insert_unread_user_activities();
+
+
+$$
+

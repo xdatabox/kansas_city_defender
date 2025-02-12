@@ -4,7 +4,8 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import Image from 'next/image';
 import Close from '@/components/svg/close.svg';
 import LocationIcon from '@/components/svg/location.svg';
-import UploadIcon from '@/components/svg/upload.svg';
+import FileUploader from '../@core/file-uploader.component';
+
 import {
   Select,
   SelectContent,
@@ -35,7 +36,7 @@ import { supabase } from '@/lib/supabase.lib';
 
 const IceContent = () => {
   const searchRef = useRef<CitySearchHandle>(null);
-  const { marker, setSelectedLocation, selectedLocation } = useMainStore();
+  const { marker, setSelectedLocation, selectedLocation, fileUrl, userInfo } = useMainStore();
   const [activityType, setActivityTYpe] = useState<IActivityTypeItem>();
   const [title, setTitle] = useState<string>('');
   const [note, setNote] = useState<string>('');
@@ -53,7 +54,14 @@ const IceContent = () => {
   };
 
   const handleReportActivity = async () => {
-    if (!activityType) return;
+    if (!userInfo?.id) {
+      alert('Please sign in first');
+      return;
+    }
+    if (!activityType) {
+      console.log('activity type not selected');
+      return;
+    }
 
     const { data, error } = await supabase.from('activities').insert([
       {
@@ -63,6 +71,8 @@ const IceContent = () => {
         lng: selectedLocation.lng,
         location: selectedLocation.name,
         activity_type: activityType.VALUE,
+        file: fileUrl,
+        user_id: userInfo.id,
       },
     ]);
 
@@ -126,16 +136,8 @@ const IceContent = () => {
               </SelectContent>
             </Select>
           </div>
-          <div className='flex flex-col gap-2 w-auto mx-1'>
-            <label className='text-black'>Upload Photos, Videos</label>
-            <div className='flex justify-center items-center flex-col rounded-md border-dashed min-h-[100px] border-2 bg-[#f1f5f9] p-5 gap-2'>
-              <Image src={UploadIcon} alt='upload' width={32} height={32} />
-              <label className='text-gray-700'>Browse Files</label>
-              <label className='italic font-thin text-center text-[12px] text-gray-500 px-5'>
-                Supported formats Video (MP4, MOV, WMV, AVI), Photo (JPEG, PNG, TIFF)
-              </label>
-            </div>
-          </div>
+
+          <FileUploader />
           <div className='flex flex-col gap-2 w-auto mx-1'>
             <label className='text-black'>Notes</label>
             <Textarea

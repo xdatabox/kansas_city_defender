@@ -1,11 +1,16 @@
 'use client';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Badge } from '@/components/ui/badge';
 import Image from 'next/image';
 import Notifications from '@/components/svg/notifications.svg';
 import Close from '@/components/svg/close.svg';
 import ReadAllIcon from '@/components/svg/read-all.svg';
-import { ReactElement, useState } from 'react';
+import { ReactElement, useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
+import { ScrollArea } from '@radix-ui/react-scroll-area';
+import { IActivity } from '@/store/main.type';
+import { useMainStore } from '@/store/main.store';
+import { ACTIVITY_ICONS } from '@/consts/trans.const';
 
 interface INotificationProps {
   title?: string;
@@ -17,17 +22,23 @@ interface INotificationProps {
   verificationStatus?: string;
   note?: string;
   className?: string;
+  read?: boolean;
 }
 
 const NotificationItem = (props: INotificationProps) => {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { title, description, icon, time, location, activityType, verificationStatus, note } =
+  const { title, description, icon, time, location, activityType, verificationStatus, note, read } =
     props;
 
   return (
-    <div className='flex w-full rounded-md border border-gray-200 p-3 bg-white gap-1 items-start'>
+    <div className='relative flex w-full rounded-md border border-gray-200 p-3 bg-white gap-1 items-start'>
+      {!read ? (
+        <Badge variant='default' className='absolute right-0 mr-2'>
+          New
+        </Badge>
+      ) : null}
       <div className='flex w-[80px] mt-2'>{icon}</div>
-      <div className='w-auto rounded-md flex flex-col gap-1'>
+      <div className='w-full rounded-md flex flex-col gap-1'>
         <div className='flex flex-col justify-between'>
           <label className='text-gray-500 text-[14px]'>5 mins ago</label>
           <h2 className='font-bold text-[20px] text-black'>{title}</h2>
@@ -42,9 +53,34 @@ const NotificationItem = (props: INotificationProps) => {
     </div>
   );
 };
+
 export const Notification = (props: INotificationProps) => {
   const { className } = props;
   const [isVisible, setVisible] = useState<boolean>(false);
+  const [notifications, setNotifications] = useState<IActivity[]>([]);
+  const { activities, userActivities, setUnreadNotificationsCount, unreadNotificationsCount } =
+    useMainStore();
+
+  useEffect(() => {
+    if (!activities) return;
+
+    let count = 0;
+    const notifications = activities.map((activity) => {
+      const { id } = activity;
+      const index = userActivities.findIndex((userActivity) => userActivity.activity_id === id);
+      if (index >= 0) {
+        activity.is_read = false;
+        count += 1;
+      } else {
+        activity.is_read = true;
+      }
+
+      return activity;
+    });
+    setNotifications(notifications);
+    setUnreadNotificationsCount(count);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activities, userActivities]);
 
   return (
     <div>
@@ -53,12 +89,21 @@ export const Notification = (props: INotificationProps) => {
           onClick={() => setVisible(true)}
           className={cn(
             className,
-            'bg-[#F1F5F9] shadow-none p-2.5 hover:bg-[#F1F5F9] rounded-md h-[40px]'
+            'relative bg-[#F1F5F9] shadow-none p-2.5 hover:bg-[#F1F5F9] rounded-md h-[40px] border-2 overflow-visible'
           )}
         >
-          <Image src={Notifications} alt='Person' width={20} height={20} />
+          <Badge
+            hidden={!unreadNotificationsCount ? true : false}
+            variant='default'
+            className='absolute z-50 top-[-6px] right-[-6px] bg-[#FF1616] hover:bg-[#FF1616]'
+          >
+            {unreadNotificationsCount}
+          </Badge>
+          <div className='relative border'>
+            <Image src={Notifications} alt='Person' width={20} height={20} />
+          </div>
         </PopoverTrigger>
-        <PopoverContent className='w-[400px] p-0 overflow-hidden'>
+        <PopoverContent className='w-[400px] p-0 overflow-hidden mr-3'>
           <div className='absolute right-3 top-3 cursor-pointer rounded-full p-1 hover:bg-gray-300 transition-colors duration-300'>
             <Image
               className=''
@@ -69,37 +114,34 @@ export const Notification = (props: INotificationProps) => {
               onClick={() => setVisible(false)}
             />
           </div>
-          <div className='p-5'>
-            <div className='flex w-full justify-between'>
-              <div className='font-bold text-black'>NOTIFICATIONS</div>
+          <ScrollArea className='max-h-[80vh] w-full rounded-md mb-3 overflow-auto'>
+            <div className='p-5'>
+              <div className='flex w-full justify-between'>
+                <div className='font-bold text-black'>NOTIFICATIONS</div>
+              </div>
+              <div className='flex flex-row-reverse w-full mb-3 text-black'>
+                Mark All As Read
+                <Image src={ReadAllIcon} className='mr-3' alt='read-all' width={24} height={24} />
+              </div>
+              <div className='flex w-full gap-2 flex-col'>
+                {notifications.map((notification, index) => (
+                  <NotificationItem
+                    title={notification.title}
+                    description={notification.message}
+                    // eslint-disable-next-line @next/next/no-img-element
+                    icon={<img src={ACTIVITY_ICONS[notification.activity_type - 1]} alt='raid' />}
+                    verificationStatus='Community Verified'
+                    location={notification.location}
+                    time={Date.now()}
+                    activityType='ICE Raid'
+                    note={notification.message}
+                    read={notification.is_read}
+                    key={index}
+                  />
+                ))}
+              </div>
             </div>
-            <div className='flex flex-row-reverse w-full mb-3 text-black'>
-              Mark All As Read
-              <Image src={ReadAllIcon} className='mr-3' alt='read-all' width={24} height={24} />
-            </div>
-            <div className='flex w-full gap-2 flex-col'>
-              <NotificationItem
-                title='ICE RAID REPORTED'
-                description='desc'
-                icon={<img src='./images/notifications/ice-raid.png' alt='raid' />}
-                verificationStatus='Community Verified'
-                location='SE 40 Road'
-                time={Date.now()}
-                activityType='ICE Raid'
-                note='ICE checkpoint near the gas station, multiple vehicles stopped'
-              />
-              <NotificationItem
-                title='ICE RAID REPORTED'
-                description='desc'
-                icon={<img src='./images/notifications/ice-raid.png' alt='raid' />}
-                verificationStatus='Community Verified'
-                location='SE 40 Road'
-                time={Date.now()}
-                activityType='ICE Raid'
-                note='ICE checkpoint near the gas station, multiple vehicles stopped'
-              />
-            </div>
-          </div>
+          </ScrollArea>
           <div className='bg-black text-white py-2 flex justify-center text-[14px] font-bold'>
             VIEW ALL
           </div>
