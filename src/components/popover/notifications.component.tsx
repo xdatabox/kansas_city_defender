@@ -89,17 +89,19 @@ export const Notification = (props: INotificationProps) => {
           onClick={() => setVisible(true)}
           className={cn(
             className,
-            'relative bg-[#F1F5F9] shadow-none p-2.5 hover:bg-[#F1F5F9] rounded-md h-[40px] border-2 overflow-visible'
+            'relative bg-[#F1F5F9] shadow-none p-2.5 hover:bg-[#F1F5F9] rounded-md h-[40px] overflow-visible'
           )}
         >
-          <Badge
-            hidden={!unreadNotificationsCount ? true : false}
-            variant='default'
-            className='absolute z-50 top-[-6px] right-[-6px] bg-[#FF1616] hover:bg-[#FF1616]'
-          >
-            {unreadNotificationsCount}
-          </Badge>
-          <div className='relative border'>
+          {unreadNotificationsCount > 0 ? (
+            <Badge
+              hidden={true}
+              variant='default'
+              className='absolute z-50 top-[-6px] right-[-6px] bg-[#FF1616] hover:bg-[#FF1616]'
+            >
+              {unreadNotificationsCount}
+            </Badge>
+          ) : null}
+          <div className='relative '>
             <Image src={Notifications} alt='Person' width={20} height={20} />
           </div>
         </PopoverTrigger>
