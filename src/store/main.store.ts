@@ -69,7 +69,7 @@ export const useMainStore = create<IMainState>((set) => ({
   setActivities: (activities: IActivity[]) => set({ activities }),
   addActivity: (activity: IActivity) =>
     set((state) => ({
-      activities: [...state.activities, activity],
+      activities: [activity, ...state.activities],
     })),
   removeActivity: (activityId: string) =>
     set((state) => ({

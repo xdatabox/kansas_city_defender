@@ -14,7 +14,10 @@ export default function Home() {
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const loadActivities = async () => {
-    const { data } = await supabase.from('activities').select('*');
+    const { data } = await supabase
+      .from('activities')
+      .select('*')
+      .order('created_at', { ascending: false });
     console.log('activity data:', data);
     setActivities(data as IActivity[]);
   };
@@ -39,11 +42,7 @@ export default function Home() {
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const loadUserActivities = async () => {
-    const { data } = await supabase
-      .from('user_activities')
-      .select('*')
-      .eq('user_id', userInfo?.id)
-      .order('created_at', { ascending: true });
+    const { data } = await supabase.from('user_activities').select('*').eq('user_id', userInfo?.id);
     console.log('user_activity data:', data);
     setUserActivities(data as IUserActivity[]);
   };
@@ -71,7 +70,7 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    if (!userInfo?.id) return;
+    if (!(userInfo && userInfo.id)) return;
 
     loadUserActivities();
     registerNotificationSupabaseEvent();

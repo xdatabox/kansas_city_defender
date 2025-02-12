@@ -54,7 +54,7 @@ const IceContent = () => {
   };
 
   const handleReportActivity = async () => {
-    if (!userInfo?.id) {
+    if (!(userInfo && userInfo.id)) {
       alert('Please sign in first');
       return;
     }
@@ -89,6 +89,11 @@ const IceContent = () => {
         <div className='font-bold text-[24px] text-black'>REPORT ICE ACTIVITY</div>
       </div>
       <ScrollArea className='sm:h-[500px] w-full rounded-md px-5 mb-3 max-sm:max-h-[80vh] overflow-auto '>
+        {!(userInfo && userInfo.id) ? (
+          <div className='bg-orange-300 w-full p-3 rounded-md font-bold'>
+            Please sign in first to report your activity.
+          </div>
+        ) : null}
         <div className='text-[#64748b] py-2'>
           Report ICE activity instantly with location, type, and optional media—stay anonymous and
           help protect.
@@ -146,7 +151,11 @@ const IceContent = () => {
               onChange={(e) => setNote(e.target.value)}
             />
           </div>
-          <Button className='flex w-auto mx-1 text-[14px] font-bold' onClick={handleReportActivity}>
+          <Button
+            disabled={userInfo && userInfo.id ? false : true}
+            className='flex w-auto mx-1 text-[14px] font-bold'
+            onClick={handleReportActivity}
+          >
             REPORT ACTIVITY
           </Button>
         </div>

@@ -11,12 +11,13 @@ import { ScrollArea } from '@radix-ui/react-scroll-area';
 import { IActivity } from '@/store/main.type';
 import { useMainStore } from '@/store/main.store';
 import { ACTIVITY_ICONS } from '@/consts/trans.const';
+import { formatDate, timeAgo } from '@/utils/time.utils';
 
 interface INotificationProps {
   title?: string;
   description?: string;
   icon?: ReactElement;
-  time?: number;
+  time?: string;
   location?: string;
   activityType?: string;
   verificationStatus?: string;
@@ -40,14 +41,14 @@ const NotificationItem = (props: INotificationProps) => {
       <div className='flex w-[80px] mt-2'>{icon}</div>
       <div className='w-full rounded-md flex flex-col gap-1'>
         <div className='flex flex-col justify-between'>
-          <label className='text-gray-500 text-[14px]'>5 mins ago</label>
+          <label className='text-gray-500 text-[14px]'>{timeAgo(time as string)}</label>
           <h2 className='font-bold text-[20px] text-black'>{title}</h2>
         </div>
         <div className='flex flex-col w-full justify-between'>
           <label className='text-black'>{note}</label>
         </div>
         <div className='flex flex-col w-full justify-between'>
-          <label className='text-gray-400 text-[12px]'>Friday 25th, 1:36PM</label>
+          <label className='text-gray-400 text-[12px]'>{formatDate(time as string)}</label>
         </div>
       </div>
     </div>
@@ -134,7 +135,7 @@ export const Notification = (props: INotificationProps) => {
                     icon={<img src={ACTIVITY_ICONS[notification.activity_type - 1]} alt='raid' />}
                     verificationStatus='Community Verified'
                     location={notification.location}
-                    time={Date.now()}
+                    time={notification.created_at}
                     activityType='ICE Raid'
                     note={notification.message}
                     read={notification.is_read}
