@@ -45,6 +45,7 @@ export const LiveNotification = (props: ILiveNotificationProps) => {
           <label className='text-gray-500 text-[12px]'>Note</label>
           <label className='font-bold'>{note}</label>
         </div>
+        <div></div>
       </div>
     </div>
   );

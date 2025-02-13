@@ -15,21 +15,31 @@ import { Separator } from '../ui/separator';
 import { useTheme } from 'next-themes';
 import { useMainStore } from '@/store/main.store';
 import { MAP_ZOOM } from '@/consts/mapbox.const';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import Spinner from '../@core/spinner.component';
 
 interface IControllerProps {
   icon?: StaticImport;
   iconGroup?: StaticImport[];
   changeZoom?: (increment: boolean) => void;
+  loading?: boolean;
 }
 
 export const Controller = (props: IControllerProps) => {
-  const { icon, iconGroup, changeZoom } = props;
+  const { icon, iconGroup, changeZoom, loading } = props;
 
   if (icon)
     return (
-      <div className='bg-[#f1f5f9] p-1 rounded-md cursor-pointer shadow-md dark:bg-gray-700'>
-        <Image src={icon} alt='icon' className='svg-icon dark:invert dark:hue-rotate-180' />
+      <div className='bg-[#f1f5f9] p-1 rounded-md cursor-pointer shadow-md dark:bg-gray-700 flex justify-center items-center'>
+        {loading ? (
+          <Spinner
+            size={14}
+            className='border-[#000000] my-[0.32rem] mx-1.5 dark:invert dark:hue-rotate-180'
+            color='ffffff'
+          />
+        ) : (
+          <Image src={icon} alt='icon' className='svg-icon dark:invert dark:hue-rotate-180' />
+        )}
       </div>
     );
 
@@ -72,7 +82,7 @@ export function SwitchDemo() {
 
 export const Category = () => {
   return (
-    <div className='flex gap-5 p-1 bg-[#f1f5f9] m-4 rounded-lg px-3 shadow-md pointer-events-auto dark:bg-gray-700 max-sm:flex-col max-sm:gap-2'>
+    <div className='flex gap-5 p-1 bg-[#f1f5f9] m-4 rounded-lg px-3 shadow-md dark:bg-gray-700 max-sm:flex-col max-sm:gap-2 opacity-0'>
       <div className='flex items-center gap-2'>
         <div className='w-[14px] h-[14px] rounded-full bg-[#ef4444]'></div>
         <label className='opacity-70 text-[12px] text-black dark:text-white'>High-Risk Zone</label>
@@ -94,6 +104,8 @@ export const Category = () => {
 export const ControlLayer = () => {
   const { theme, setTheme } = useTheme();
   const { darkMode, setDarkMode, zoom, setZoom } = useMainStore();
+  const [loadingMyLocation, setLoadingMyLocation] = useState<boolean>(false);
+  const { map } = useMainStore();
 
   const setThemeMode = () => {
     if (theme === 'dark') setDarkMode(false);
@@ -110,9 +122,34 @@ export const ControlLayer = () => {
     else setZoom(zoom - 1);
   };
 
+  const handleClickMyLocation = async () => {
+    try {
+      setLoadingMyLocation(true);
+      const response = await fetch('https://api64.ipify.org?format=json');
+      const { ip } = await response.json();
+
+      const responseLocation = await fetch(`https://ipinfo.io/${ip}/json`);
+      const data = await responseLocation.json();
+      const { loc } = data;
+      const locItems = loc.split(',');
+      const lat = parseFloat(locItems[0]);
+      const lng = parseFloat(locItems[1]);
+      console.log('ip info:', data);
+      setLoadingMyLocation(false);
+
+      if (map) {
+        map.flyTo({ center: [lng, lat], zoom: 12 });
+      }
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    } catch (err) {
+      setLoadingMyLocation(false);
+    }
+  };
+
   useEffect(() => {
     console.log('getting mode', theme);
     setDarkMode(theme === 'dark');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return (
     <div className='flex flex-col justify-between w-full h-full z-10 bg-gray-400 bg-opacity-0 pointer-events-none'>
@@ -135,7 +172,7 @@ export const ControlLayer = () => {
             </TabsList>
           </Tabs>
         </div>
-        <div className='flex p-1 bg-[#f1f5f9] m-4 rounded-lg p-2 shadow-md pointer-events-auto dark:bg-gray-700 max-sm:mt-5'>
+        <div className='flex bg-[#f1f5f9] m-4 rounded-lg p-2 shadow-md pointer-events-auto dark:bg-gray-700 max-sm:mt-5 hidden'>
           <SwitchDemo />
         </div>
       </div>
@@ -146,7 +183,9 @@ export const ControlLayer = () => {
             <Controller icon={darkMode ? LightIcon : DarkIcon} />
           </div>
           <Controller icon={MapIcon} />
-          <Controller icon={AimIcon} />
+          <div onClick={handleClickMyLocation}>
+            <Controller icon={AimIcon} loading={loadingMyLocation} />
+          </div>
           <Controller iconGroup={[ZoomInIcon, ZoomOutIcon]} changeZoom={changeZoom} />
         </div>
       </div>

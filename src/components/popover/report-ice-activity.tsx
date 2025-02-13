@@ -34,10 +34,18 @@ import { getLocationInfo } from '@/utils/mapbox.util';
 import { LngLat } from 'mapbox-gl';
 import { supabase } from '@/lib/supabase.lib';
 import Spinner from '../@core/spinner.component';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 
 interface IErrorType {
   title?: boolean;
   note?: boolean;
+  activityType?: boolean;
 }
 
 const IceContent = () => {
@@ -49,16 +57,19 @@ const IceContent = () => {
   const [uploading, setUploading] = useState<boolean>(false);
   const [usingLive, setUsingLive] = useState<boolean>(false);
   const [locationError, setLocationError] = useState<boolean>(false);
+  const [loaded, setLoaded] = useState<boolean>(false);
   const [errors, setErrors] = useState<IErrorType>({
     title: false,
     note: false,
+    activityType: false,
   });
+  const [openDialog, setOpenDialog] = useState<boolean>(false);
 
   const handleUseLiveLocationClick = async () => {
     setUsingLive(true);
     console.log('marker:', marker);
     if (!marker) {
-      alert('Please pick the position on the map');
+      setOpenDialog(true);
       setUsingLive(false);
       return;
     }
@@ -81,21 +92,21 @@ const IceContent = () => {
       setUploading(false);
       return;
     }
-    if (!activityType) {
-      console.log('activity type not selected');
-      setUploading(false);
-      return;
-    }
+
     if (!marker) {
       setLocationError(true);
       setUploading(false);
       return;
     }
 
-    if (!title || !note) {
-      if (!title) setErrors({ ...errors, title: true });
-      if (!note) setErrors({ ...errors, note: true });
-      console.log('title error', errors);
+    if (!title || !note || !activityType) {
+      setErrors({
+        ...errors,
+        title: title ? false : true,
+        note: note ? false : true,
+        activityType: activityType ? false : true,
+      });
+      console.log('title error', errors, title, note);
       setUploading(false);
       return;
     }
@@ -123,17 +134,37 @@ const IceContent = () => {
   };
 
   useEffect(() => {
-    if (title) setErrors({ ...errors, title: false });
-    if (note) setErrors({ ...errors, note: false });
-  }, [title, note]);
+    if (!loaded) return;
+    setErrors({
+      ...errors,
+      title: title ? false : true,
+      note: note ? false : true,
+      activityType: activityType ? false : true,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [title, note, activityType]);
 
   useEffect(() => {
     if (!marker) return;
     setLocationError(false);
   }, [marker]);
 
+  useEffect(() => {
+    setLoaded(true);
+  }, []);
+
   return (
     <div>
+      <Dialog open={openDialog} onOpenChange={setOpenDialog}>
+        {/* <DialogTrigger>Open</DialogTrigger> */}
+        <DialogContent className='flex w-[350px]'>
+          <DialogHeader className='flex flex-col gap-3'>
+            <DialogTitle>Warning</DialogTitle>
+            <DialogDescription>Please pick the position on the map</DialogDescription>
+          </DialogHeader>
+        </DialogContent>
+      </Dialog>
+
       <div className='p-5'>
         <div className='font-bold text-[24px] text-black'>REPORT ICE ACTIVITY</div>
       </div>
@@ -184,6 +215,9 @@ const IceContent = () => {
               <SelectTrigger className='w-full bg-white'>
                 <SelectValue className='text-gray-300' placeholder='Select activity type' />
               </SelectTrigger>
+              {errors.activityType ? (
+                <label className='text-[#FF1616] text-[12px]'>*This field is required</label>
+              ) : null}
               <SelectContent>
                 {_.map(ACTITIVITY_TYPE, (item, key) => (
                   <SelectItem

@@ -5,7 +5,9 @@ import { ILocationInfo } from '@/utils/mapbox.util';
 import { IActivity, IUserActivity } from './main.type';
 interface IMainState {
   map: Map | undefined;
-  setMap: (_map: Map) => void;
+  setMap: (_map: Map | undefined) => void;
+  mapChanged: number;
+  setMapChanged: (time: number) => void;
   darkMode: boolean;
   setDarkMode: (dark: boolean) => void;
   userInfo: User | undefined;
@@ -15,7 +17,7 @@ interface IMainState {
   zoom: number;
   setZoom: (zoom: number) => void;
   marker: Marker | undefined;
-  setMarker: (marker: Marker) => void;
+  setMarker: (marker: Marker | undefined) => void;
   selectedLocation: ILocationInfo;
   setSelectedLocation: (location: ILocationInfo) => void;
   fileUrl: string;
@@ -30,6 +32,7 @@ interface IMainState {
   removeUserActivity: (userActivityId: string) => void;
   unreadNotificationsCount: number;
   setUnreadNotificationsCount: (unreadNotificationsCount: number) => void;
+  mapboxPopupListeners: { [key: string]: string };
 }
 
 export const useMainStore = create<IMainState>((set) => ({
@@ -37,7 +40,10 @@ export const useMainStore = create<IMainState>((set) => ({
   setDarkMode: (dark) => set({ darkMode: dark }),
 
   map: undefined,
-  setMap: (map) => set((state) => (state.map === map ? state : { map })),
+  setMap: (map) => set({ map }),
+
+  mapChanged: 0,
+  setMapChanged: (time: number) => set({ mapChanged: time }),
 
   userInfo: undefined,
   setUserInfo: (info) =>
@@ -90,4 +96,5 @@ export const useMainStore = create<IMainState>((set) => ({
   unreadNotificationsCount: 0,
   setUnreadNotificationsCount: (unreadNotificationsCount: number) =>
     set({ unreadNotificationsCount }),
+  mapboxPopupListeners: {},
 }));

@@ -12,8 +12,11 @@ import { IActivity } from '@/store/main.type';
 import { useMainStore } from '@/store/main.store';
 import { ACTIVITY_ICONS } from '@/consts/trans.const';
 import { formatDate, timeAgo } from '@/utils/time.utils';
+import { supabase } from '@/lib/supabase.lib';
+import Spinner from '../@core/spinner.component';
 
 interface INotificationProps {
+  id?: string;
   title?: string;
   description?: string;
   icon?: ReactElement;
@@ -28,11 +31,40 @@ interface INotificationProps {
 
 const NotificationItem = (props: INotificationProps) => {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { title, description, icon, time, location, activityType, verificationStatus, note, read } =
-    props;
+  const { title, icon, time, note, read, id } = props;
+  const { userInfo, userActivities, removeUserActivity } = useMainStore();
+
+  const handleNotificationClick = async () => {
+    if (!(userInfo && userInfo.id)) return;
+    if (read) return;
+
+    const userId = userInfo.id;
+    const { data, error } = await supabase
+      .from('user_activities')
+      .delete()
+      .match({ user_id: userId, activity_id: id });
+    if (error) {
+      console.error('Error deleting record:', error);
+    } else {
+      const findIndex = userActivities.findIndex(
+        (userActivity) => userActivity.user_id === userId && userActivity.activity_id === id
+      );
+      if (findIndex >= 0) {
+        const userActivity = userActivities[findIndex];
+        removeUserActivity(userActivity.id);
+      }
+      console.log('Record deleted successfully:', data);
+    }
+  };
 
   return (
-    <div className='relative flex w-full rounded-md border border-gray-200 p-3 bg-white gap-1 items-start'>
+    <div
+      className={cn(
+        'relative flex w-full rounded-md border border-gray-200 p-3 bg-white gap-1 items-start',
+        !read ? 'hover:bg-gray-50 hover:shadow-md hover:cursor-pointer' : ''
+      )}
+      onClick={handleNotificationClick}
+    >
       {!read ? (
         <Badge variant='default' className='absolute right-0 mr-2'>
           New
@@ -59,8 +91,35 @@ export const Notification = (props: INotificationProps) => {
   const { className } = props;
   const [isVisible, setVisible] = useState<boolean>(false);
   const [notifications, setNotifications] = useState<IActivity[]>([]);
-  const { activities, userActivities, setUnreadNotificationsCount, unreadNotificationsCount } =
-    useMainStore();
+  const {
+    activities,
+    userActivities,
+    userInfo,
+    setUnreadNotificationsCount,
+    unreadNotificationsCount,
+    setUserActivities,
+  } = useMainStore();
+  const [removing, setRemoving] = useState<boolean>(false);
+  const handleRemoveAll = async () => {
+    if (!(userInfo && userInfo.id)) return;
+    if (!unreadNotificationsCount) return;
+
+    try {
+      setRemoving(true);
+      const userId = userInfo.id;
+      const { error } = await supabase.from('user_activities').delete().match({ user_id: userId });
+      if (error) {
+        console.error('Error deleting record:', error);
+      } else {
+        setUserActivities([]);
+        setRemoving(false);
+      }
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    } catch (err) {
+      console.log('err:', err);
+      setRemoving(false);
+    }
+  };
 
   useEffect(() => {
     if (!activities) return;
@@ -123,12 +182,31 @@ export const Notification = (props: INotificationProps) => {
                 <div className='font-bold text-black'>NOTIFICATIONS</div>
               </div>
               <div className='flex flex-row-reverse w-full mb-3 text-black'>
-                Mark All As Read
-                <Image src={ReadAllIcon} className='mr-3' alt='read-all' width={24} height={24} />
+                <div
+                  className={cn(
+                    'flex flex-row-reverse items-center w-fit rounded-md p-2  text-black',
+                    unreadNotificationsCount ? 'hover:bg-gray-50 hover:cursor-pointer' : ''
+                  )}
+                  onClick={handleRemoveAll}
+                >
+                  Mark All As Read
+                  {removing ? (
+                    <Spinner size={14} color='ffffff' className='border-black mx-3' />
+                  ) : (
+                    <Image
+                      src={ReadAllIcon}
+                      className='mr-3'
+                      alt='read-all'
+                      width={24}
+                      height={24}
+                    />
+                  )}
+                </div>
               </div>
               <div className='flex w-full gap-2 flex-col'>
                 {notifications.map((notification, index) => (
                   <NotificationItem
+                    id={notification.id}
                     title={notification.title}
                     description={notification.message}
                     // eslint-disable-next-line @next/next/no-img-element
@@ -145,9 +223,9 @@ export const Notification = (props: INotificationProps) => {
               </div>
             </div>
           </ScrollArea>
-          <div className='bg-black text-white py-2 flex justify-center text-[14px] font-bold'>
+          {/* <div className='bg-black text-white py-2 flex justify-center text-[14px] font-bold'>
             VIEW ALL
-          </div>
+          </div> */}
         </PopoverContent>
       </Popover>
     </div>

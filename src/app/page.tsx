@@ -9,9 +9,18 @@ import { useMainStore } from '@/store/main.store';
 import { IActivity, IUserActivity } from '@/store/main.type';
 
 export default function Home() {
-  const { userInfo, setUserInfo, setActivities, setUserActivities, addUserActivity } =
+  const { userInfo, setUserInfo, setActivities, setUserActivities, addUserActivity, addActivity } =
     useMainStore();
 
+  const handleTest = async () => {
+    const { data, error } = await await supabase.rpc('get_vote_counts');
+
+    if (error) {
+      console.error('Error fetching vote counts:', error);
+    } else {
+      console.log('===========Vote counts:', data);
+    }
+  };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const loadActivities = async () => {
     const { data } = await supabase
@@ -20,6 +29,8 @@ export default function Home() {
       .order('created_at', { ascending: false });
     console.log('activity data:', data);
     setActivities(data as IActivity[]);
+
+    handleTest();
   };
 
   const registerNotificationSupabaseEvent = () => {
@@ -63,9 +74,33 @@ export default function Home() {
 
     fetchSession();
     loadActivities();
-    // // Listen for session changes (login/logout)
-    // const { data: authListener } = supabase.auth.onAuthStateChange((event, session) => {
-    // });
+
+    supabase
+      .channel('table:activities')
+      .on(
+        'postgres_changes',
+        { event: 'INSERT', schema: 'public', table: 'activities' },
+        (payload) => {
+          const item = payload.new as IActivity;
+          console.log('=========🔴🔴 new report added:', item);
+          addActivity(item);
+        }
+      )
+      .on(
+        'postgres_changes',
+        { event: 'UPDATE', schema: 'public', table: 'activities' },
+        (payload) => {
+          console.log('Updated:', payload);
+        }
+      )
+      .on(
+        'postgres_changes',
+        { event: 'DELETE', schema: 'public', table: 'activities' },
+        (payload) => {
+          console.log('Deleted:', payload);
+        }
+      )
+      .subscribe();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
