@@ -156,7 +156,7 @@ export const Notification = (props: INotificationProps) => {
             <Badge
               hidden={true}
               variant='default'
-              className='absolute z-50 top-[-6px] right-[-6px] bg-[#FF1616] hover:bg-[#FF1616]'
+              className='absolute z-50 top-[-6px] right-[-6px] bg-[#FF1616] hover:bg-[#FF1616] rounded-full px-1 py-0.5'
             >
               {unreadNotificationsCount}
             </Badge>

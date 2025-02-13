@@ -1,30 +1,130 @@
 'use client';
-import React, { ReactElement } from 'react';
+import React, { ReactElement, useEffect, useState } from 'react';
 import { useMainStore } from '@/store/main.store';
 import UpvoteIcon from '@/components/svg/vote-up.svg';
-// import UpvoteCheckedIcon from '@/components/svg/vote-up-checked.svg';
+import UpvoteCheckedIcon from '@/components/svg/vote-up-checked.svg';
 import DownvoteIcon from '@/components/svg/vote-down.svg';
-// import DownvoteCheckedIcon from '@/components/svg/vote-down-checked.svg';
+import DownvoteCheckedIcon from '@/components/svg/vote-down-checked.svg';
 import Image from 'next/image';
 import { Separator } from '../ui/separator';
+import { timeAgo } from '@/utils/time.utils';
+import { supabase } from '@/lib/supabase.lib';
 
 interface ILiveNotificationProps {
   title?: string;
   description?: string;
   icon: ReactElement;
-  time: number;
+  time: string;
   location: string;
   activityType: string;
   verificationStatus: string;
   note: string;
+  id?: string;
 }
 
 export const LiveNotification = (props: ILiveNotificationProps) => {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { title, description, icon, time, location, activityType, verificationStatus, note } =
-    props;
+  const { title, icon, time, location, activityType, verificationStatus, note, id } = props;
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { isMobile } = useMainStore();
+  const { isMobile, userInfo } = useMainStore();
+  const [loading, setLoading] = useState<boolean>(false);
+  const [count, setCount] = useState<number>(0);
+  const [selfStatus, setSelfStatus] = useState<{ [key: string]: boolean }>({
+    voted: false,
+    status: false,
+  });
+
+  const loadSelfVoteStatus = async () => {
+    if (!(userInfo && userInfo.id))
+      return {
+        voted: false,
+        status: false,
+      };
+
+    const { data, error } = await supabase
+      .from('user_votes')
+      .select('*')
+      .eq('activity_id', id)
+      .eq('user_id', userInfo.id);
+    if (error)
+      return {
+        voted: false,
+        status: false,
+      };
+
+    if (data.length === 0)
+      return {
+        voted: false,
+        status: false,
+      };
+
+    const voted = data[0].is_voted;
+    return {
+      voted: true,
+      status: voted,
+    };
+  };
+
+  const loadVotesCount = async () => {
+    const { count } = await supabase
+      .from('user_votes')
+      .select('*', { count: 'exact', head: true })
+      .eq('activity_id', id)
+      .eq('is_voted', true);
+    console.log('Filtered count:', count);
+    setCount(count as number);
+
+    const selfStatus = await loadSelfVoteStatus();
+    setSelfStatus(selfStatus);
+    setLoading(false);
+  };
+
+  const insertVote = async (voted: boolean) => {
+    if (!(userInfo && userInfo.id)) return;
+
+    const { error } = await supabase.from('user_votes').insert([
+      {
+        user_id: userInfo.id,
+        activity_id: id,
+        is_voted: voted,
+      },
+    ]);
+
+    if (error) console.log('inserting vote error:', error);
+    else {
+      if (voted) setCount(count + 1);
+      setSelfStatus({
+        voted: true,
+        status: voted,
+      });
+    }
+  };
+
+  const updateVote = async (voted: boolean) => {
+    if (!(userInfo && userInfo.id)) return;
+    if (voted === selfStatus.status) return;
+
+    const { error } = await supabase
+      .from('user_votes')
+      .update({ is_voted: voted })
+      .eq('activity_id', id)
+      .eq('user_id', userInfo.id);
+
+    if (error) console.log('updating vote error:', error);
+    else {
+      if (voted) setCount(count + 1);
+      else setCount(count - 1 < 0 ? 0 : count - 1);
+      setSelfStatus({
+        voted: true,
+        status: voted,
+      });
+    }
+  };
+
+  useEffect(() => {
+    setLoading(true);
+    loadVotesCount();
+  }, []);
 
   return (
     <div className='flex flex-col w-[350px] rounded-md shadow-md p-3 bg-white gap-3'>
@@ -32,7 +132,7 @@ export const LiveNotification = (props: ILiveNotificationProps) => {
         {icon}
         <div className='flex flex-col justify-between'>
           <h2 className='font-bold text-[20px]'>{title}</h2>
-          <label className='text-gray-500 text-[14px]'>5 mins ago</label>
+          <label className='text-gray-500 text-[14px]'>{timeAgo(time as string)}</label>
         </div>
       </div>
       <div className='shadow-sm rounded-md flex flex-col p-3 gap-1'>
@@ -53,15 +153,37 @@ export const LiveNotification = (props: ILiveNotificationProps) => {
           <label className='font-bold'>{note}</label>
         </div>
         <Separator className='my-2 bg-gray-100' />
-        <div className='flex items-center justify-between w-[112px] rounded-full h-[34px] bg-[#fbfbff] px-3'>
-          <div>
-            <Image src={UpvoteIcon} alt='upvote' />
+        {!(userInfo && userInfo.id) ? (
+          <div className='flex items-center justify-between w-[112px] rounded-full h-[34px] bg-[#fbfbff] px-3'>
+            <div className='cursor-pointer'>
+              <Image src={UpvoteIcon} alt='upvote' />
+            </div>
+            <label className='text-[13px]'>{count}</label>
+            <div className='cursor-pointer'>
+              <Image src={DownvoteIcon} alt='downvote' />
+            </div>
           </div>
-          <label className='text-[13px]'>00</label>
-          <div>
-            <Image src={DownvoteIcon} alt='downvote' />
+        ) : selfStatus.voted ? (
+          <div className='flex items-center justify-between w-[112px] rounded-full h-[34px] bg-[#fbfbff] px-3'>
+            <div className='cursor-pointer' onClick={() => updateVote(true)}>
+              <Image src={selfStatus.status ? UpvoteCheckedIcon : UpvoteIcon} alt='upvote' />
+            </div>
+            <label className='text-[13px]'>{count}</label>
+            <div className='cursor-pointer' onClick={() => updateVote(false)}>
+              <Image src={selfStatus.status ? DownvoteIcon : DownvoteCheckedIcon} alt='downvote' />
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className='flex items-center justify-between w-[112px] rounded-full h-[34px] bg-[#fbfbff] px-3'>
+            <div className='cursor-pointer' onClick={() => insertVote(true)}>
+              <Image src={UpvoteIcon} alt='upvote' />
+            </div>
+            <label className='text-[13px]'>{count}</label>
+            <div className='cursor-pointer' onClick={() => insertVote(false)}>
+              <Image src={DownvoteIcon} alt='downvote' />
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
