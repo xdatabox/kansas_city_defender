@@ -28,6 +28,7 @@ export const LiveNotification = (props: ILiveNotificationProps) => {
   const { title, icon, time, location, activityType, verificationStatus, note, id } = props;
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { isMobile, userInfo, isAdmin } = useMainStore();
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [loading, setLoading] = useState<boolean>(false);
   const [count, setCount] = useState<number>(0);
   const [selfStatus, setSelfStatus] = useState<{ [key: string]: boolean }>({
