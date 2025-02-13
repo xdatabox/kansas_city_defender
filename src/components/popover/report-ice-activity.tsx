@@ -51,7 +51,7 @@ interface IErrorType {
 const IceContent = () => {
   const searchRef = useRef<CitySearchHandle>(null);
   const { marker, setSelectedLocation, selectedLocation, fileUrl, userInfo } = useMainStore();
-  const [activityType, setActivityTYpe] = useState<IActivityTypeItem>();
+  const [activityType, setActivityTYpe] = useState<IActivityTypeItem | null>(null);
   const [title, setTitle] = useState<string>('');
   const [note, setNote] = useState<string>('');
   const [uploading, setUploading] = useState<boolean>(false);
@@ -81,8 +81,10 @@ const IceContent = () => {
     setUsingLive(false);
   };
 
-  const handleSelectActivityType = (item: IActivityTypeItem) => {
-    setActivityTYpe(item);
+  const handleSelectActivityType = (value: string) => {
+    const findIndex: string = _.findKey(ACTITIVITY_TYPE, (item) => item.TYPE === value) as string;
+    if (!findIndex) return;
+    setActivityTYpe(ACTITIVITY_TYPE[findIndex as keyof typeof ACTITIVITY_TYPE]);
   };
 
   const handleReportActivity = async () => {
@@ -211,20 +213,18 @@ const IceContent = () => {
           </div>
           <div className='flex flex-col gap-2 w-auto mx-1'>
             <label className='text-black'>Activity Type</label>
-            <Select>
+            <Select onValueChange={(value) => handleSelectActivityType(value)}>
               <SelectTrigger className='w-full bg-white'>
                 <SelectValue className='text-gray-300' placeholder='Select activity type' />
               </SelectTrigger>
               {errors.activityType ? (
                 <label className='text-[#FF1616] text-[12px]'>*This field is required</label>
               ) : null}
-              <SelectContent>
+              <SelectContent
+                onChange={() => console.log('****************changed************************')}
+              >
                 {_.map(ACTITIVITY_TYPE, (item, key) => (
-                  <SelectItem
-                    value={item.TYPE}
-                    key={key}
-                    onClick={() => handleSelectActivityType(item)}
-                  >
+                  <SelectItem value={item.TYPE} key={key}>
                     {item.TYPE}
                   </SelectItem>
                 ))}

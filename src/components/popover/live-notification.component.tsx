@@ -1,5 +1,12 @@
+'use client';
 import React, { ReactElement } from 'react';
 import { useMainStore } from '@/store/main.store';
+import UpvoteIcon from '@/components/svg/vote-up.svg';
+// import UpvoteCheckedIcon from '@/components/svg/vote-up-checked.svg';
+import DownvoteIcon from '@/components/svg/vote-down.svg';
+// import DownvoteCheckedIcon from '@/components/svg/vote-down-checked.svg';
+import Image from 'next/image';
+import { Separator } from '../ui/separator';
 
 interface ILiveNotificationProps {
   title?: string;
@@ -45,7 +52,16 @@ export const LiveNotification = (props: ILiveNotificationProps) => {
           <label className='text-gray-500 text-[12px]'>Note</label>
           <label className='font-bold'>{note}</label>
         </div>
-        <div></div>
+        <Separator className='my-2 bg-gray-100' />
+        <div className='flex items-center justify-between w-[112px] rounded-full h-[34px] bg-[#fbfbff] px-3'>
+          <div>
+            <Image src={UpvoteIcon} alt='upvote' />
+          </div>
+          <label className='text-[13px]'>00</label>
+          <div>
+            <Image src={DownvoteIcon} alt='downvote' />
+          </div>
+        </div>
       </div>
     </div>
   );
