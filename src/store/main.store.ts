@@ -33,6 +33,8 @@ interface IMainState {
   unreadNotificationsCount: number;
   setUnreadNotificationsCount: (unreadNotificationsCount: number) => void;
   mapboxPopupListeners: { [key: string]: string };
+  isAdmin: boolean;
+  setAdmin: (isAdmin: boolean) => void;
 }
 
 export const useMainStore = create<IMainState>((set) => ({
@@ -72,10 +74,13 @@ export const useMainStore = create<IMainState>((set) => ({
   setFileUrl: (fileUrl) => set({ fileUrl }),
 
   activities: [],
-  setActivities: (activities: IActivity[]) => set({ activities }),
-  addActivity: (activity: IActivity) =>
+  setActivities: (activities: IActivity[]) => set({ activities: [...activities] }),
+  addActivity: (newActivity: IActivity) =>
     set((state) => ({
-      activities: [activity, ...state.activities],
+      activities: [
+        newActivity,
+        ...state.activities.filter((activity) => activity.id !== newActivity.id),
+      ],
     })),
   removeActivity: (activityId: string) =>
     set((state) => ({
@@ -97,4 +102,7 @@ export const useMainStore = create<IMainState>((set) => ({
   setUnreadNotificationsCount: (unreadNotificationsCount: number) =>
     set({ unreadNotificationsCount }),
   mapboxPopupListeners: {},
+
+  isAdmin: false,
+  setAdmin: (isAdmin: boolean) => set({ isAdmin }),
 }));

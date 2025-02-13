@@ -9,8 +9,16 @@ import { useMainStore } from '@/store/main.store';
 import { IActivity, IUserActivity } from '@/store/main.type';
 
 export default function Home() {
-  const { userInfo, setUserInfo, setActivities, setUserActivities, addUserActivity, addActivity } =
-    useMainStore();
+  const {
+    userInfo,
+    setUserInfo,
+    setActivities,
+    setUserActivities,
+    addUserActivity,
+    addActivity,
+    activities,
+    setAdmin,
+  } = useMainStore();
 
   const handleTest = async () => {
     const { data, error } = await await supabase.rpc('get_vote_counts');
@@ -70,6 +78,17 @@ export default function Home() {
       if (!expires_at) return;
       if (Date.now() / 1000 > expires_at) return;
       setUserInfo(session.user);
+
+      const email = session.user.email;
+      const { count } = await supabase
+        .from('trusted_orgs')
+        .select('*', { count: 'exact', head: true })
+        .eq('email', email);
+
+      if ((count as number) > 0) {
+        console.log('Filtered admin count:', count, email);
+        setAdmin(true);
+      }
     };
 
     fetchSession();
@@ -82,7 +101,7 @@ export default function Home() {
         { event: 'INSERT', schema: 'public', table: 'activities' },
         (payload) => {
           const item = payload.new as IActivity;
-          console.log('=========🔴🔴 new report added:', item);
+          console.log('=========🔴🔴 new report added:', item, activities);
           addActivity(item);
         }
       )
@@ -90,6 +109,8 @@ export default function Home() {
         'postgres_changes',
         { event: 'UPDATE', schema: 'public', table: 'activities' },
         (payload) => {
+          const newActivity = payload.new as IActivity;
+          addActivity(newActivity);
           console.log('Updated:', payload);
         }
       )

@@ -9,6 +9,7 @@ import Image from 'next/image';
 import { Separator } from '../ui/separator';
 import { timeAgo } from '@/utils/time.utils';
 import { supabase } from '@/lib/supabase.lib';
+import { Switch } from '../ui/switch';
 
 interface ILiveNotificationProps {
   title?: string;
@@ -17,7 +18,7 @@ interface ILiveNotificationProps {
   time: string;
   location: string;
   activityType: string;
-  verificationStatus: string;
+  verificationStatus: boolean | null;
   note: string;
   id?: string;
 }
@@ -26,13 +27,14 @@ export const LiveNotification = (props: ILiveNotificationProps) => {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { title, icon, time, location, activityType, verificationStatus, note, id } = props;
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { isMobile, userInfo } = useMainStore();
+  const { isMobile, userInfo, isAdmin } = useMainStore();
   const [loading, setLoading] = useState<boolean>(false);
   const [count, setCount] = useState<number>(0);
   const [selfStatus, setSelfStatus] = useState<{ [key: string]: boolean }>({
     voted: false,
     status: false,
   });
+  const [verifiedOn, setVerifiedOn] = useState<boolean>(verificationStatus as boolean);
 
   const loadSelfVoteStatus = async () => {
     if (!(userInfo && userInfo.id))
@@ -121,6 +123,13 @@ export const LiveNotification = (props: ILiveNotificationProps) => {
     }
   };
 
+  const handleVerifiedOnChange = async (checked: boolean) => {
+    const { error } = await supabase.from('activities').update({ verified: checked }).eq('id', id);
+    if (error) console.log('check verification failed error:', error);
+    else {
+      setVerifiedOn(checked);
+    }
+  };
   useEffect(() => {
     setLoading(true);
     loadVotesCount();
@@ -144,9 +153,17 @@ export const LiveNotification = (props: ILiveNotificationProps) => {
           <label className='text-gray-500 text-[12px]'>Activity Type</label>
           <label className='font-bold'>{activityType}</label>
         </div>
-        <div className='flex w-full justify-between'>
+        <div className='flex w-full justify-between items-center'>
           <label className='text-gray-500 text-[12px]'>Verification Status</label>
-          <label className='font-bold'>{verificationStatus}</label>
+          <div className='flex items-center justify-between gap-3 w-fit rounded-full h-[34px] bg-[#fbfbff] px-2'>
+            <label className='font-bold'>{verifiedOn ? 'Community Verified' : 'Unverified'}</label>
+            {isAdmin ? (
+              <Switch
+                checked={verifiedOn}
+                onCheckedChange={(checked) => handleVerifiedOnChange(checked)}
+              />
+            ) : null}
+          </div>
         </div>
         <div className='flex flex-col w-full justify-between'>
           <label className='text-gray-500 text-[12px]'>Note</label>

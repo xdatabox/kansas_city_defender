@@ -75,7 +75,7 @@ const CustomMap = () => {
     if (!map) return;
     if (!e.features) return;
     // eslint-disable-next-line @typescript-eslint/no-non-null-asserted-optional-chain
-    const { title, description, location, id, time } = e.features[0]?.properties!;
+    const { title, description, location, id, time, verified } = e.features[0]?.properties!;
 
     // Create the custom React component
     const popupContent = document.createElement('div');
@@ -86,7 +86,7 @@ const CustomMap = () => {
         description={description}
         // eslint-disable-next-line @next/next/no-img-element
         icon={<img src={ACTIVITY_ICONS[parseInt(key[4]) - 1]} alt='raid' />}
-        verificationStatus='Community Verified'
+        verificationStatus={verified}
         location={location}
         time={time}
         activityType='ICE Raid'
@@ -179,6 +179,7 @@ const CustomMap = () => {
                     location: subItem.location,
                     id: subItem.id,
                     time: subItem.created_at,
+                    verified: subItem.verified,
                   },
                 };
               }),
@@ -215,7 +216,7 @@ const CustomMap = () => {
 
   useEffect(() => {
     if (!mapLoaded) return;
-
+    console.log('=-================= activities changing');
     const dataByType: { [key: string]: IActivity[] } = {
       type1: [],
       type2: [],
@@ -255,6 +256,7 @@ const CustomMap = () => {
               location: subItem.location,
               id: subItem.id,
               time: subItem.created_at,
+              verified: subItem.verified,
             },
           };
         });

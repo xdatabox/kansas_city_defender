@@ -16,7 +16,7 @@ import {
 import { Button } from '../ui/button';
 import { Textarea } from '../ui/textarea';
 import { ScrollArea } from '../ui/scroll-area';
-import { useEffect, useRef, useState } from 'react';
+import { Dispatch, SetStateAction, useEffect, useRef, useState } from 'react';
 import { ACTITIVITY_TYPE, IActivityTypeItem } from '@/consts/trans.const';
 import _ from 'lodash';
 import { CitySearch, CitySearchHandle } from '../city-search';
@@ -41,6 +41,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { toast } from '@/hooks/use-toast';
 
 interface IErrorType {
   title?: boolean;
@@ -48,7 +49,12 @@ interface IErrorType {
   activityType?: boolean;
 }
 
-const IceContent = () => {
+interface IIceContentProps {
+  setVisible: Dispatch<SetStateAction<boolean>>;
+}
+
+const IceContent = (props: IIceContentProps) => {
+  const { setVisible } = props;
   const searchRef = useRef<CitySearchHandle>(null);
   const { marker, setSelectedLocation, selectedLocation, fileUrl, userInfo } = useMainStore();
   const [activityType, setActivityTYpe] = useState<IActivityTypeItem | null>(null);
@@ -130,6 +136,11 @@ const IceContent = () => {
       console.error('Error inserting notification:', error.message);
     } else {
       console.log('Inserted notification:', data);
+      setVisible(false);
+      toast({
+        title: 'SUCCESS',
+        description: 'User signed up successfully. Please confirm your email to sign in',
+      });
     }
 
     setUploading(false);
@@ -277,7 +288,7 @@ export const ReportIceActivity = () => {
           <DrawerTitle></DrawerTitle>
           <DrawerDescription></DrawerDescription>
         </DrawerHeader>
-        <IceContent />
+        <IceContent setVisible={setVisible} />
       </DrawerContent>
     </Drawer>
   ) : (
@@ -302,7 +313,7 @@ export const ReportIceActivity = () => {
               onClick={() => setVisible(false)}
             />
           </div>
-          <IceContent />
+          <IceContent setVisible={setVisible} />
         </PopoverContent>
       </Popover>
     </div>

@@ -10,6 +10,7 @@ export interface IActivity {
   file: string;
   user_id: string;
   is_read?: boolean;
+  verified?: boolean;
 }
 
 export interface IUserActivity {

@@ -85,24 +85,30 @@ export default function FileUploader() {
             </div>
           )
         ) : (
-          <div className='flex justify-center items-center flex-col rounded-md border-dashed min-h-[100px] border-2 bg-[#f1f5f9] p-5 gap-2'>
+          <div
+            className='flex justify-center items-center flex-col rounded-md border-dashed min-h-[100px] border-2 bg-[#f1f5f9] p-5 gap-2 cursor-pointer'
+            onClick={() => document.getElementById('fileUploader')?.click()} // Trigger file input click
+          >
             {uploading ? (
               <Spinner size={30} color={'000000'} className='border-[#f1f5f9]' />
             ) : (
               <Image src={UploadIcon} alt='upload' width={32} height={32} />
             )}
-            <label className='text-gray-700 cursor-pointer'>
-              <input
-                type='file'
-                className='hidden'
-                onChange={handleFileUpload}
-                accept='image/*,video/*'
-              />
-              Browse Files
-            </label>
+
+            <label className='text-gray-700 cursor-pointer'>Browse Files</label>
+
             <label className='italic font-thin text-center text-[12px] text-gray-500 px-5'>
               Supported formats Video (MP4, MOV, WMV, AVI), Photo (JPEG, PNG, TIFF)
             </label>
+
+            {/* Hidden file input */}
+            <input
+              id='fileUploader' // Assign an ID to reference it in onClick
+              type='file'
+              className='hidden'
+              onChange={handleFileUpload}
+              accept='image/*,video/*'
+            />
           </div>
         )}
       </div>
