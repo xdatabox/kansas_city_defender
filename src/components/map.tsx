@@ -42,7 +42,7 @@ const CustomMap = () => {
   const loadImages = () => {
     return new Promise((resolve) => {
       let actType = 1;
-      async.each(
+      async.eachSeries(
         ACTIVITY_ICONS,
         (item, callback) => {
           if (!map) return;
