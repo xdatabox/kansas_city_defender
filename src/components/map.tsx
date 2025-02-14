@@ -21,8 +21,9 @@ const CustomMap = () => {
     useMainStore();
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const markerRef = useRef<mapboxgl.Marker | null>(null);
-  const { setMarker, activities } = useMainStore();
+  const { setMarker, activities, pinMode } = useMainStore();
   const [mapLoaded, setMapLoaded] = useState<boolean>(false);
+  const isPinMode = useRef<boolean>(false);
 
   useEffect(() => {
     console.log('dark mode:', darkMode);
@@ -100,7 +101,7 @@ const CustomMap = () => {
     while (Math.abs(e.lngLat.lng - coordinates[0]) > 180) {
       coordinates[0] += e.lngLat.lng > coordinates[0] ? 360 : -360;
     }
-
+    map.flyTo({ center: [coordinates[0], coordinates[1]], zoom: 15 });
     new mapboxgl.Popup().setLngLat(coordinates).setDOMContent(popupContent).addTo(map);
   };
   useEffect(() => {
@@ -118,11 +119,26 @@ const CustomMap = () => {
   }, []);
 
   useEffect(() => {
+    isPinMode.current = pinMode;
+    if (!pinMode && markerRef.current) {
+      markerRef.current.remove();
+      setMarker(undefined);
+    }
+  }, [pinMode]);
+
+  useEffect(() => {
     setMapLoaded(false);
     if (!map) return;
 
     console.log('adding map changed', map, map);
     map.on('click', (e) => {
+      if (!isPinMode.current) {
+        if (markerRef.current) {
+          // map._removeMarker(marker);
+          markerRef.current.remove();
+        }
+        return;
+      }
       if (!map) return;
       const { lng, lat } = e.lngLat;
 

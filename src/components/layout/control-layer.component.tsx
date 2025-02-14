@@ -72,10 +72,11 @@ export const Controller = (props: IControllerProps) => {
 };
 
 export function SwitchDemo() {
+  const { pinMode, setPinMode } = useMainStore();
   return (
     <div className='flex z-50 items-center space-x-2 dark:bg-gray-700'>
-      <Label htmlFor='airplane-mode'>Anonymous Mode</Label>
-      <Switch id='airplane-mode' />
+      <Label htmlFor='airplane-mode'>Pin Drop Mode</Label>
+      <Switch checked={pinMode} onCheckedChange={(checked) => setPinMode(checked)} />
     </div>
   );
 }
@@ -172,7 +173,7 @@ export const ControlLayer = () => {
             </TabsList>
           </Tabs>
         </div>
-        <div className='flex bg-[#f1f5f9] m-4 rounded-lg p-2 shadow-md pointer-events-auto dark:bg-gray-700 max-sm:mt-5 hidden'>
+        <div className='flex bg-[#f1f5f9] m-4 rounded-lg p-2 shadow-md pointer-events-auto dark:bg-gray-700 max-sm:mt-5'>
           <SwitchDemo />
         </div>
       </div>

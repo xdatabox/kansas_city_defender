@@ -134,9 +134,50 @@ const KnowContent = () => {
             </AccordionContent>
           </AccordionItem>
         </Accordion>
+        <Accordion type='single' collapsible>
+          <AccordionItem value='item-1'>
+            <AccordionTrigger>
+              <div className='text-[16px] font-bold'>How to Identify Ops (ICE)</div>
+            </AccordionTrigger>
+            <AccordionContent>
+              <div className='flex w-full gap-1'>
+                <div className='text-sm'>1.</div>
+                <div className='text-sm pr-2'>
+                  Vehicles used by ICE (unmarked, tinted windows, etc.).
+                </div>
+              </div>
+              <div className='flex w-full gap-1'>
+                <div className='text-sm'>2.</div>
+                <div className='text-sm pr-2'>
+                  Disguises (plainclothes, construction gear, “Police” vests).
+                </div>
+              </div>
+              <div className='flex w-full gap-1'>
+                <div className='text-sm'>3.</div>
+                <div className='text-sm pr-2'>Common lies and how to respond.</div>
+              </div>
+              <div className='flex w-full gap-1'>
+                <div className='text-sm'>4.</div>
+                <div className='text-sm pr-2'>
+                  The difference between a real judicial warrant and an administrative warrant.
+                </div>
+              </div>
+              <div className='flex w-full gap-1'>
+                <div className='text-sm'>5.</div>
+                <div className='text-sm pr-2'>
+                  Early morning raid tactics and how to handle forced entry.
+                </div>
+              </div>
+              <div className='flex w-full gap-1'>
+                <div className='text-sm'>6.</div>
+                <div className='text-sm pr-2'>Step-by-step on what to do if ICE is spotted.</div>
+              </div>
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
         <div className='flex justify-between items-center mt-4'>
-          <div className='text-black'>Digital Security Tips</div>
-          <Button>
+          {/* <div className='text-black opacity-0'>Digital Security Tips</div> */}
+          <Button className='w-full flex mt-3'>
             <Image src={DownloadIcon} alt='download' width={24} height={24} />
             DOWNLOAD NOW
           </Button>

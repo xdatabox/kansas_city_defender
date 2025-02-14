@@ -35,6 +35,8 @@ interface IMainState {
   mapboxPopupListeners: { [key: string]: string };
   isAdmin: boolean;
   setAdmin: (isAdmin: boolean) => void;
+  pinMode: boolean;
+  setPinMode: (mode: boolean) => void;
 }
 
 export const useMainStore = create<IMainState>((set) => ({
@@ -105,4 +107,7 @@ export const useMainStore = create<IMainState>((set) => ({
 
   isAdmin: false,
   setAdmin: (isAdmin: boolean) => set({ isAdmin }),
+
+  pinMode: false,
+  setPinMode: (mode: boolean) => set({ pinMode: mode }),
 }));
