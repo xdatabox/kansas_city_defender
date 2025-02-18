@@ -65,3 +65,12 @@ export const formatDate = (date: string) => {
   // Format the final date string
   return `${dayOfWeek} ${dayOfMonth}${ordinalSuffix}, ${hours}:${minutes}${ampm}`;
 };
+
+export const getSimpleDateFormat = (date: number) => {
+  const time = new Date(date);
+  const years = time.getFullYear();
+  const months = time.getMonth() + 1;
+  const dates = time.getDate();
+
+  return `${months < 10 ? `0${months}` : months}.${dates < 10 ? `0${dates}` : dates}.${years}`;
+};

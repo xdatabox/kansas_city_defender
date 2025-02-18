@@ -10,7 +10,7 @@ import { Separator } from '../ui/separator';
 import { timeAgo } from '@/utils/time.utils';
 import { supabase } from '@/lib/supabase.lib';
 import { Switch } from '../ui/switch';
-
+import TrustedSourceIcon from '@/components/svg/trusted-source.svg';
 interface ILiveNotificationProps {
   title?: string;
   description?: string;
@@ -157,7 +157,15 @@ export const LiveNotification = (props: ILiveNotificationProps) => {
         <div className='flex w-full justify-between items-center'>
           <label className='text-gray-500 text-[12px]'>Verification Status</label>
           <div className='flex items-center justify-between gap-3 w-fit rounded-full h-[34px] bg-[#fbfbff] px-2'>
-            <label className='font-bold'>{verifiedOn ? 'Community Verified' : 'Unverified'}</label>
+            <label className='font-bold'>
+              {verifiedOn ? (
+                <div className='flex gap-1 items-center'>
+                  Trusted Source <Image src={TrustedSourceIcon} alt='' />
+                </div>
+              ) : (
+                'Unverified'
+              )}
+            </label>
             {isAdmin ? (
               <Switch
                 checked={verifiedOn}

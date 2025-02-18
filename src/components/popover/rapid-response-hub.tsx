@@ -44,15 +44,17 @@ export const RapidResponseHub = () => {
           <div className='flex flex-col gap-4 w-full mt-3'>
             <Button className='flex w-full text-[14px] font-bold'>
               <Image src={CallIcon} alt='call' width={24} height={24} />
-              CALL LEGAL AID
+              <a target='_blank' href='https://airrkc.org/'>
+                AIRR
+              </a>
             </Button>
             <Button variant={'outline'} className='flex w-full text-[14px] font-bold'>
               <Image src={HandshakeIcon} alt='call' width={24} height={24} />
-              CONTACT MUTUAL AID
+              LoudLight
             </Button>
             <Button variant={'outline'} className='flex w-full text-[14px] font-bold'>
               <Image src={ApartmentIcon} alt='call' width={24} height={24} />
-              FIND A SANCTUARY
+              KCMODA
             </Button>
           </div>
         </div>
@@ -87,15 +89,17 @@ export const RapidResponseHub = () => {
             <div className='flex flex-col gap-4 w-full mt-3'>
               <Button className='flex w-full text-[14px] font-bold'>
                 <Image src={CallIcon} alt='call' width={24} height={24} />
-                CALL LEGAL AID
+                <a target='_blank' href='https://airrkc.org/'>
+                  AIRR
+                </a>
               </Button>
               <Button variant={'outline'} className='flex w-full text-[14px] font-bold'>
                 <Image src={HandshakeIcon} alt='call' width={24} height={24} />
-                CONTACT MUTUAL AID
+                LoudLight
               </Button>
               <Button variant={'outline'} className='flex w-full text-[14px] font-bold'>
                 <Image src={ApartmentIcon} alt='call' width={24} height={24} />
-                FIND A SANCTUARY
+                KCMODA
               </Button>
             </div>
           </div>

@@ -125,18 +125,20 @@ export const Notification = (props: INotificationProps) => {
     if (!activities) return;
 
     let count = 0;
-    const notifications = activities.map((activity) => {
+    const result = activities.map((activity) => {
       const { id } = activity;
       const index = userActivities.findIndex((userActivity) => userActivity.activity_id === id);
       if (index >= 0) {
         activity.is_read = false;
         count += 1;
+        return activity;
       } else {
         activity.is_read = true;
       }
 
-      return activity;
+      return null;
     });
+    const notifications = result.filter((activity) => activity !== null);
     setNotifications(notifications);
     setUnreadNotificationsCount(count);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -156,7 +158,7 @@ export const Notification = (props: INotificationProps) => {
             <Badge
               hidden={true}
               variant='default'
-              className='absolute z-50 top-[-6px] right-[-6px] bg-[#FF1616] hover:bg-[#FF1616] rounded-full px-1 py-0.5'
+              className='absolute z-50 min-w-[22px] justify-center top-[-6px] right-[-6px] bg-[#FF1616] hover:bg-[#FF1616] rounded-full px-1 py-0.5'
             >
               {unreadNotificationsCount}
             </Badge>
@@ -203,23 +205,27 @@ export const Notification = (props: INotificationProps) => {
                   )}
                 </div>
               </div>
-              <div className='flex w-full gap-2 flex-col'>
-                {notifications.map((notification, index) => (
-                  <NotificationItem
-                    id={notification.id}
-                    title={notification.title}
-                    description={notification.message}
-                    // eslint-disable-next-line @next/next/no-img-element
-                    icon={<img src={ACTIVITY_ICONS[notification.activity_type - 1]} alt='raid' />}
-                    verificationStatus='Community Verified'
-                    location={notification.location}
-                    time={notification.created_at}
-                    activityType='ICE Raid'
-                    note={notification.message}
-                    read={notification.is_read}
-                    key={index}
-                  />
-                ))}
+              <div className='flex w-full gap-2 flex-col items-center'>
+                {notifications.length ? (
+                  notifications.map((notification, index) => (
+                    <NotificationItem
+                      id={notification.id}
+                      title={notification.title}
+                      description={notification.message}
+                      // eslint-disable-next-line @next/next/no-img-element
+                      icon={<img src={ACTIVITY_ICONS[notification.activity_type - 1]} alt='raid' />}
+                      verificationStatus='Community Verified'
+                      location={notification.location}
+                      time={notification.created_at}
+                      activityType='ICE Raid'
+                      note={notification.message}
+                      read={notification.is_read}
+                      key={index}
+                    />
+                  ))
+                ) : (
+                  <div className='text-gray-400'>No unread notifications</div>
+                )}
               </div>
             </div>
           </ScrollArea>

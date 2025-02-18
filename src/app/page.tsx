@@ -20,15 +20,6 @@ export default function Home() {
     setAdmin,
   } = useMainStore();
 
-  const handleTest = async () => {
-    const { data, error } = await await supabase.rpc('get_vote_counts');
-
-    if (error) {
-      console.error('Error fetching vote counts:', error);
-    } else {
-      console.log('===========Vote counts:', data);
-    }
-  };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const loadActivities = async () => {
     const { data } = await supabase
@@ -37,8 +28,6 @@ export default function Home() {
       .order('created_at', { ascending: false });
     console.log('activity data:', data);
     setActivities(data as IActivity[]);
-
-    handleTest();
   };
 
   const registerNotificationSupabaseEvent = () => {

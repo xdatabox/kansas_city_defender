@@ -15,15 +15,58 @@ import { Separator } from '../ui/separator';
 import { useTheme } from 'next-themes';
 import { useMainStore } from '@/store/main.store';
 import { MAP_ZOOM } from '@/consts/mapbox.const';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Spinner from '../@core/spinner.component';
-
+import { Calendar } from '@/components/ui/calendar';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Drawer, DrawerContent, DrawerTrigger } from '@/components/ui/drawer';
+import React from 'react';
+import { addDays } from 'date-fns';
+import { DateRange } from 'react-day-picker';
+import { cn } from '@/lib/utils';
+import { getSimpleDateFormat } from '@/utils/time.utils';
+import { supabase } from '@/lib/supabase.lib';
+import { IActivity } from '@/store/main.type';
 interface IControllerProps {
   icon?: StaticImport;
   iconGroup?: StaticImport[];
   changeZoom?: (increment: boolean) => void;
   loading?: boolean;
 }
+
+export const DatePickerWithRange = ({ className }: React.HTMLAttributes<HTMLDivElement>) => {
+  const [date, setDate] = React.useState<DateRange | undefined>({
+    from: new Date(Date.now()),
+    to: addDays(new Date(Date.now()), 3),
+  });
+  const { isMobile, setDateFrom, setDateTo } = useMainStore();
+
+  useEffect(() => {
+    if (!date) return;
+    if (date.from) setDateFrom(date.from.getTime());
+    else setDateFrom(0);
+
+    if (date.to) setDateTo(date.to.getTime());
+    else setDateTo(0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [date]);
+
+  return (
+    <div className={cn('grid gap-2', className)}>
+      <Calendar
+        initialFocus
+        mode='range'
+        defaultMonth={date?.from}
+        selected={date}
+        onSelect={(dates) => {
+          setDate(dates);
+          console.log('selected: dataes:', dates);
+        }}
+        numberOfMonths={isMobile ? 1 : 2}
+      />
+    </div>
+  );
+};
 
 export const Controller = (props: IControllerProps) => {
   const { icon, iconGroup, changeZoom, loading } = props;
@@ -106,7 +149,9 @@ export const ControlLayer = () => {
   const { theme, setTheme } = useTheme();
   const { darkMode, setDarkMode, zoom, setZoom } = useMainStore();
   const [loadingMyLocation, setLoadingMyLocation] = useState<boolean>(false);
-  const { map } = useMainStore();
+  const { map, isMobile, dateFrom, dateTo, setDateFrom, setDateTo, setActivities } = useMainStore();
+  const refFrom = useRef<string>('');
+  const refTo = useRef<string>('');
 
   const setThemeMode = () => {
     if (theme === 'dark') setDarkMode(false);
@@ -152,12 +197,73 @@ export const ControlLayer = () => {
     setDarkMode(theme === 'dark');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const handleTabsChange = async (value: string) => {
+    if (value === 'custom') return;
+
+    setDateFrom(0);
+    setDateTo(0);
+
+    if (value === 'all') {
+      const { data } = await supabase
+        .from('activities')
+        .select('*')
+        .order('created_at', { ascending: false });
+      setActivities(data as IActivity[]);
+    } else {
+      if (value === '24-hours') {
+        refTo.current = new Date(Date.now()).toISOString();
+        refFrom.current = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
+      } else if (value === '3-days') {
+        refTo.current = new Date(Date.now()).toISOString();
+        refFrom.current = new Date(Date.now() - 3 * 24 * 3600 * 1000).toISOString();
+      } else if (value === '7-days') {
+        refTo.current = new Date(Date.now()).toISOString();
+        refFrom.current = new Date(Date.now() - 7 * 24 * 3600 * 1000).toISOString();
+      }
+
+      const { data } = await supabase
+        .from('activities')
+        .select('*')
+        .gte('created_at::timestamp', refFrom.current)
+        .lte('created_at::timestamp', refTo.current)
+        .order('created_at', { ascending: false });
+      if (data) setActivities(data as IActivity[]);
+    }
+  };
+
+  const queryData = async () => {
+    const { data } = await supabase
+      .from('activities')
+      .select('*')
+      .gte('created_at::timestamp', refFrom.current)
+      .lte('created_at::timestamp', refTo.current)
+      .order('created_at', { ascending: false });
+    if (data) setActivities(data as IActivity[]);
+  };
+  useEffect(() => {
+    if (!dateFrom || !dateTo) return;
+    refTo.current = new Date(dateTo).toISOString();
+    refFrom.current = new Date(dateFrom).toISOString();
+
+    queryData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dateFrom, dateTo]);
   return (
     <div className='flex flex-col justify-between w-full h-full z-10 bg-gray-400 bg-opacity-0 pointer-events-none'>
       <div className='flex justify-between w-full items-start'>
         <div className='p-5 pointer-events-auto'>
-          <Tabs defaultValue='24-hours' className='shadow-md' orientation='vertical'>
+          <Tabs
+            defaultValue='all'
+            className='shadow-md'
+            orientation='vertical'
+            onValueChange={handleTabsChange}
+          >
             <TabsList aria-orientation='vertical'>
+              <TabsTrigger value='all' className='flex w-full'>
+                All
+              </TabsTrigger>
               <TabsTrigger value='24-hours' className='flex w-full'>
                 Last 24 Hours
               </TabsTrigger>
@@ -168,7 +274,29 @@ export const ControlLayer = () => {
                 Last 7 Days
               </TabsTrigger>
               <TabsTrigger value='custom' className='flex w-full'>
-                Custom
+                {isMobile ? (
+                  <Drawer>
+                    <DrawerTrigger>
+                      {!dateFrom || !dateTo
+                        ? 'Custom'
+                        : `${getSimpleDateFormat(dateFrom)} - ${getSimpleDateFormat(dateTo)}`}
+                    </DrawerTrigger>
+                    <DrawerContent className='m-2 px-5 pb-5'>
+                      <DatePickerWithRange className='flex justify-center w-full' />
+                    </DrawerContent>
+                  </Drawer>
+                ) : (
+                  <Popover>
+                    <PopoverTrigger>
+                      {!dateFrom || !dateTo
+                        ? 'Custom'
+                        : `${getSimpleDateFormat(dateFrom)} - ${getSimpleDateFormat(dateTo)}`}
+                    </PopoverTrigger>
+                    <PopoverContent className='w-auto bg-white border-gray-300 flex gap-3 flex-col mt-3 p-1'>
+                      <DatePickerWithRange />
+                    </PopoverContent>
+                  </Popover>
+                )}
               </TabsTrigger>
             </TabsList>
           </Tabs>

@@ -37,6 +37,10 @@ interface IMainState {
   setAdmin: (isAdmin: boolean) => void;
   pinMode: boolean;
   setPinMode: (mode: boolean) => void;
+  dateFrom: number;
+  dateTo: number;
+  setDateFrom: (from: number) => void;
+  setDateTo: (to: number) => void;
 }
 
 export const useMainStore = create<IMainState>((set) => ({
@@ -110,4 +114,9 @@ export const useMainStore = create<IMainState>((set) => ({
 
   pinMode: false,
   setPinMode: (mode: boolean) => set({ pinMode: mode }),
+
+  dateFrom: 0,
+  dateTo: 0,
+  setDateFrom: (from: number) => set({ dateFrom: from }),
+  setDateTo: (to: number) => set({ dateTo: to }),
 }));
