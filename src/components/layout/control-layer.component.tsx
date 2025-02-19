@@ -19,7 +19,6 @@ import { useEffect, useRef, useState } from 'react';
 import Spinner from '../@core/spinner.component';
 import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Drawer, DrawerContent, DrawerTrigger } from '@/components/ui/drawer';
 import React from 'react';
 import { addDays } from 'date-fns';
 import { DateRange } from 'react-day-picker';
@@ -27,11 +26,30 @@ import { cn } from '@/lib/utils';
 import { getSimpleDateFormat } from '@/utils/time.utils';
 import { supabase } from '@/lib/supabase.lib';
 import { IActivity } from '@/store/main.type';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
+import {
+  Drawer,
+  DrawerContent,
+  DrawerDescription,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from '@/components/ui/drawer';
+import { LegendContent } from '../popover/legend.component';
+
 interface IControllerProps {
   icon?: StaticImport;
   iconGroup?: StaticImport[];
   changeZoom?: (increment: boolean) => void;
   loading?: boolean;
+  isModal?: boolean;
 }
 
 export const DatePickerWithRange = ({ className }: React.HTMLAttributes<HTMLDivElement>) => {
@@ -69,7 +87,9 @@ export const DatePickerWithRange = ({ className }: React.HTMLAttributes<HTMLDivE
 };
 
 export const Controller = (props: IControllerProps) => {
-  const { icon, iconGroup, changeZoom, loading } = props;
+  const { icon, iconGroup, changeZoom, loading, isModal } = props;
+  const { isMobile } = useMainStore();
+  const [isLegendVisible, setLegendVisible] = useState<boolean>(false);
 
   if (icon)
     return (
@@ -80,6 +100,38 @@ export const Controller = (props: IControllerProps) => {
             className='border-[#000000] my-[0.32rem] mx-1.5 dark:invert dark:hue-rotate-180'
             color='ffffff'
           />
+        ) : isModal ? (
+          !isMobile ? (
+            <Dialog open={isLegendVisible} onOpenChange={setLegendVisible}>
+              <DialogTrigger>
+                <Image src={icon} alt='icon' className='svg-icon dark:invert dark:hue-rotate-180' />
+              </DialogTrigger>
+              <DialogContent className='min-w-[585px] overflow-hidden'>
+                <DialogHeader className='flex justify-center flex-col items-start'>
+                  <DialogTitle className='text-[24px]'>LEGENDS</DialogTitle>
+                  <DialogDescription>
+                    A directory of all reported activities and services.
+                  </DialogDescription>
+                </DialogHeader>
+                <LegendContent setLegendVisible={setLegendVisible} />
+              </DialogContent>
+            </Dialog>
+          ) : (
+            <Drawer open={isLegendVisible} onOpenChange={setLegendVisible}>
+              <DrawerTrigger>
+                <Image src={icon} alt='icon' className='svg-icon dark:invert dark:hue-rotate-180' />
+              </DrawerTrigger>
+              <DrawerContent className='p-3'>
+                <DrawerHeader className='flex justify-center flex-col items-start'>
+                  <DrawerTitle className='text-[24px]'>LEGENDS</DrawerTitle>
+                  <DrawerDescription>
+                    A directory of all reported activities and services.
+                  </DrawerDescription>
+                </DrawerHeader>
+                <LegendContent setLegendVisible={setLegendVisible} />
+              </DrawerContent>
+            </Drawer>
+          )
         ) : (
           <Image src={icon} alt='icon' className='svg-icon dark:invert dark:hue-rotate-180' />
         )}
@@ -311,7 +363,7 @@ export const ControlLayer = () => {
           <div onClick={setThemeMode}>
             <Controller icon={darkMode ? LightIcon : DarkIcon} />
           </div>
-          <Controller icon={MapIcon} />
+          <Controller icon={MapIcon} isModal />
           <div onClick={handleClickMyLocation}>
             <Controller icon={AimIcon} loading={loadingMyLocation} />
           </div>

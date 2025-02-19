@@ -17,6 +17,7 @@ import {
   DrawerTrigger,
 } from '@/components/ui/drawer';
 import { useMainStore } from '@/store/main.store';
+import { Separator } from '@radix-ui/react-separator';
 
 export const RapidResponseHub = () => {
   const [isVisible, setVisible] = useState<boolean>(false);
@@ -39,23 +40,54 @@ export const RapidResponseHub = () => {
         <div className='p-5'>
           <div className='font-bold text-[24px] text-black'>RAPID RESPONSE HUB</div>
           <div className='text-[#64748b] py-2'>
-            Get instant help from legal aid, shelters, and support networks.
+            Need immediate support? Our Verified Org Partners offer Hotlines, Community Defense,
+            Know Your Rights, & Support Networks. Tap below to connect!
           </div>
-          <div className='flex flex-col gap-4 w-full mt-3'>
+          <div className='flex flex-col gap-1 w-full mt-3'>
             <Button className='flex w-full text-[14px] font-bold'>
               <Image src={CallIcon} alt='call' width={24} height={24} />
               <a target='_blank' href='https://airrkc.org/'>
                 AIRR
               </a>
             </Button>
+            <div className='text-[12px] mt-1 text-gray-500'>
+              {`Community Defense, Advocacy, Organizing & Hotline to Report local ICE activity
+              (913.999.2398) (Donate(`}
+              <a
+                className='text-blue-600 hover:underline'
+                href='https://airrkc.org/donate'
+                target='_blank'
+              >
+                https://airrkc.org/donate
+              </a>
+              {`))`}
+            </div>
+            <Separator className='my-1  border-t border-gray-300 ' />
+
             <Button variant={'outline'} className='flex w-full text-[14px] font-bold'>
               <Image src={HandshakeIcon} alt='call' width={24} height={24} />
               LoudLight
             </Button>
+            <div className='text-[12px] mt-1 text-gray-500'>
+              Organizing, Policy & Advocacy, Direct Action & Rapid Response
+            </div>
+            <Separator className='my-1  border-t border-gray-300 ' />
+
             <Button variant={'outline'} className='flex w-full text-[14px] font-bold'>
               <Image src={ApartmentIcon} alt='call' width={24} height={24} />
               KCMODA
             </Button>
+            <div className='text-[12px] mt-1 text-gray-500'>
+              {`The Kansas/Missouri Dream Alliance (KCMODA)(`}
+              <a
+                className='text-blue-600 hover:underline'
+                href='https://www.ksmoda.org/about'
+                target='_blank'
+              >
+                https://www.ksmoda.org/about
+              </a>
+              {`)DACA Clinic + advocate for immigrant rights and higher education for undocumented youth`}
+            </div>
           </div>
         </div>
       </DrawerContent>
@@ -84,23 +116,54 @@ export const RapidResponseHub = () => {
           <div className='p-5'>
             <div className='font-bold text-[24px] text-black'>RAPID RESPONSE HUB</div>
             <div className='text-[#64748b] py-2'>
-              Get instant help from legal aid, shelters, and support networks.
+              Need immediate support? Our Verified Org Partners offer Hotlines, Community Defense,
+              Know Your Rights, & Support Networks. Tap below to connect!
             </div>
-            <div className='flex flex-col gap-4 w-full mt-3'>
+            <div className='flex flex-col gap-1 w-full mt-3'>
               <Button className='flex w-full text-[14px] font-bold'>
                 <Image src={CallIcon} alt='call' width={24} height={24} />
                 <a target='_blank' href='https://airrkc.org/'>
                   AIRR
                 </a>
               </Button>
+              <div className='text-[12px] mt-1 text-gray-500'>
+                {`Community Defense, Advocacy, Organizing & Hotline to Report local ICE activity
+              (913.999.2398) (Donate(`}
+                <a
+                  className='text-blue-600 hover:underline'
+                  href='https://airrkc.org/donate'
+                  target='_blank'
+                >
+                  https://airrkc.org/donate
+                </a>
+                {`))`}
+              </div>
+              <Separator className='my-1  border-t border-gray-300 ' />
+
               <Button variant={'outline'} className='flex w-full text-[14px] font-bold'>
                 <Image src={HandshakeIcon} alt='call' width={24} height={24} />
                 LoudLight
               </Button>
+              <div className='text-[12px] mt-1 text-gray-500'>
+                Organizing, Policy & Advocacy, Direct Action & Rapid Response
+              </div>
+              <Separator className='my-1  border-t border-gray-300 ' />
+
               <Button variant={'outline'} className='flex w-full text-[14px] font-bold'>
                 <Image src={ApartmentIcon} alt='call' width={24} height={24} />
                 KCMODA
               </Button>
+              <div className='text-[12px] mt-1 text-gray-500'>
+                {`The Kansas/Missouri Dream Alliance (KCMODA)(`}
+                <a
+                  className='text-blue-600 hover:underline'
+                  href='https://www.ksmoda.org/about'
+                  target='_blank'
+                >
+                  https://www.ksmoda.org/about
+                </a>
+                {`)DACA Clinic + advocate for immigrant rights and higher education for undocumented youth`}
+              </div>
             </div>
           </div>
         </PopoverContent>
