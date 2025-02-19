@@ -52,15 +52,19 @@ export const RapidResponseHub = () => {
             </Button>
             <div className='text-[12px] mt-1 text-gray-500'>
               {`Community Defense, Advocacy, Organizing & Hotline to Report local ICE activity
-              (913.999.2398) (Donate(`}
+              (`}
+              <a className='text-blue-600 hover:underline' href='tel:9139992398' target='_blank'>
+                913.999.2398
+              </a>
+              {`)(`}
               <a
                 className='text-blue-600 hover:underline'
                 href='https://airrkc.org/donate'
                 target='_blank'
               >
-                https://airrkc.org/donate
+                Donate
               </a>
-              {`))`}
+              {`)`}
             </div>
             <Separator className='my-1  border-t border-gray-300 ' />
 
@@ -78,13 +82,13 @@ export const RapidResponseHub = () => {
               KCMODA
             </Button>
             <div className='text-[12px] mt-1 text-gray-500'>
-              {`The Kansas/Missouri Dream Alliance (KCMODA)(`}
+              {`The Kansas/Missouri Dream Alliance (`}
               <a
                 className='text-blue-600 hover:underline'
                 href='https://www.ksmoda.org/about'
                 target='_blank'
               >
-                https://www.ksmoda.org/about
+                KCMODA
               </a>
               {`)DACA Clinic + advocate for immigrant rights and higher education for undocumented youth`}
             </div>
@@ -128,15 +132,19 @@ export const RapidResponseHub = () => {
               </Button>
               <div className='text-[12px] mt-1 text-gray-500'>
                 {`Community Defense, Advocacy, Organizing & Hotline to Report local ICE activity
-              (913.999.2398) (Donate(`}
+              (`}
+                <a className='text-blue-600 hover:underline' href='tel:9139992398' target='_blank'>
+                  913.999.2398
+                </a>
+                {`)(`}
                 <a
                   className='text-blue-600 hover:underline'
                   href='https://airrkc.org/donate'
                   target='_blank'
                 >
-                  https://airrkc.org/donate
+                  Donate
                 </a>
-                {`))`}
+                {`)`}
               </div>
               <Separator className='my-1  border-t border-gray-300 ' />
 
@@ -154,13 +162,13 @@ export const RapidResponseHub = () => {
                 KCMODA
               </Button>
               <div className='text-[12px] mt-1 text-gray-500'>
-                {`The Kansas/Missouri Dream Alliance (KCMODA)(`}
+                {`The Kansas/Missouri Dream Alliance (`}
                 <a
                   className='text-blue-600 hover:underline'
                   href='https://www.ksmoda.org/about'
                   target='_blank'
                 >
-                  https://www.ksmoda.org/about
+                  KCMODA
                 </a>
                 {`)DACA Clinic + advocate for immigrant rights and higher education for undocumented youth`}
               </div>
