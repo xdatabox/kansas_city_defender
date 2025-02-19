@@ -45,7 +45,7 @@ export const RapidResponseHub = () => {
           </div>
           <div className='flex flex-col gap-1 w-full mt-3'>
             <Button className='flex w-full text-[14px] font-bold'>
-              <Image src={CallIcon} alt='call' width={24} height={24} />
+              {/* <Image src={CallIcon} alt='call' width={24} height={24} /> */}
               <a target='_blank' href='https://airrkc.org/'>
                 AIRR
               </a>
@@ -69,28 +69,20 @@ export const RapidResponseHub = () => {
             <Separator className='my-1  border-t border-gray-300 ' />
 
             <Button variant={'outline'} className='flex w-full text-[14px] font-bold'>
-              <Image src={HandshakeIcon} alt='call' width={24} height={24} />
-              LoudLight
+              {/* <Image src={ApartmentIcon} alt='call' width={24} height={24} /> */}
+              KCMODA
             </Button>
             <div className='text-[12px] mt-1 text-gray-500'>
-              Organizing, Policy & Advocacy, Direct Action & Rapid Response
+              {`DACA Clinic + advocate for immigrant rights and higher education for undocumented youth`}
             </div>
             <Separator className='my-1  border-t border-gray-300 ' />
 
             <Button variant={'outline'} className='flex w-full text-[14px] font-bold'>
-              <Image src={ApartmentIcon} alt='call' width={24} height={24} />
-              KCMODA
+              {/* <Image src={HandshakeIcon} alt='call' width={24} height={24} /> */}
+              LoudLight
             </Button>
             <div className='text-[12px] mt-1 text-gray-500'>
-              {`The Kansas/Missouri Dream Alliance (`}
-              <a
-                className='text-blue-600 hover:underline'
-                href='https://www.ksmoda.org/about'
-                target='_blank'
-              >
-                KCMODA
-              </a>
-              {`)DACA Clinic + advocate for immigrant rights and higher education for undocumented youth`}
+              Organizing, Policy & Advocacy, Direct Action & Rapid Response
             </div>
           </div>
         </div>
@@ -125,7 +117,7 @@ export const RapidResponseHub = () => {
             </div>
             <div className='flex flex-col gap-1 w-full mt-3'>
               <Button className='flex w-full text-[14px] font-bold'>
-                <Image src={CallIcon} alt='call' width={24} height={24} />
+                {/* <Image src={CallIcon} alt='call' width={24} height={24} /> */}
                 <a target='_blank' href='https://airrkc.org/'>
                   AIRR
                 </a>
@@ -149,28 +141,21 @@ export const RapidResponseHub = () => {
               <Separator className='my-1  border-t border-gray-300 ' />
 
               <Button variant={'outline'} className='flex w-full text-[14px] font-bold'>
-                <Image src={HandshakeIcon} alt='call' width={24} height={24} />
+                {/* <Image src={ApartmentIcon} alt='call' width={24} height={24} /> */}
+                KCMODA
+              </Button>
+              <div className='text-[12px] mt-1 text-gray-500'>
+                {`DACA Clinic + advocate for immigrant rights and higher education for undocumented youth`}
+              </div>
+
+              <Separator className='my-1  border-t border-gray-300 ' />
+
+              <Button variant={'outline'} className='flex w-full text-[14px] font-bold'>
+                {/* <Image src={HandshakeIcon} alt='call' width={24} height={24} /> */}
                 LoudLight
               </Button>
               <div className='text-[12px] mt-1 text-gray-500'>
                 Organizing, Policy & Advocacy, Direct Action & Rapid Response
-              </div>
-              <Separator className='my-1  border-t border-gray-300 ' />
-
-              <Button variant={'outline'} className='flex w-full text-[14px] font-bold'>
-                <Image src={ApartmentIcon} alt='call' width={24} height={24} />
-                KCMODA
-              </Button>
-              <div className='text-[12px] mt-1 text-gray-500'>
-                {`The Kansas/Missouri Dream Alliance (`}
-                <a
-                  className='text-blue-600 hover:underline'
-                  href='https://www.ksmoda.org/about'
-                  target='_blank'
-                >
-                  KCMODA
-                </a>
-                {`)DACA Clinic + advocate for immigrant rights and higher education for undocumented youth`}
               </div>
             </div>
           </div>
