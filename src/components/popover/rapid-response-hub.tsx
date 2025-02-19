@@ -70,7 +70,9 @@ export const RapidResponseHub = () => {
 
             <Button variant={'outline'} className='flex w-full text-[14px] font-bold'>
               {/* <Image src={ApartmentIcon} alt='call' width={24} height={24} /> */}
-              KCMODA
+              <a href='https://www.ksmoda.org/about' target='_blank'>
+                KCMODA
+              </a>
             </Button>
             <div className='text-[12px] mt-1 text-gray-500'>
               {`DACA Clinic + advocate for immigrant rights and higher education for undocumented youth`}
@@ -79,7 +81,9 @@ export const RapidResponseHub = () => {
 
             <Button variant={'outline'} className='flex w-full text-[14px] font-bold'>
               {/* <Image src={HandshakeIcon} alt='call' width={24} height={24} /> */}
-              LoudLight
+              <a href='https://www.loudlight.org/' target='_blank'>
+                LoudLight
+              </a>
             </Button>
             <div className='text-[12px] mt-1 text-gray-500'>
               Organizing, Policy & Advocacy, Direct Action & Rapid Response
@@ -142,7 +146,9 @@ export const RapidResponseHub = () => {
 
               <Button variant={'outline'} className='flex w-full text-[14px] font-bold'>
                 {/* <Image src={ApartmentIcon} alt='call' width={24} height={24} /> */}
-                KCMODA
+                <a href='https://www.ksmoda.org/about' target='_blank'>
+                  KCMODA
+                </a>
               </Button>
               <div className='text-[12px] mt-1 text-gray-500'>
                 {`DACA Clinic + advocate for immigrant rights and higher education for undocumented youth`}
@@ -152,7 +158,9 @@ export const RapidResponseHub = () => {
 
               <Button variant={'outline'} className='flex w-full text-[14px] font-bold'>
                 {/* <Image src={HandshakeIcon} alt='call' width={24} height={24} /> */}
-                LoudLight
+                <a href='https://www.loudlight.org/' target='_blank'>
+                  LoudLight
+                </a>
               </Button>
               <div className='text-[12px] mt-1 text-gray-500'>
                 Organizing, Policy & Advocacy, Direct Action & Rapid Response
