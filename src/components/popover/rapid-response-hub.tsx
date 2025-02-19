@@ -116,8 +116,12 @@ export const RapidResponseHub = () => {
           <div className='p-5'>
             <div className='font-bold text-[24px] text-black'>RAPID RESPONSE HUB</div>
             <div className='text-[#64748b] py-2'>
-              Need immediate support? Our Verified Org Partners offer Hotlines, Community Defense,
-              Know Your Rights, & Support Networks. Tap below to connect!
+              <div className='text-[14px]'>Need immediate support?</div>
+              <div className='text-[14px]'>
+                Our Verified Org Partners offer Hotlines, Community Defense, Know Your Rights, &
+                Support Networks.
+              </div>
+              <div className='text-[14px]'>Tap below to connect!</div>
             </div>
             <div className='flex flex-col gap-1 w-full mt-3'>
               <Button className='flex w-full text-[14px] font-bold'>
