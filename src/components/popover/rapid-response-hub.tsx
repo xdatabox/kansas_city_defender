@@ -2,9 +2,9 @@
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import Image from 'next/image';
 import RingVolumeIcon from '@/components/svg/rign-volume.svg';
-import CallIcon from '@/components/svg/call.svg';
-import HandshakeIcon from '@/components/svg/handshake.svg';
-import ApartmentIcon from '@/components/svg/apartment.svg';
+// import CallIcon from '@/components/svg/call.svg';
+// import HandshakeIcon from '@/components/svg/handshake.svg';
+// import ApartmentIcon from '@/components/svg/apartment.svg';
 import Close from '@/components/svg/close.svg';
 import { Button } from '../ui/button';
 import { useState } from 'react';
