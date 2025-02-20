@@ -296,6 +296,7 @@ export const ReportIceActivity = () => {
       <Popover open={isVisible} onOpenChange={setVisible}>
         <PopoverTrigger className='flex items-center gap-1 text-sm bg-transparent text-black shadow-none hover:text-black hover:bg-transparent justify-center  max-sm:w-full max-sm:rounded-md '>
           <div
+            id='report-button'
             className='bg-[#FF1616] text-white hover:bg-[#FF1616] rounded-md p-3 max-sm:w-full flex justify-center'
             onClick={() => setVisible(true)}
           >

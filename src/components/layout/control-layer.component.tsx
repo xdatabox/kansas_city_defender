@@ -50,6 +50,7 @@ interface IControllerProps {
   changeZoom?: (increment: boolean) => void;
   loading?: boolean;
   isModal?: boolean;
+  id?: string;
 }
 
 export const DatePickerWithRange = ({ className }: React.HTMLAttributes<HTMLDivElement>) => {
@@ -87,13 +88,16 @@ export const DatePickerWithRange = ({ className }: React.HTMLAttributes<HTMLDivE
 };
 
 export const Controller = (props: IControllerProps) => {
-  const { icon, iconGroup, changeZoom, loading, isModal } = props;
+  const { icon, iconGroup, changeZoom, loading, isModal, id } = props;
   const { isMobile } = useMainStore();
   const [isLegendVisible, setLegendVisible] = useState<boolean>(false);
 
   if (icon)
     return (
-      <div className='bg-[#f1f5f9] p-1 rounded-md cursor-pointer shadow-md dark:bg-gray-700 flex justify-center items-center'>
+      <div
+        id={id}
+        className='bg-[#f1f5f9] p-1 rounded-md cursor-pointer shadow-md dark:bg-gray-700 flex justify-center items-center'
+      >
         {loading ? (
           <Spinner
             size={14}
@@ -140,7 +144,7 @@ export const Controller = (props: IControllerProps) => {
 
   if (iconGroup)
     return (
-      <div className='bg-[#f1f5f9] p-1 rounded-md shadow-md dark:bg-gray-700'>
+      <div id={id} className='bg-[#f1f5f9] p-1 rounded-md shadow-md dark:bg-gray-700'>
         {iconGroup.map((icon, index: number) =>
           index !== iconGroup.length - 1 ? (
             <div className='' key={`group_${index}`}>
@@ -169,7 +173,10 @@ export const Controller = (props: IControllerProps) => {
 export function SwitchDemo() {
   const { pinMode, setPinMode } = useMainStore();
   return (
-    <div className='flex z-50 items-center space-x-2 dark:bg-gray-700'>
+    <div
+      id='tour-map-interaction-pin'
+      className='flex z-50 items-center space-x-2 dark:bg-gray-700'
+    >
       <Label htmlFor='airplane-mode'>Pin Drop Mode</Label>
       <Switch checked={pinMode} onCheckedChange={(checked) => setPinMode(checked)} />
     </div>
@@ -303,7 +310,10 @@ export const ControlLayer = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dateFrom, dateTo]);
   return (
-    <div className='flex flex-col justify-between w-full h-full z-10 bg-gray-400 bg-opacity-0 pointer-events-none'>
+    <div
+      id='tour-map-interaction-container'
+      className='flex flex-col justify-between w-full h-full z-10 bg-gray-400 bg-opacity-0 pointer-events-none'
+    >
       <div className='flex justify-between w-full items-start'>
         <div className='p-5 pointer-events-auto'>
           <Tabs
@@ -361,13 +371,20 @@ export const ControlLayer = () => {
         <Category />
         <div className='flex flex-col p-5 gap-2 pointer-events-auto'>
           <div onClick={setThemeMode}>
-            <Controller icon={darkMode ? LightIcon : DarkIcon} />
+            <Controller
+              id='tour-map-interaction-change-theme'
+              icon={darkMode ? LightIcon : DarkIcon}
+            />
           </div>
-          <Controller icon={MapIcon} isModal />
+          <Controller id='tour-map-interaction-legend' icon={MapIcon} isModal />
           <div onClick={handleClickMyLocation}>
-            <Controller icon={AimIcon} loading={loadingMyLocation} />
+            <Controller id='tour-map-interaction-self' icon={AimIcon} loading={loadingMyLocation} />
           </div>
-          <Controller iconGroup={[ZoomInIcon, ZoomOutIcon]} changeZoom={changeZoom} />
+          <Controller
+            id='tour-map-interaction-zoom'
+            iconGroup={[ZoomInIcon, ZoomOutIcon]}
+            changeZoom={changeZoom}
+          />
         </div>
       </div>
     </div>

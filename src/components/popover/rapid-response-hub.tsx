@@ -53,16 +53,16 @@ export const RapidResponseHub = () => {
             <div className='text-[12px] mt-1 text-gray-500'>
               {`Community Defense, Advocacy, Organizing & Hotline to Report local ICE activity
               (`}
-              <a className='text-blue-600 hover:underline' href='tel:9139992398' target='_blank'>
-                913.999.2398
+              <a className='text-blue-600 hover:underline' href='tel:9012319819' target='_blank'>
+                (901)-231-9819
               </a>
               {`)(`}
               <a
                 className='text-blue-600 hover:underline'
-                href='https://airrkc.org/donate'
+                href='https://www.instagram.com/ournewfrontiers'
                 target='_blank'
               >
-                Donate
+                @ournewfrontiers
               </a>
               {`)`}
             </div>
@@ -133,16 +133,16 @@ export const RapidResponseHub = () => {
               <div className='text-[12px] mt-1 text-gray-500'>
                 {`Community Defense, Advocacy, Organizing & Hotline to Report local ICE activity
               (`}
-                <a className='text-blue-600 hover:underline' href='tel:9139992398' target='_blank'>
-                  913.999.2398
+                <a className='text-blue-600 hover:underline' href='tel:9012319819' target='_blank'>
+                  (901)-231-9819
                 </a>
                 {`)(`}
                 <a
                   className='text-blue-600 hover:underline'
-                  href='https://airrkc.org/donate'
+                  href='https://www.instagram.com/ournewfrontiers'
                   target='_blank'
                 >
-                  Donate
+                  @ournewfrontiers
                 </a>
                 {`)`}
               </div>

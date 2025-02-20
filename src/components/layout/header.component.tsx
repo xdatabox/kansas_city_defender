@@ -19,6 +19,8 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from '@/components/ui/drawer';
+import React from 'react';
+import { Tour } from '../popover/tour.component';
 
 const HeaderMobile = () => {
   return (
@@ -26,6 +28,7 @@ const HeaderMobile = () => {
       <div className='flex gap-10 items-center w-full justify-between'>
         <Image priority={true} src={Logo} alt='Logo' />
         <div className='flex gap3'>
+          <Tour className='mr-4' />
           <Notification className='mr-4' />
           <Authentication />
         </div>
@@ -59,12 +62,13 @@ const HeaderMobile = () => {
     </div>
   );
 };
+
 export const Header = () => {
   const { isMobile, setIsMobile } = useMainStore();
 
   useEffect(() => {
     const handleResize = () => {
-      setIsMobile(window.innerWidth <= 431); // Mobile is <= 768px
+      setIsMobile(window.innerWidth <= 768); // Mobile is <= 768px
     };
 
     handleResize(); // Check on initial load
@@ -106,7 +110,8 @@ export const Header = () => {
 
               <div className='w-[1px] border-l-[1px] h-[40px] dark:border-gray-200'></div>
 
-              <div className='flex gap3'>
+              <div className='flex gap3 items-center'>
+                <Tour className='mr-4' />
                 <Notification className='mr-4' />
                 <Authentication />
               </div>

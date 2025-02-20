@@ -284,13 +284,7 @@ const CustomMap = () => {
     });
   }, [mapLoaded, activities]);
 
-  return (
-    <div
-      ref={mapContainerRef}
-      className='map-container'
-      style={{ height: '100%', width: '100%' }}
-    />
-  );
+  return <div ref={mapContainerRef} style={{ height: '100%', width: '100%' }} />;
 };
 
 export default CustomMap;

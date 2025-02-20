@@ -41,6 +41,8 @@ interface IMainState {
   dateTo: number;
   setDateFrom: (from: number) => void;
   setDateTo: (to: number) => void;
+  tourKey: string;
+  setTourKey: (key: string) => void;
 }
 
 export const useMainStore = create<IMainState>((set) => ({
@@ -119,4 +121,7 @@ export const useMainStore = create<IMainState>((set) => ({
   dateTo: 0,
   setDateFrom: (from: number) => set({ dateFrom: from }),
   setDateTo: (to: number) => set({ dateTo: to }),
+
+  tourKey: '',
+  setTourKey: (key: string) => set({ tourKey: key }),
 }));
