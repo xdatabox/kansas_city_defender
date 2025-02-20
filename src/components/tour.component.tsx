@@ -22,18 +22,15 @@ const SpotlightTour = () => {
     const { action, status } = data;
     // eslint-disable-next-line react-hooks/rules-of-hooks
 
-    console.log('action:', action);
     // Detect when the user skips the tour
     if (action === 'skip') {
       setKey((prevKey) => prevKey + 1);
-      console.log('User skipped the tour.');
       setTourKey('');
     }
 
     // Detect when the last step is completed
     if (status === STATUS.FINISHED) {
       setKey((prevKey) => prevKey + 1);
-      console.log('User completed the tour.');
       setTourKey('');
     }
 

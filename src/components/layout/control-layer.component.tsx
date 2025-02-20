@@ -369,7 +369,7 @@ export const ControlLayer = () => {
       </div>
       <div className='flex justify-between w-full items-end'>
         <Category />
-        <div className='flex flex-col p-5 gap-2 pointer-events-auto'>
+        <div className='flex flex-col p-5 gap-2 pointer-events-auto max-sm:mb-10'>
           <div onClick={setThemeMode}>
             <Controller
               id='tour-map-interaction-change-theme'

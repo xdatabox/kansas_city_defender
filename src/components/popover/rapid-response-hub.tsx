@@ -39,7 +39,7 @@ export const RapidResponseHub = () => {
         </DrawerHeader>
         <div className='p-5'>
           <div className='font-bold text-[24px] text-black'>RAPID RESPONSE HUB</div>
-          <div className='text-[#64748b] py-2'>
+          <div className='text-[#64748b] py-2  text-[14px]'>
             Need immediate support? Our Verified Org Partners offer Hotlines, Community Defense,
             Know Your Rights, & Support Networks. Tap below to connect!
           </div>
@@ -53,16 +53,16 @@ export const RapidResponseHub = () => {
             <div className='text-[12px] mt-1 text-gray-500'>
               {`Community Defense, Advocacy, Organizing & Hotline to Report local ICE activity
               (`}
-              <a className='text-blue-600 hover:underline' href='tel:9012319819' target='_blank'>
-                (901)-231-9819
+              <a className='text-blue-600 hover:underline' href='tel:9139992398' target='_blank'>
+                913.999.2398
               </a>
               {`)(`}
               <a
                 className='text-blue-600 hover:underline'
-                href='https://www.instagram.com/ournewfrontiers'
+                href='https://airrkc.org/donate'
                 target='_blank'
               >
-                @ournewfrontiers
+                Donate
               </a>
               {`)`}
             </div>
@@ -82,11 +82,23 @@ export const RapidResponseHub = () => {
             <Button variant={'outline'} className='flex w-full text-[14px] font-bold'>
               {/* <Image src={HandshakeIcon} alt='call' width={24} height={24} /> */}
               <a href='https://www.loudlight.org/' target='_blank'>
-                LoudLight
+                New Frontiers
               </a>
             </Button>
             <div className='text-[12px] mt-1 text-gray-500'>
-              Organizing, Policy & Advocacy, Direct Action & Rapid Response
+              Organizing, Policy & Advocacy, Direct Action & Rapid Response {` (`}
+              <a className='text-blue-600 hover:underline' href='tel:9012319819' target='_blank'>
+                (901)-231-9819
+              </a>
+              {`)(`}
+              <a
+                className='text-blue-600 hover:underline'
+                href='https://www.instagram.com/ournewfrontiers'
+                target='_blank'
+              >
+                @ournewfrontiers
+              </a>
+              {`)`}
             </div>
           </div>
         </div>
@@ -115,13 +127,9 @@ export const RapidResponseHub = () => {
           </div>
           <div className='p-5'>
             <div className='font-bold text-[24px] text-black'>RAPID RESPONSE HUB</div>
-            <div className='text-[#64748b] py-2'>
-              <div className='text-[14px]'>Need immediate support?</div>
-              <div className='text-[14px]'>
-                Our Verified Org Partners offer Hotlines, Community Defense, Know Your Rights, &
-                Support Networks.
-              </div>
-              <div className='text-[14px]'>Tap below to connect!</div>
+            <div className='text-[#64748b] py-2 text-[14px]'>
+              Need immediate support? Our Verified Org Partners offer Hotlines, Community Defense,
+              Know Your Rights, & Support Networks. Tap below to connect!
             </div>
             <div className='flex flex-col gap-1 w-full mt-3'>
               <Button className='flex w-full text-[14px] font-bold'>
@@ -133,16 +141,16 @@ export const RapidResponseHub = () => {
               <div className='text-[12px] mt-1 text-gray-500'>
                 {`Community Defense, Advocacy, Organizing & Hotline to Report local ICE activity
               (`}
-                <a className='text-blue-600 hover:underline' href='tel:9012319819' target='_blank'>
-                  (901)-231-9819
+                <a className='text-blue-600 hover:underline' href='tel:9139992398' target='_blank'>
+                  913.999.2398
                 </a>
                 {`)(`}
                 <a
                   className='text-blue-600 hover:underline'
-                  href='https://www.instagram.com/ournewfrontiers'
+                  href='https://airrkc.org/donate'
                   target='_blank'
                 >
-                  @ournewfrontiers
+                  Donate
                 </a>
                 {`)`}
               </div>
@@ -163,11 +171,23 @@ export const RapidResponseHub = () => {
               <Button variant={'outline'} className='flex w-full text-[14px] font-bold'>
                 {/* <Image src={HandshakeIcon} alt='call' width={24} height={24} /> */}
                 <a href='https://www.loudlight.org/' target='_blank'>
-                  LoudLight
+                  New Frontiers
                 </a>
               </Button>
               <div className='text-[12px] mt-1 text-gray-500'>
-                Organizing, Policy & Advocacy, Direct Action & Rapid Response
+                Organizing, Policy & Advocacy, Direct Action & Rapid Response{` (`}
+                <a className='text-blue-600 hover:underline' href='tel:9012319819' target='_blank'>
+                  (901)-231-9819
+                </a>
+                {`)(`}
+                <a
+                  className='text-blue-600 hover:underline'
+                  href='https://www.instagram.com/ournewfrontiers'
+                  target='_blank'
+                >
+                  @ournewfrontiers
+                </a>
+                {`)`}
               </div>
             </div>
           </div>
