@@ -6,15 +6,15 @@ import { useMainStore } from '@/store/main.store';
 import { tourInfo } from './tour';
 
 const SpotlightTour = () => {
-  const { tourKey } = useMainStore();
+  const { tourKey, isMobile } = useMainStore();
   const [steps, setSteps] = useState<Step[]>([]);
   const { setTourKey } = useMainStore();
   const [key, setKey] = useState(0);
-  const [stepIndex, setStepIndex] = useState<number>(0);
 
   useEffect(() => {
     if (!tourKey) return;
-    setSteps(tourInfo[tourKey].steps);
+    if (isMobile) setSteps(tourInfo[tourKey].stepsMobile);
+    else setSteps(tourInfo[tourKey].steps);
     setKey((prevKey) => prevKey + 1);
   }, [tourKey]);
 

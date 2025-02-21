@@ -108,6 +108,7 @@ export const RapidResponseHub = () => {
     <div className='max-sm:flex max-sm:w-full'>
       <Popover open={isVisible} onOpenChange={setVisible}>
         <PopoverTrigger
+          id='tour-rapid-response-hub'
           onClick={() => setVisible(true)}
           className='flex items-center gap-1 text-sm bg-transparent text-black shadow-none hover:text-black hover:bg-transparent max-sm:w-full max-sm:border-2 max-sm:rounded-md max-sm:p-3 justify-center'
         >

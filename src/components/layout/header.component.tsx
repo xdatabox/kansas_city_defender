@@ -21,15 +21,23 @@ import {
   DrawerTrigger,
 } from '@/components/ui/drawer';
 import React from 'react';
-import { Tour } from '../popover/tour.component';
 
 const HeaderMobile = () => {
+  const { setTourKey } = useMainStore();
+
   return (
     <div className='flex flex-col z-20 justify-between p-2 py-4 items-start w-full h-[143px] bg-[#F8FAFC] border-b-2 dark:border-gray-200'>
       <div className='flex gap-10 items-center w-full justify-between'>
         <Image priority={true} src={Logo} alt='Logo' />
         <div className='flex gap3'>
-          <Tour className='mr-4' />
+          <div className='relative bg-[#F1F5F9] shadow-none p-2.5 hover:bg-[#F1F5F9] rounded-md h-[40px] overflow-visible mr-4'>
+            <div
+              className='relative flex items-center'
+              onClick={() => setTourKey('map_interaction')}
+            >
+              <HelpCircle size={20} />
+            </div>
+          </div>
           <Notification className='mr-4' />
           <Authentication />
         </div>
