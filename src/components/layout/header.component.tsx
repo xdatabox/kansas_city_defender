@@ -11,6 +11,7 @@ import { CitySearch } from '../city-search';
 import { useEffect, Fragment } from 'react';
 import { Separator } from '../ui/separator';
 import { useMainStore } from '@/store/main.store';
+import { HelpCircle } from 'lucide-react';
 import {
   Drawer,
   DrawerContent,
@@ -64,7 +65,7 @@ const HeaderMobile = () => {
 };
 
 export const Header = () => {
-  const { isMobile, setIsMobile } = useMainStore();
+  const { isMobile, setIsMobile, setTourKey } = useMainStore();
 
   useEffect(() => {
     const handleResize = () => {
@@ -111,7 +112,14 @@ export const Header = () => {
               <div className='w-[1px] border-l-[1px] h-[40px] dark:border-gray-200'></div>
 
               <div className='flex gap3 items-center'>
-                <Tour className='mr-4' />
+                <div className='relative bg-[#F1F5F9] shadow-none p-2.5 hover:bg-[#F1F5F9] rounded-md h-[40px] overflow-visible mr-4'>
+                  <div
+                    className='relative flex items-center'
+                    onClick={() => setTourKey('map_interaction')}
+                  >
+                    <HelpCircle size={20} />
+                  </div>
+                </div>
                 <Notification className='mr-4' />
                 <Authentication />
               </div>

@@ -8,6 +8,7 @@ import { supabase } from '@/lib/supabase.lib';
 import { useMainStore } from '@/store/main.store';
 import { IActivity, IUserActivity } from '@/store/main.type';
 import SpotlightTour from '@/components/tour.component';
+import { DefenderTour } from '@/components/popover/global-tour.component';
 
 export default function Home() {
   const {
@@ -19,6 +20,7 @@ export default function Home() {
     addActivity,
     activities,
     setAdmin,
+    setDefenderTour,
   } = useMainStore();
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -84,6 +86,11 @@ export default function Home() {
     fetchSession();
     loadActivities();
 
+    const hideTour = localStorage.getItem('hideTour');
+    console.log('defender:', hideTour);
+    if (hideTour === 'true') setDefenderTour(false);
+    else setDefenderTour(true);
+
     supabase
       .channel('table:activities')
       .on(
@@ -126,6 +133,7 @@ export default function Home() {
   return (
     <div className='relative flex flex-col justify-between items-center bg-red-100 h-screen overflow-hidden scrollbar-hidden'>
       <SpotlightTour />
+      <DefenderTour />
       <Header />
       <ControlLayer />
       <Footer />

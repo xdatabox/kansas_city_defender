@@ -10,6 +10,7 @@ const SpotlightTour = () => {
   const [steps, setSteps] = useState<Step[]>([]);
   const { setTourKey } = useMainStore();
   const [key, setKey] = useState(0);
+  const [stepIndex, setStepIndex] = useState<number>(0);
 
   useEffect(() => {
     if (!tourKey) return;
@@ -33,10 +34,6 @@ const SpotlightTour = () => {
       setKey((prevKey) => prevKey + 1);
       setTourKey('');
     }
-
-    if (action === 'next') {
-      setKey((prevKey) => prevKey);
-    }
   };
 
   return (
@@ -44,13 +41,11 @@ const SpotlightTour = () => {
       key={key}
       steps={steps}
       run={tourKey ? true : false}
-      spotlightClicks={true}
-      continuous
+      spotlightClicks={false}
+      continuous={true}
       showSkipButton
-      showProgress
+      showProgress={true}
       disableOverlayClose={true}
-      disableScrolling={true}
-      scrollToFirstStep={false}
       hideCloseButton={true}
       callback={(data) => {
         if (!tourKey) return;

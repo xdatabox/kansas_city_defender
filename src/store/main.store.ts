@@ -43,6 +43,8 @@ interface IMainState {
   setDateTo: (to: number) => void;
   tourKey: string;
   setTourKey: (key: string) => void;
+  defenderTour: boolean;
+  setDefenderTour: (flag: boolean) => void;
 }
 
 export const useMainStore = create<IMainState>((set) => ({
@@ -124,4 +126,7 @@ export const useMainStore = create<IMainState>((set) => ({
 
   tourKey: '',
   setTourKey: (key: string) => set({ tourKey: key }),
+
+  defenderTour: true,
+  setDefenderTour: (flag: boolean) => set({ defenderTour: flag }),
 }));
