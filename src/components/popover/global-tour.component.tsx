@@ -41,7 +41,7 @@ const messages: IMessage[] = [
     title: 'Ready to Get Started?',
     message:
       'Explore the live ICE activity map, submit verified reports, and connect with rapid response teams. Together, we keep our communities safe.',
-    buttons: ['Get Started', 'Learn More'],
+    buttons: ['Get Started'],
   },
 ];
 export function DefenderTour() {
