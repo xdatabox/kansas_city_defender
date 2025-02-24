@@ -30,7 +30,10 @@ const HeaderMobile = () => {
       <div className='flex gap-10 items-center w-full justify-between'>
         <Image priority={true} src={Logo} alt='Logo' />
         <div className='flex gap3'>
-          <div className='relative bg-[#F1F5F9] shadow-none p-2.5 hover:bg-[#F1F5F9] rounded-md h-[40px] overflow-visible mr-4'>
+          <div
+            id='tour-map-help'
+            className='relative bg-[#F1F5F9] shadow-none p-2.5 hover:bg-[#F1F5F9] rounded-md h-[40px] overflow-visible mr-4'
+          >
             <div
               className='relative flex items-center'
               onClick={() => setTourKey('map_interaction')}
@@ -122,6 +125,7 @@ export const Header = () => {
               <div className='flex gap3 items-center'>
                 <div className='relative bg-[#F1F5F9] shadow-none p-2.5 hover:bg-[#F1F5F9] rounded-md h-[40px] overflow-visible mr-4'>
                   <div
+                    id='tour-map-help'
                     className='relative flex items-center'
                     onClick={() => setTourKey('map_interaction')}
                   >

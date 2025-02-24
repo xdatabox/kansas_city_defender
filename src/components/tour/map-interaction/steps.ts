@@ -19,7 +19,7 @@ export const mapInteractionSteps: Step[] = [
   },
   {
     target: '#tour-map-interaction-legend',
-    content: 'Click here to check all the reports.',
+    content: 'Understand what every symbol means by viewing the legend.',
     disableBeacon: true,
   },
   {
@@ -45,8 +45,14 @@ export const mapInteractionSteps: Step[] = [
   },
   {
     target: '#tour-rapid-response-hub',
-    content: 'Need immediate assistance? Call or text this hotline for legal aid.',
+    content:
+      'Need immediate assistance? Check out the Rapid Response Hub to connect with our Verified Org Partners.',
     disableBeacon: true,
+  },
+  {
+    target: '#tour-map-help',
+    content: 'To re-view any of these instructions, just click here.',
+    disableBeacon: false,
   },
 ];
 
@@ -69,7 +75,7 @@ export const mapInteractionStepsMobile: Step[] = [
   },
   {
     target: '#tour-map-interaction-legend',
-    content: 'Click here to check all the reports.',
+    content: 'Understand what every symbol means by viewing the legend.',
     disableBeacon: true,
   },
   {
@@ -82,5 +88,10 @@ export const mapInteractionStepsMobile: Step[] = [
     content:
       'You can adjust the map view by zooming in or out to explore details or get a broader perspective.',
     disableBeacon: true,
+  },
+  {
+    target: '#tour-map-help',
+    content: 'To re-view any of these instructions, just click here.',
+    // disableBeacon: true,
   },
 ];

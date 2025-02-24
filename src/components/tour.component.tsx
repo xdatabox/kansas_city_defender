@@ -56,10 +56,13 @@ const SpotlightTour = () => {
           arrowColor: '#333',
           backgroundColor: '#333',
           overlayColor: 'rgba(0, 0, 0, 0.3)',
-          primaryColor: '#ff9800',
+          primaryColor: '#FF1616',
           textColor: '#fff',
           zIndex: 1000,
         },
+      }}
+      locale={{
+        last: 'Complete', // Change "Last" to "Complete"
       }}
     />
   );
