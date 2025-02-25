@@ -39,7 +39,7 @@ const HeaderMobile = () => {
               className='relative flex items-center'
               onClick={() => setTourKey('map_interaction')}
             >
-              <HelpCircle size={20} />
+              <HelpCircle size={20} className='text-black' />
             </div>
           </div>
           <Notification className='mr-4' />
@@ -143,7 +143,7 @@ export const Header = () => {
                     className='relative flex items-center cursor-pointer'
                     onClick={() => setTourKey('map_interaction')}
                   >
-                    <HelpCircle size={20} />
+                    <HelpCircle size={20} className='text-black' />
                   </div>
                 </div>
                 <Notification className='mr-4' />
