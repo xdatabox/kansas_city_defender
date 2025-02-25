@@ -24,7 +24,7 @@ const SpotlightTour = () => {
     if (mobileShowmoreOpened)
       setTimeout(() => {
         setStepIndex(stepIndex + 1);
-      }, 100);
+      }, 1000);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mobileShowmoreOpened]);
 
