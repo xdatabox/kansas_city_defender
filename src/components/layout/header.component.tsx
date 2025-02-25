@@ -140,7 +140,7 @@ export const Header = () => {
                 <div className='relative bg-[#F1F5F9] shadow-none p-2.5 hover:bg-[#F1F5F9] rounded-md h-[40px] overflow-visible mr-4'>
                   <div
                     id='tour-map-help'
-                    className='relative flex items-center'
+                    className='relative flex items-center cursor-pointer'
                     onClick={() => setTourKey('map_interaction')}
                   >
                     <HelpCircle size={20} />
