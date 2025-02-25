@@ -60,6 +60,8 @@ const HeaderMobile = () => {
             <div
               id='tour-mobile-expand'
               className='w-[40px] h-[40px] flex justify-center items-center bg-black rounded-md'
+              onTouchStart={() => console.log('touch started')}
+              onTouchEnd={() => console.log('touch started')}
             >
               <Image src={MenuIcon} alt='menu' />
             </div>

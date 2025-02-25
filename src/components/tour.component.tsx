@@ -28,6 +28,27 @@ const SpotlightTour = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mobileShowmoreOpened]);
 
+  useEffect(() => {
+    const handleJoyrideClickFix = (event: MouseEvent) => {
+      const target = event.target as HTMLElement;
+      // Ensure it's inside Joyride's spotlight
+
+      if (target.classList[0]?.valueOf() == 'react-joyride__overlay') {
+        event.stopImmediatePropagation(); // Stop Joyride from blocking
+        event.preventDefault(); // Prevent default behavior
+
+        // Manually trigger the click event on the element
+        const element = document.getElementById('tour-mobile-expand') as HTMLElement;
+        element.click();
+      }
+    };
+
+    document.addEventListener('click', handleJoyrideClickFix, true);
+
+    return () => {
+      document.removeEventListener('click', handleJoyrideClickFix, true);
+    };
+  }, []);
   const callback = (data: CallBackProps) => {
     if (!data) return;
     const { action, status, index, type } = data;
@@ -58,9 +79,18 @@ const SpotlightTour = () => {
 
     // Detect when the user skips the tour
     if (action === 'skip') {
-      setKey((prevKey) => prevKey + 1);
-      setTourKey('');
-      setStepIndex(0);
+      setMobileShowmoreOpened(false);
+      if (isMobile && index >= 7 && index <= 9) {
+        setTimeout(() => {
+          setKey((prevKey) => prevKey + 1);
+          setStepIndex(0);
+          setTourKey('');
+        }, 500);
+      } else {
+        setKey((prevKey) => prevKey + 1);
+        setStepIndex(0);
+        setTourKey('');
+      }
     }
 
     // Detect when the last step is completed
