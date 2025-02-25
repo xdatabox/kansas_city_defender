@@ -107,6 +107,7 @@ export const CitySearch = forwardRef<CitySearchHandle, ICitySearchProps>((props,
       setSearchResults(data);
       setExceptionDisplay('NO RESULTS');
     }, 1000);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchValue]);
 
   return (

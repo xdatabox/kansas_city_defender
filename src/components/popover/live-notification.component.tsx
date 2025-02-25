@@ -134,6 +134,7 @@ export const LiveNotification = (props: ILiveNotificationProps) => {
   useEffect(() => {
     setLoading(true);
     loadVotesCount();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

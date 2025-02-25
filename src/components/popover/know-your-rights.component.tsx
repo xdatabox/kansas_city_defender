@@ -513,8 +513,9 @@ export const KnowYourRights = () => {
   const { isMobile } = useMainStore();
 
   return isMobile ? (
-    <Drawer>
+    <Drawer modal={false}>
       <DrawerTrigger
+        id='tour-know-your-rights'
         onClick={() => setVisible(true)}
         className='flex items-center gap-1 text-sm bg-transparent text-black shadow-none border-gray-200 hover:text-black hover:bg-transparent  max-sm:w-full max-sm:border-2 max-sm:rounded-md max-sm:p-3 justify-center'
       >

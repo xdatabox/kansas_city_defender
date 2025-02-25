@@ -45,6 +45,8 @@ interface IMainState {
   setTourKey: (key: string) => void;
   defenderTour: boolean;
   setDefenderTour: (flag: boolean) => void;
+  mobileShowmoreOpened: boolean;
+  setMobileShowmoreOpened: (flag: boolean) => void;
 }
 
 export const useMainStore = create<IMainState>((set) => ({
@@ -129,4 +131,7 @@ export const useMainStore = create<IMainState>((set) => ({
 
   defenderTour: true,
   setDefenderTour: (flag: boolean) => set({ defenderTour: flag }),
+
+  mobileShowmoreOpened: false,
+  setMobileShowmoreOpened: (flag: boolean) => set({ mobileShowmoreOpened: flag }),
 }));

@@ -21,9 +21,10 @@ import {
   DrawerTrigger,
 } from '@/components/ui/drawer';
 import React from 'react';
+import { cn } from '@/lib/utils';
 
 const HeaderMobile = () => {
-  const { setTourKey } = useMainStore();
+  const { setTourKey, mobileShowmoreOpened, setMobileShowmoreOpened, tourKey } = useMainStore();
 
   return (
     <div className='flex flex-col z-20 justify-between p-2 py-4 items-start w-full h-[143px] bg-[#F8FAFC] border-b-2 dark:border-gray-200'>
@@ -50,9 +51,16 @@ const HeaderMobile = () => {
 
       <div className='flex w-full justify-between items-center'>
         <CitySearch className='w-[350px]' />
-        <Drawer>
+        <Drawer
+          open={mobileShowmoreOpened}
+          onOpenChange={setMobileShowmoreOpened}
+          modal={tourKey ? false : true}
+        >
           <DrawerTrigger className='flex items-center gap-1 text-sm bg-transparent text-black shadow-none hover:text-black hover:bg-transparent'>
-            <div className='w-[40px] h-[40px] flex justify-center items-center bg-black rounded-md'>
+            <div
+              id='tour-mobile-expand'
+              className='w-[40px] h-[40px] flex justify-center items-center bg-black rounded-md'
+            >
               <Image src={MenuIcon} alt='menu' />
             </div>
           </DrawerTrigger>
@@ -61,7 +69,12 @@ const HeaderMobile = () => {
               <DrawerTitle></DrawerTitle>
               <DrawerDescription></DrawerDescription>
             </DrawerHeader>
-            <div className='flex flex-col gap-3 justify-between items-center p-5'>
+            <div
+              className={cn(
+                'flex flex-col gap-3 justify-between items-center p-5',
+                tourKey ? 'pointer-events-none' : ''
+              )}
+            >
               <RapidResponseHub />
 
               <KnowYourRights />
@@ -89,6 +102,7 @@ export const Header = () => {
     return () => {
       window.removeEventListener('resize', handleResize);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

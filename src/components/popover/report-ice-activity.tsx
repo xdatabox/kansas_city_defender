@@ -274,9 +274,10 @@ export const ReportIceActivity = () => {
   const { isMobile } = useMainStore();
 
   return isMobile ? (
-    <Drawer>
+    <Drawer modal={false}>
       <DrawerTrigger className='flex items-center gap-1 text-sm bg-transparent text-black shadow-none hover:text-black hover:bg-transparent justify-center  max-sm:w-full max-sm:rounded-md '>
         <div
+          id='tour-report-activity'
           className='bg-[#FF1616] text-white hover:bg-[#FF1616] rounded-md p-3 max-sm:w-full flex justify-center'
           onClick={() => setVisible(true)}
         >

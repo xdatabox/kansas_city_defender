@@ -199,10 +199,12 @@ export const LegendContent = (props: ILegendContentProps) => {
 
   useEffect(() => {
     setDisplays(_.slice(legends, (pageCurrent - 1) * countPerPage, pageCurrent * countPerPage));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pageCurrent]);
 
   useEffect(() => {
     setLegends([...activities]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

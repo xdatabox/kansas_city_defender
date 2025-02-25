@@ -33,11 +33,13 @@ const CustomMap = () => {
     else setMap(map.setStyle(MAP_STYLE.LIGHT));
     setMapChanged(Date.now());
     // map.fire('load');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [darkMode]);
 
   useEffect(() => {
     if (!map) return;
     map.setZoom(zoom);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [zoom]);
 
   const loadImages = () => {
@@ -116,6 +118,7 @@ const CustomMap = () => {
     const _map = new mapboxgl.Map(option);
     setMap(_map);
     setMapChanged(Date.now());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -124,6 +127,7 @@ const CustomMap = () => {
       markerRef.current.remove();
       setMarker(undefined);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pinMode]);
 
   useEffect(() => {
@@ -282,6 +286,7 @@ const CustomMap = () => {
         console.error('Source data is not a valid FeatureCollection');
       }
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mapLoaded, activities]);
 
   return <div ref={mapContainerRef} style={{ height: '100%', width: '100%' }} />;
