@@ -107,9 +107,9 @@ export const mapInteractionStepsMobile: Step[] = [
   },
   {
     target: '#tour-mobile-expand',
-    content: 'Click here to open Menu',
+    content: 'To proceed to the next step in the tour, open this menu here',
     disableBeacon: true,
-    spotlightClicks: true,
+    spotlightClicks: false,
   },
   {
     target: '#tour-report-activity',

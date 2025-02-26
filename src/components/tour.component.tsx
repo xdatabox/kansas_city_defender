@@ -49,9 +49,10 @@ const SpotlightTour = () => {
       document.removeEventListener('click', handleJoyrideClickFix, true);
     };
   }, []);
+
   const callback = (data: CallBackProps) => {
     if (!data) return;
-    const { action, status, index, type } = data;
+    const { action, status, index, type, step } = data;
     // eslint-disable-next-line react-hooks/rules-of-hooks
 
     console.log('moving:', type, index);
@@ -59,10 +60,23 @@ const SpotlightTour = () => {
       // Perform your custom operation here
       console.log(`Custom operation for step ${index}`);
 
-      setStepIndex(index + 1); // Manually advance stepIndex
-      // Simulate a delay before proceeding to the next step
-      // setTimeout(() => {
-      // }, 100); // Delay for 2 seconds (change as needed)
+      const delay = index === 6 ? 500 : 0;
+
+      if (isMobile && index === 6)
+        if (step?.target) {
+          const element =
+            typeof step.target === 'string'
+              ? (document.querySelector(step.target) as HTMLElement)
+              : (step.target as HTMLElement);
+
+          if (element && 'click' in element) {
+            element.click(); // Click only after a delay (e.g., user sees the change)
+          }
+        }
+
+      setTimeout(() => {
+        setStepIndex(index + 1); // Manually advance stepIndex
+      }, delay);
     }
 
     if (type === 'step:after' && action === 'prev') {
@@ -125,9 +139,6 @@ const SpotlightTour = () => {
           primaryColor: '#FF1616',
           textColor: '#fff',
           zIndex: 9999,
-        },
-        buttonNext: {
-          display: isMobile && stepIndex === 6 ? 'none' : 'block',
         },
       }}
       locale={{
