@@ -5,10 +5,10 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import PositionIcon from '@/components/svg/position.svg';
 import LocationIcon from '@/components/svg/location.svg';
-import { ScrollArea } from '@radix-ui/react-scroll-area';
 import { useMainStore } from '@/store/main.store';
 import { cn } from '@/lib/utils';
 import { ILocationInfo } from '@/utils/mapbox.util';
+import { ScrollBar, ScrollArea } from './ui/scroll-area';
 
 interface ICityItemProps {
   name: string;
@@ -127,7 +127,7 @@ export const CitySearch = forwardRef<CitySearchHandle, ICitySearchProps>((props,
       ) : null}
       {isVisible && (
         <div className='absolute flex flex-col gap-1 w-full z-40 rounded-md mt-2 bg-white border overflow-hidden'>
-          <ScrollArea className='max-h-[300px] w-full rounded-md'>
+          <ScrollArea className='h-[40vh] w-full rounded-md'>
             <div>
               {searchResults.length ? (
                 searchResults.map((item, index) => (
@@ -147,6 +147,7 @@ export const CitySearch = forwardRef<CitySearchHandle, ICitySearchProps>((props,
                 </div>
               )}
             </div>
+            <ScrollBar orientation='vertical' />
           </ScrollArea>
         </div>
       )}
