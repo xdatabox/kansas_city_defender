@@ -151,7 +151,7 @@ export const Notification = (props: INotificationProps) => {
           onClick={() => setVisible(true)}
           className={cn(
             className,
-            'relative bg-[#F1F5F9] shadow-none p-2.5 hover:bg-[#F1F5F9] rounded-md h-[40px] overflow-visible'
+            'relative bg-black shadow-none p-2.5 hover:bg-black rounded-md h-[40px] overflow-visible'
           )}
         >
           {unreadNotificationsCount > 0 ? (
@@ -164,7 +164,13 @@ export const Notification = (props: INotificationProps) => {
             </Badge>
           ) : null}
           <div className='relative '>
-            <Image src={Notifications} alt='Person' width={20} height={20} />
+            <Image
+              src={Notifications}
+              alt='Person'
+              width={20}
+              height={20}
+              className='svg-icon filter invert'
+            />
           </div>
         </PopoverTrigger>
         <PopoverContent className='w-[400px] p-0 overflow-hidden mr-3'>

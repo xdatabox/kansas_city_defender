@@ -45,7 +45,7 @@ const messages: IMessage[] = [
   },
 ];
 export function DefenderTour() {
-  const { defenderTour, setDefenderTour } = useMainStore();
+  const { defenderTour, setDefenderTour, setTourKey } = useMainStore();
   const [stepIndex, setStepIndex] = useState<number>(0);
   const [content, setContent] = useState<IMessage>(messages[0]);
 
@@ -60,7 +60,10 @@ export function DefenderTour() {
 
   const handleButtonClick = (key: string) => {
     if (key === 'Next') setStepIndex((prev) => prev + 1);
-    if (key === 'Get Started') setDefenderTour(false);
+    if (key === 'Get Started') {
+      setDefenderTour(false);
+      setTourKey('map_interaction');
+    }
     if (key === 'Learn More') setDefenderTour(false);
   };
 

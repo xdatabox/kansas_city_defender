@@ -1,6 +1,6 @@
 'use client';
 import Image from 'next/image';
-import Logo from '@/components/svg/union.svg';
+// import Logo from '@/components/svg/union.svg';
 import MenuIcon from '@/components/svg/menu.svg';
 import { Authentication } from '../popover/auth.component';
 import { Notification } from '../popover/notifications.component';
@@ -29,17 +29,19 @@ const HeaderMobile = () => {
   return (
     <div className='flex flex-col z-20 justify-between p-2 py-4 items-start w-full h-[143px] bg-[#F8FAFC] border-b-2 dark:border-gray-200'>
       <div className='flex gap-10 items-center w-full justify-between'>
-        <Image priority={true} src={Logo} alt='Logo' />
+        {/* <Image priority={true} src={Logo} alt='Logo' /> */}
+        <Image priority={true} src='/images/logo.webp' alt='Logo' width={80} height={40} />
+
         <div className='flex gap3'>
           <div
             id='tour-map-help'
-            className='relative bg-[#F1F5F9] shadow-none p-2.5 hover:bg-[#F1F5F9] rounded-md h-[40px] overflow-visible mr-4'
+            className='relative bg-black shadow-none p-2.5 rounded-md h-[40px] overflow-visible mr-4'
           >
             <div
               className='relative flex items-center'
               onClick={() => setTourKey('map_interaction')}
             >
-              <HelpCircle size={20} className='text-black' />
+              <HelpCircle size={20} className='text-white' />
             </div>
           </div>
           <Notification className='mr-4' />
@@ -114,7 +116,9 @@ export const Header = () => {
       ) : (
         <div className='flex z-20 justify-between px-4 items-center w-full h-[64px] bg-[#F8FAFC] border-b-2 dark:border-gray-200'>
           <div className='flex gap-10 items-center'>
-            <Image priority={true} src={Logo} alt='Logo' />
+            {/* <Image priority={true} src={Logo} alt='Logo' /> */}
+            <Image priority={true} src='/images/logo.webp' alt='Logo' width={80} height={40} />
+
             <CitySearch />
             {/* <Select>
             <SelectTrigger className='w-[384px] h-[40px] bg-white'>
@@ -139,13 +143,13 @@ export const Header = () => {
               <div className='w-[1px] border-l-[1px] h-[40px] dark:border-gray-200'></div>
 
               <div className='flex gap3 items-center'>
-                <div className='relative bg-[#F1F5F9] shadow-none p-2.5 hover:bg-[#F1F5F9] rounded-md h-[40px] overflow-visible mr-4'>
+                <div className='relative bg-black shadow-none p-2.5 rounded-md h-[40px] overflow-visible mr-4'>
                   <div
                     id='tour-map-help'
                     className='relative flex items-center cursor-pointer'
                     onClick={() => setTourKey('map_interaction')}
                   >
-                    <HelpCircle size={20} className='text-black' />
+                    <HelpCircle size={20} className='text-white' />
                   </div>
                 </div>
                 <Notification className='mr-4' />

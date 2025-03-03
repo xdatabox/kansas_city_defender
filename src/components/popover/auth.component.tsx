@@ -297,9 +297,15 @@ export const Authentication = () => {
         <Drawer open={isVisible} onOpenChange={setVisible}>
           <DrawerTrigger
             onClick={() => setVisible(true)}
-            className='bg-[#F1F5F9] shadow-none p-2.5 hover:bg-[#F1F5F9] rounded-md h-[40px]'
+            className='bg-black shadow-none p-2.5 hover:bg-black rounded-md h-[40px]'
           >
-            <Image src={Person} alt='Person' width={20} height={20} />
+            <Image
+              src={Person}
+              alt='Person'
+              width={20}
+              height={20}
+              className='svg-icon filter invert'
+            />
           </DrawerTrigger>
           <DrawerContent className='m-2 px-5 pb-5'>
             <DrawerHeader>
@@ -317,9 +323,15 @@ export const Authentication = () => {
         <Popover open={isVisible} onOpenChange={setVisible}>
           <PopoverTrigger
             onClick={() => setVisible(true)}
-            className='bg-[#F1F5F9] shadow-none p-2.5 hover:bg-[#F1F5F9] rounded-md h-[40px]'
+            className='bg-black shadow-none p-2.5 hover:bg-black rounded-md h-[40px]'
           >
-            <Image src={Person} alt='Person' width={20} height={20} />
+            <Image
+              src={Person}
+              alt='Person'
+              width={20}
+              height={20}
+              className='svg-icon filter invert'
+            />
           </PopoverTrigger>
           <PopoverContent
             className='w-[400px] bg-white border-gray-300
