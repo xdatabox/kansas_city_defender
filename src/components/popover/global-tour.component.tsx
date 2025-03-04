@@ -80,7 +80,7 @@ export function DefenderTour() {
         <DialogHeader>
           <DialogTitle className='text-[30px]'>{content.title}</DialogTitle>
           <DialogDescription className='mt-5'></DialogDescription>
-          <div className='text-black text-[16px]'>{content.message}</div>
+          <div className='text-black text-[16px] dark:text-white'>{content.message}</div>
         </DialogHeader>
 
         <div className='flex items-center space-x-2'>
