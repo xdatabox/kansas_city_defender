@@ -301,6 +301,15 @@ export const ControlLayer = () => {
       .order('created_at', { ascending: false });
     if (data) setActivities(data as IActivity[]);
   };
+
+  useEffect(() => {
+    // Load initial 24-hour data
+    refTo.current = new Date(Date.now()).toISOString();
+    refFrom.current = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
+    queryData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => {
     if (!dateFrom || !dateTo) return;
     refTo.current = new Date(dateTo).toISOString();
@@ -309,6 +318,7 @@ export const ControlLayer = () => {
     queryData();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dateFrom, dateTo]);
+
   return (
     <div
       id='tour-map-interaction-container'
@@ -317,7 +327,7 @@ export const ControlLayer = () => {
       <div className='flex justify-between w-full items-start'>
         <div className='p-5 pointer-events-auto'>
           <Tabs
-            defaultValue='all'
+            defaultValue='24-hours'
             className='shadow-md'
             orientation='vertical'
             onValueChange={handleTabsChange}
