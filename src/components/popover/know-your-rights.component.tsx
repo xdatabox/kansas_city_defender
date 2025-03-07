@@ -87,49 +87,21 @@ const KnowContent = () => {
         <Accordion type='single' collapsible>
           <AccordionItem value='item-1'>
             <AccordionTrigger>
-              <div className='text-[16px] font-bold'>Pre-written scripts for ICE interactions</div>
+              <div className='text-[16px] font-bold'>Valid vs. Invalid Judicial Warrants</div>
             </AccordionTrigger>
             <AccordionContent>
               <div className='flex w-full gap-1'>
                 <div className='text-sm'>1.</div>
                 <div className='text-sm pr-2'>
-                  <span className='underline'>Stay Calm & Silent</span> – You have the right to
-                  remain silent. Do not answer questions about your immigration status.
+                  <span className='underline'>A valid judicial warrant</span> is signed by a judge and must come from a federal court.
+                  It will have the person’s full name and clear legal authority.
                 </div>
               </div>
               <div className='flex w-full gap-1'>
                 <div className='text-sm'>2.</div>
                 <div className='text-sm pr-2'>
-                  <span className='underline'>Do Not Open the Door</span> – ICE cannot enter without
-                  a warrant signed by a judge. Ask them to slide it under the door.
-                </div>
-              </div>
-              <div className='flex w-full gap-1'>
-                <div className='text-sm'>3.</div>
-                <div className='text-sm pr-2'>
-                  <span className='underline'>Ask for a Lawyer</span> – You have the right to legal
-                  representation. Do not sign anything without consulting a lawyer.
-                </div>
-              </div>
-              <div className='flex w-full gap-1'>
-                <div className='text-sm'>4.</div>
-                <div className='text-sm pr-2'>
-                  <span className='underline'>Do Not Show False Documents</span> – Providing fake
-                  papers can make your case worse.
-                </div>
-              </div>
-              <div className='flex w-full gap-1'>
-                <div className='text-sm'>5.</div>
-                <div className='text-sm pr-2'>
-                  <span className='underline'>Record & Document</span> – If safe, take photos or
-                  videos and note badge numbers. Share only with trusted legal aid.
-                </div>
-              </div>
-              <div className='flex w-full gap-1'>
-                <div className='text-sm'>6.</div>
-                <div className='text-sm pr-2'>
-                  <span className='underline'>Know Your Emergency Contacts</span> – Have a plan with
-                  family and legal support ready.
+                  <span className='underline'>An ICE administrative warrant (often called an “ICE Warrant” – Form I-200 or I-205)</span>
+                  – is not signed by a judge and does not give ICE the right to enter a home without permission. ICE uses these fake warrants to trick people into opening their doors.
                 </div>
               </div>
             </AccordionContent>
