@@ -74,3 +74,7 @@ export const getSimpleDateFormat = (date: number) => {
 
   return `${months < 10 ? `0${months}` : months}.${dates < 10 ? `0${dates}` : dates}.${years}`;
 };
+
+export function formatToISOString(date: Date) {
+  return date.toISOString().replace(/T/, ' ').replace(/-/g, '.');
+}

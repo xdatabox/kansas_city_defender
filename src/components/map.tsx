@@ -198,7 +198,7 @@ const CustomMap = () => {
                     description: subItem.message,
                     location: subItem.location,
                     id: subItem.id,
-                    time: subItem.created_at,
+                    time: subItem.occured_at,
                     verified: subItem.verified,
                   },
                 };
@@ -275,7 +275,7 @@ const CustomMap = () => {
               description: subItem.message,
               location: subItem.location,
               id: subItem.id,
-              time: subItem.created_at,
+              time: subItem.occured_at,
               verified: subItem.verified,
             },
           };

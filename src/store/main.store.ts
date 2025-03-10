@@ -47,6 +47,10 @@ interface IMainState {
   setDefenderTour: (flag: boolean) => void;
   mobileShowmoreOpened: boolean;
   setMobileShowmoreOpened: (flag: boolean) => void;
+  dateMode: boolean;
+  setDateMode: (mode: boolean) => void;
+  occuredDate: Date | undefined;
+  setOccuredDate: (date: Date | undefined) => void;
 }
 
 export const useMainStore = create<IMainState>((set) => ({
@@ -134,4 +138,10 @@ export const useMainStore = create<IMainState>((set) => ({
 
   mobileShowmoreOpened: false,
   setMobileShowmoreOpened: (flag: boolean) => set({ mobileShowmoreOpened: flag }),
+
+  dateMode: false,
+  setDateMode: (mode: boolean) => set({ dateMode: mode }),
+
+  occuredDate: undefined,
+  setOccuredDate: (date) => set({ occuredDate: date }),
 }));

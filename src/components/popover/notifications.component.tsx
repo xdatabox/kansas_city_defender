@@ -222,7 +222,7 @@ export const Notification = (props: INotificationProps) => {
                       icon={<img src={ACTIVITY_ICONS[notification.activity_type - 1]} alt='raid' />}
                       verificationStatus='Community Verified'
                       location={notification.location}
-                      time={notification.created_at}
+                      time={notification.occured_at}
                       activityType='ICE Raid'
                       note={notification.message}
                       read={notification.is_read}

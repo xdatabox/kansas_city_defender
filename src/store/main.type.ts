@@ -3,6 +3,7 @@ export interface IActivity {
   title: string;
   message: string;
   created_at: string;
+  occured_at: string;
   activity_type: number;
   lng: number;
   lat: number;

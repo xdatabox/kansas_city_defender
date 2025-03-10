@@ -28,7 +28,7 @@ export default function Home() {
     const { data } = await supabase
       .from('activities')
       .select('*')
-      .order('created_at', { ascending: false });
+      .order('occured_at', { ascending: false });
     console.log('activity data:', data);
     setActivities(data as IActivity[]);
   };

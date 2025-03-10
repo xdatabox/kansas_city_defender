@@ -268,7 +268,7 @@ export const ControlLayer = () => {
       const { data } = await supabase
         .from('activities')
         .select('*')
-        .order('created_at', { ascending: false });
+        .order('occured_at', { ascending: false });
       setActivities(data as IActivity[]);
     } else {
       if (value === '24-hours') {
@@ -285,9 +285,9 @@ export const ControlLayer = () => {
       const { data } = await supabase
         .from('activities')
         .select('*')
-        .gte('created_at::timestamp', refFrom.current)
-        .lte('created_at::timestamp', refTo.current)
-        .order('created_at', { ascending: false });
+        .gte('occured_at::timestamp', refFrom.current)
+        .lte('occured_at::timestamp', refTo.current)
+        .order('occured_at', { ascending: false });
       if (data) setActivities(data as IActivity[]);
     }
   };
@@ -296,9 +296,9 @@ export const ControlLayer = () => {
     const { data } = await supabase
       .from('activities')
       .select('*')
-      .gte('created_at::timestamp', refFrom.current)
-      .lte('created_at::timestamp', refTo.current)
-      .order('created_at', { ascending: false });
+      .gte('occured_at::timestamp', refFrom.current)
+      .lte('occured_at::timestamp', refTo.current)
+      .order('occured_at', { ascending: false });
     if (data) setActivities(data as IActivity[]);
   };
 

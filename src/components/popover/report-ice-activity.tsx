@@ -42,6 +42,10 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { toast } from '@/hooks/use-toast';
+import { Switch } from '../ui/switch';
+import { Label } from '../ui/label';
+import { DatePicker } from '../@core/date-picker';
+import { formatToISOString } from '@/utils/time.utils';
 
 interface IErrorType {
   title?: boolean;
@@ -53,10 +57,24 @@ interface IIceContentProps {
   setVisible: Dispatch<SetStateAction<boolean>>;
 }
 
+const HappenSwitch = () => {
+  const { dateMode, setDateMode } = useMainStore();
+  return (
+    <div
+      id='tour-map-interaction-pin'
+      className='flex z-50 items-center space-x-2 dark:bg-gray-700'
+    >
+      <Label htmlFor='airplane-mode'>Now/Past</Label>
+      <Switch checked={dateMode} onCheckedChange={(checked) => setDateMode(checked)} />
+    </div>
+  );
+};
+
 const IceContent = (props: IIceContentProps) => {
   const { setVisible } = props;
   const searchRef = useRef<CitySearchHandle>(null);
-  const { marker, setSelectedLocation, selectedLocation, fileUrl, userInfo } = useMainStore();
+  const { marker, setSelectedLocation, selectedLocation, fileUrl, userInfo, occuredDate } =
+    useMainStore();
   const [activityType, setActivityTYpe] = useState<IActivityTypeItem | null>(null);
   const [title, setTitle] = useState<string>('');
   const [note, setNote] = useState<string>('');
@@ -129,6 +147,7 @@ const IceContent = (props: IIceContentProps) => {
         activity_type: activityType.VALUE,
         file: fileUrl,
         user_id: userInfo.id,
+        occured_at: formatToISOString(occuredDate ? occuredDate : new Date()),
       },
     ]);
 
@@ -241,6 +260,14 @@ const IceContent = (props: IIceContentProps) => {
                 ))}
               </SelectContent>
             </Select>
+          </div>
+
+          <div className='flex flex-col gap-2 w-auto mx-1'>
+            <label className='text-black'>Occured At</label>
+            <div className='flex justify-between'>
+              <DatePicker />
+              <HappenSwitch />
+            </div>
           </div>
 
           <FileUploader />

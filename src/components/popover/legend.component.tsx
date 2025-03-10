@@ -241,7 +241,7 @@ export const LegendContent = (props: ILegendContentProps) => {
                       icon={<img src={ACTIVITY_ICONS[notification.activity_type - 1]} alt='raid' />}
                       verificationStatus={notification.verified}
                       location={notification.location}
-                      time={notification.created_at}
+                      time={notification.occured_at}
                       activityType='ICE Raid'
                       note={notification.message}
                       read={notification.is_read}
