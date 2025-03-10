@@ -31,7 +31,7 @@ export function DatePicker() {
 
   return isMobile ? (
     <Drawer>
-      <DrawerTrigger asChild>
+      <DrawerTrigger asChild disabled={!dateMode}>
         <Button
           variant={'outline'}
           className={cn(
@@ -61,7 +61,7 @@ export function DatePicker() {
     </Drawer>
   ) : (
     <Popover>
-      <PopoverTrigger asChild>
+      <PopoverTrigger asChild disabled={!dateMode}>
         <Button
           variant={'outline'}
           className={cn(
