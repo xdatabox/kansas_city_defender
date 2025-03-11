@@ -29,7 +29,7 @@ const HeaderMobile = () => {
   return (
     <div className='flex flex-col z-20 justify-between p-2 py-4 items-start w-full h-[143px] bg-[#F8FAFC] border-b-2 dark:border-gray-200'>
       <div className='flex gap-10 items-center w-full justify-between'>
-        <Image priority={true} src={Logo} alt='Logo' />
+        <Image priority={true} src={Logo} alt='Logo' width={80} height={40} />
         {/* <Image priority={true} src='/images/logo.webp' alt='Logo' width={80} height={40} /> */}
 
         <div className='flex gap3'>
