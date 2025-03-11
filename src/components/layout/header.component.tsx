@@ -1,6 +1,6 @@
 'use client';
 import Image from 'next/image';
-// import Logo from '@/components/svg/union.svg';
+import Logo from '@/components/svg/logo.svg';
 import MenuIcon from '@/components/svg/menu.svg';
 import { Authentication } from '../popover/auth.component';
 import { Notification } from '../popover/notifications.component';
@@ -29,8 +29,8 @@ const HeaderMobile = () => {
   return (
     <div className='flex flex-col z-20 justify-between p-2 py-4 items-start w-full h-[143px] bg-[#F8FAFC] border-b-2 dark:border-gray-200'>
       <div className='flex gap-10 items-center w-full justify-between'>
-        {/* <Image priority={true} src={Logo} alt='Logo' /> */}
-        <Image priority={true} src='/images/logo.webp' alt='Logo' width={80} height={40} />
+        <Image priority={true} src={Logo} alt='Logo' />
+        {/* <Image priority={true} src='/images/logo.webp' alt='Logo' width={80} height={40} /> */}
 
         <div className='flex gap3'>
           <div
@@ -116,8 +116,8 @@ export const Header = () => {
       ) : (
         <div className='flex z-20 justify-between px-4 items-center w-full h-[64px] bg-[#F8FAFC] border-b-2 dark:border-gray-200'>
           <div className='flex gap-10 items-center'>
-            {/* <Image priority={true} src={Logo} alt='Logo' /> */}
-            <Image priority={true} src='/images/logo.webp' alt='Logo' width={80} height={40} />
+            <Image priority={true} src={Logo} alt='Logo' width={80} height={40} />
+            {/* <Image priority={true} src='/images/logo.webp' alt='Logo' width={80} height={40} /> */}
 
             <CitySearch />
             {/* <Select>
