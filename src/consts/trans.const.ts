@@ -25,13 +25,13 @@ export const ACTITIVITY_TYPE = {
     VALUE: 3,
   },
   DEPORTATION_OPERATION: {
-    TYPE: 'Deportaion Raid',
+    TYPE: 'Deportation Raid',
     DESC: 'DEPORTATION OPERATION',
     ICON: './images/notifications/deportation.png',
     VALUE: 4,
   },
   SHELTER_AVAILABLE: {
-    TYPE: 'Sancturay',
+    TYPE: 'Sanctuary',
     DESC: 'SHELTER AVAILABLE',
     ICON: './images/notifications/shelter.png',
     VALUE: 5,
