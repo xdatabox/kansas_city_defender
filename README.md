@@ -56,6 +56,5 @@ after insert on activities
 for each row
 execute function insert_unread_user_activities();
 
-
 $$
 
